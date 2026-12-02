@@ -54,7 +54,7 @@ export default function OfficesPage({ tinaProps }) {
                       <CustomLink
                         href={
                           office.localWebsiteLink?.url ||
-                          `/offices/${office.addressLocality.toLowerCase()}`
+                          `/offices/${office._sys.filename}`
                         }
                       >
                         Learn more about our {office.addressLocality} office
@@ -62,7 +62,7 @@ export default function OfficesPage({ tinaProps }) {
                     </p>
                     <p className="block max-sm:clear-left">
                       <CustomLink
-                        href={`${`/offices/${office.addressLocality.toLowerCase()}`}#Directions`}
+                        href={`/offices/${office._sys.filename}#Directions`}
                       >
                         Directions to SSW {office.addressLocality}
                       </CustomLink>
@@ -94,7 +94,7 @@ export default function OfficesPage({ tinaProps }) {
                     {offices.map((office) => (
                       <li key={office.addressLocality}>
                         <CustomLink
-                          href={`${`/offices/${office.addressLocality.toLowerCase()}`}#Directions`}
+                          href={`/offices/${office._sys.filename}#Directions`}
                         >
                           {office.addressLocality}
                         </CustomLink>
