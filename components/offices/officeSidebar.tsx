@@ -1,0 +1,292 @@
+"use client";
+
+import RippleButton from "@/components/button/rippleButtonV2";
+import { ContentLink } from "@/components/contentLink";
+import { newTabProps } from "@/components/products/template/externalLink";
+import { TestimonialCard } from "@/components/company/testimonialCard";
+import {
+  testimonialsExcludingCategories,
+  type TestimonialType,
+} from "@/helpers/getTestimonials";
+import { cn } from "@/lib/utils";
+import Image from "next/image";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { FiClock, FiExternalLink, FiMapPin, FiPhone } from "react-icons/fi";
+import { tinaField } from "tinacms/dist/react";
+import { officeCard } from "./officeSection";
+
+export type OfficeContact = {
+  name?: string | null;
+  phone?: string | null;
+  streetAddress?: string | null;
+  suburb?: string | null;
+  addressLocality?: string | null;
+  addressRegion?: string | null;
+  postalCode?: number | string | null;
+  addressCountry?: string | null;
+  hours?: string | null;
+  days?: string | null;
+  directionsUrl?: string | null;
+  sideImg?: string | null;
+  chapelLink?: string | null;
+  sidebarSecondaryPlace?: { name?: string | null; url?: string | null } | null;
+  localWebsiteLink?: { title?: string | null; url?: string | null } | null;
+};
+
+// A standalone link on the office page (not inside prose): bold, no underline,
+// red on hover. Used with ContentLink so its icons and new-tab rules apply.
+export const officeLinkClass =
+  "unstyled font-semibold text-foreground no-underline transition-colors duration-300 hover:text-brand motion-reduce:transition-none";
+
+const label =
+  "px-2.5 font-mono text-xs uppercase tracking-wider text-muted-foreground";
+
+export const formatAddress = (office: OfficeContact) =>
+  [
+    office.streetAddress,
+    [office.suburb, office.addressRegion, office.postalCode]
+      .filter(Boolean)
+      .join(" "),
+    office.addressCountry,
+  ]
+    .filter(Boolean)
+    .join(", ");
+
+const DetailRow = ({
+  icon,
+  children,
+  tinaFieldName,
+}: {
+  icon: ReactNode;
+  children: ReactNode;
+  tinaFieldName?: string;
+}) => (
+  <div
+    data-tina-field={tinaFieldName}
+    className="flex gap-3 text-sm leading-relaxed text-muted-foreground"
+  >
+    <span
+      aria-hidden
+      className="mt-0.5 flex size-5 shrink-0 items-center justify-center text-brand"
+    >
+      {icon}
+    </span>
+    <div className="min-w-0">{children}</div>
+  </div>
+);
+
+// Matches the `headerOffset` spacing token: the height of the sticky site header.
+const HEADER_OFFSET = 104;
+const BOTTOM_GAP = 24;
+
+// The sticky offset for a block that may be taller than the window. When it
+// fits, it sticks just under the header. When it doesn't, the offset goes
+// negative: the block scrolls with the page until its last card is in view,
+// then all of it sticks there together, so no card is ever out of reach.
+// Re-measured whenever the block or the window changes size (e.g. once the
+// random testimonial has loaded).
+const useStickyTop = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [top, setTop] = useState(HEADER_OFFSET);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const update = () =>
+      setTop(
+        Math.min(
+          HEADER_OFFSET,
+          window.innerHeight - element.offsetHeight - BOTTOM_GAP
+        )
+      );
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    window.addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  return { ref, top };
+};
+
+export const OfficeSidebar = ({ office }: { office: OfficeContact }) => {
+  const links = [
+    office.localWebsiteLink?.url && {
+      label: office.localWebsiteLink.title || "Local website",
+      href: office.localWebsiteLink.url,
+      field: tinaField(office, "localWebsiteLink"),
+    },
+    office.chapelLink && {
+      label: `SSW Chapel ${office.addressLocality ?? ""}`.trim(),
+      href: office.chapelLink,
+      field: tinaField(office, "chapelLink"),
+    },
+    office.sidebarSecondaryPlace?.url && {
+      label: office.sidebarSecondaryPlace.name || "Our building",
+      href: office.sidebarSecondaryPlace.url,
+      field: tinaField(office, "sidebarSecondaryPlace"),
+    },
+  ].filter(Boolean) as { label: string; href: string; field: string }[];
+
+  const { ref: stickyRef, top: stickyTop } = useStickyTop();
+
+  const telHref = office.phone
+    ? `tel:${office.phone.replace(/[^\d+]/g, "")}`
+    : undefined;
+
+  return (
+    // The cards stick as one block (the aside stretches the full height of the
+    // page, so it has room to travel). See useStickyTop for the offset.
+    <div
+      ref={stickyRef}
+      style={{ top: stickyTop }}
+      className="flex flex-col gap-6 lg:sticky"
+    >
+      <div className={cn(officeCard, "flex flex-col gap-5 p-0")}>
+        {office.sideImg && (
+          <div
+            data-tina-field={tinaField(office, "sideImg")}
+            className="relative aspect-video overflow-hidden rounded-t-card"
+          >
+            <Image
+              src={office.sideImg}
+              alt={`Outside ${office.name ?? "the office"}`}
+              fill
+              sizes="(min-width: 1024px) 360px, 100vw"
+              className="!my-0 object-cover"
+            />
+          </div>
+        )}
+
+        <div
+          className={cn(
+            "flex flex-col gap-4 px-6 pb-6",
+            !office.sideImg && "pt-6"
+          )}
+        >
+          <h2 className="m-0 p-0 text-xl font-semibold leading-tight text-foreground">
+            Visit SSW {office.addressLocality}
+          </h2>
+
+          <DetailRow
+            icon={<FiMapPin />}
+            tinaFieldName={tinaField(office, "streetAddress")}
+          >
+            {formatAddress(office)}
+          </DetailRow>
+
+          {office.phone && (
+            <DetailRow
+              icon={<FiPhone />}
+              tinaFieldName={tinaField(office, "phone")}
+            >
+              <a
+                href={telHref}
+                className="unstyled font-semibold text-foreground no-underline hover:text-brand"
+              >
+                {office.phone}
+              </a>
+            </DetailRow>
+          )}
+
+          {(office.days || office.hours) && (
+            <DetailRow
+              icon={<FiClock />}
+              tinaFieldName={tinaField(office, "hours")}
+            >
+              {[office.days, office.hours].filter(Boolean).join(", ")}
+            </DetailRow>
+          )}
+
+          {office.directionsUrl && (
+            <RippleButton
+              variant="primary"
+              href={office.directionsUrl}
+              {...newTabProps(office.directionsUrl)}
+              className="mt-2 flex min-h-12 w-full px-5 py-3.5 text-base font-semibold"
+            >
+              Get directions
+              <FiExternalLink aria-hidden className="size-4" />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </RippleButton>
+          )}
+          {/* No booking button here: the page closes with the shared
+              "Book a free initial call" card. */}
+
+          {links.length > 0 && (
+            <p className="m-0 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              {/* ContentLink applies the site's link rules: SSW's own sites
+                  (Chapel, ssw.com.cn, ssw.fr) stay in the tab with no icon,
+                  outside ones (CivicHub) open a new tab with the external-link
+                  icon. */}
+              {links.map((link) => (
+                <span key={link.href} data-tina-field={link.field}>
+                  <ContentLink url={link.href} className={officeLinkClass}>
+                    {link.label}
+                  </ContentLink>
+                </span>
+              ))}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <PartnerCard />
+      <OfficeTestimonial />
+    </div>
+  );
+};
+
+// Replaces the old "We ❤️ Microsoft" panel's paragraph with the one line that
+// matters to a visitor.
+export const PartnerCard = () => (
+  <div className={cn(officeCard, "flex flex-col gap-4")}>
+    <span className={cn(label, "px-0")}>Microsoft partner</span>
+    {/* White tile in both themes: the logo artwork has dark text. */}
+    <div className="flex items-center justify-center rounded-xl bg-white p-3">
+      <Image
+        className="!my-0"
+        src="/images/logos/Microsoft-Solutions-Partner.png"
+        width={177}
+        height={50}
+        alt="Microsoft Solutions Partner"
+      />
+    </div>
+    <p className="m-0 text-sm leading-relaxed text-muted-foreground">
+      As a Microsoft Solutions Partner, SSW has met Microsoft&rsquo;s highest
+      bar for skills and proven customer deployments.
+    </p>
+  </div>
+);
+
+// Uses the same card as /company/testimonials, so a quote looks the same
+// wherever it appears. Internal (internship, brainstorming) quotes are left out,
+// as the old office panel did.
+const OFFICE_EXCLUDED_CATEGORIES = [
+  { categoryName: "internship" },
+  { categoryName: "brainstorming" },
+];
+
+// The quote sits in the narrow sidebar, where a long one would make the card
+// very tall; 260 characters keeps it to about eight lines there (about half
+// the quotes qualify).
+const MAX_QUOTE_LENGTH = 260;
+
+export const OfficeTestimonial = () => {
+  const [testimonial, setTestimonial] = useState<TestimonialType | null>(null);
+
+  // Picked after mount, so the server and first client render agree.
+  useEffect(() => {
+    const pool = testimonialsExcludingCategories(
+      OFFICE_EXCLUDED_CATEGORIES
+    ).filter((item) => item.body && item.body.length <= MAX_QUOTE_LENGTH);
+    setTestimonial(pool[Math.floor(Math.random() * pool.length)] ?? null);
+  }, []);
+
+  if (!testimonial) return null;
+
+  return <TestimonialCard testimonial={testimonial} />;
+};
