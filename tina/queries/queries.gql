@@ -294,6 +294,9 @@ query officeIndexQuery($relativePath: String!, $date: String) {
     officesIndex {
       office {
         ... on Offices {
+          _sys {
+            filename
+          }
           name
           streetAddress
           suburb
