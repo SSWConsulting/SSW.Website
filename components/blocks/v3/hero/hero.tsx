@@ -9,6 +9,7 @@ import { tinaField } from "tinacms/dist/react";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
 import { heroMediaRegistry } from "./media/registry";
 import { contentLinkComponents } from "@/components/contentLink";
+import { RecognitionBadgeRow } from "../shared/recognitionBadge";
 
 export const V3Hero = ({ data, priority = false }) => {
   const image = data?.image;
@@ -68,6 +69,10 @@ export const V3Hero = ({ data, priority = false }) => {
           <ButtonRow
             data={data}
             className={cn("mt-6 flex-wrap justify-center lg:justify-start")}
+          />
+          <RecognitionBadgeRow
+            badges={data?.recognitionBadges}
+            className="mt-6 justify-center lg:justify-start"
           />
         </div>
 

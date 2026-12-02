@@ -47,6 +47,17 @@
           "colour": 1
         }
       ],
+      "recognitionBadges": [
+        {
+          "label": "Specialist - AI Apps on Microsoft Azure",
+          "customImage": {
+            "altText": "Microsoft",
+            "imageSource": "/images/logos/msoft-4-squares.png",
+            "imageHeight": 960,
+            "imageWidth": 960
+          }
+        }
+      ],
       "mediaType": "image",
       "image": {
         "imageSource": "/images/ssw-web/hero/Jean.JPG",
