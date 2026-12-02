@@ -40,11 +40,8 @@ export default function OfficePage({ props, tinaProps }) {
         )}
         <header className="grid items-center gap-6 pt-8 sm:pt-12 lg:grid-cols-12 lg:gap-10">
           <div className="min-w-0 lg:col-span-5 lg:only:col-span-12">
-            <p className="m-0 text-xs font-semibold uppercase tracking-widest text-brand dark:text-muted-foreground">
-              Our offices · {office.addressCountry}
-            </p>
             <h1
-              className="m-0 mt-3 p-0 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl"
+              className="m-0 p-0 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl"
               data-tina-field={tinaField(office, "name")}
             >
               {office.name}
