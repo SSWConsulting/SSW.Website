@@ -1,6 +1,9 @@
 "use client";
 
-import { componentRenderer } from "@/components/blocks/mdxComponentRenderer";
+import {
+  componentRenderer,
+  officePhotoComponents,
+} from "@/components/blocks/mdxComponentRenderer";
 import RippleButton from "@/components/button/rippleButtonV2";
 import { HomeThemeShell } from "@/components/layout/homeTheme";
 import { CustomLink } from "@/components/customLink";
@@ -203,7 +206,7 @@ const OfficeLayout = ({ office }) => {
         <>
           <h2>SSW {office.addressLocality} Photos</h2>
           <TinaMarkdown
-            components={componentRenderer}
+            components={officePhotoComponents}
             content={office.photos}
           />
         </>

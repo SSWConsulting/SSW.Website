@@ -299,3 +299,8 @@ export const componentRenderer: Components<{
   InlineJotForm: (props) => <InlineJotForm {...props} />,
   a: (props) => <ContentLink {...props} />,
 };
+
+export const officePhotoComponents: typeof componentRenderer = {
+  ...componentRenderer,
+  Carousel: (props) => <Carousel data={props} edgeToEdge />,
+};

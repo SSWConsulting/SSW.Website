@@ -11,7 +11,9 @@ import "react-responsive-carousel/lib/styles/carousel.min.css";
 import { Carousel as CarouselImplementation } from "react-responsive-carousel";
 import { carouselBlock } from "./carousel.schema";
 
-export const Carousel = ({ data }) => {
+const defaultContainerClassName = "aspect-carousel w-full";
+
+export const Carousel = ({ data, edgeToEdge = false }) => {
   const router = useRouter();
 
   const openItem = ({ link, openIn }) => {
@@ -32,12 +34,13 @@ export const Carousel = ({ data }) => {
 
   return (
     <Section
-      className={`${data.showOnMobileDevices ? "flex" : "hidden md:flex"}`}
+      className={`${data.showOnMobileDevices ? "flex" : "hidden md:flex"} ${edgeToEdge ? "not-prose rounded-card !bg-transparent" : ""}`}
       color={data.backgroundColor}
     >
       <Container
         size="custom"
-        className={/* eslint-disable-line */ "aspect-carousel w-full"}
+        padding={edgeToEdge ? "px-0" : undefined}
+        className={edgeToEdge ? "w-full" : defaultContainerClassName}
         data-tina-field={tinaField(data, carouselBlock.delay)}
       >
         <CarouselImplementation
