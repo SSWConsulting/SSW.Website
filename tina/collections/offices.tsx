@@ -167,7 +167,9 @@ export const officeSchema: Collection = {
     {
       type: "object",
       name: "sidebarSecondaryPlace",
-      label: "Sidebar secondary place URL",
+      label: "Building",
+      description:
+        "The building the office is in, if it has its own website. Shown under the address, as: Our office is in the [name] building.",
       fields: [
         {
           type: "string",
@@ -233,6 +235,14 @@ export const officeSchema: Collection = {
       type: "rich-text",
       label: "Public Transport",
       name: "publicTransport",
+      templates: [...Schemas.pageBlocks],
+    },
+    {
+      type: "rich-text",
+      label: "Flying in",
+      name: "flyingIn",
+      description:
+        "For offices visitors usually fly to: the nearest airports and how to get here from them. Shown as its own card next to Local tip.",
       templates: [...Schemas.pageBlocks],
     },
     {
