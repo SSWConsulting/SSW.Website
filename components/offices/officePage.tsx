@@ -35,7 +35,6 @@ type RichText = TinaMarkdownContent & { children?: unknown[] };
 
 type Office = OfficeContact & {
   seo?: { title?: string | null } | null;
-  thumbnail?: string | null;
   tagline?: string | null;
   map?: string | null;
   aboutUs?: RichText | null;
@@ -239,44 +238,28 @@ const OfficeHero = ({ office }: { office: Office }) => {
         SSW offices &middot; {office.addressCountry}
       </p>
 
-      {/* The same small thumbnail as the offices index, beside the title, in
-          place of a full-width cover photo (the sidebar already shows the
-          building). */}
-      <div className="flex items-center gap-4 md:gap-6">
-        {office.thumbnail && (
-          <div
-            data-tina-field={tinaField(office, "thumbnail")}
-            className="relative size-16 shrink-0 overflow-hidden rounded-2xl border-0.75 border-stroke-weak shadow-sm md:size-20 lg:size-24 dark:border-hairline"
-          >
-            <Image
-              src={office.thumbnail}
-              alt=""
-              fill
-              priority
-              sizes="96px"
-              className="!my-0 object-cover"
-            />
-          </div>
-        )}
+      {/* Title and tagline set exactly as ProductHero sets them, so the office
+          pages read the same as the product pages they share a layout with.
+          No photo here: the sidebar already shows the building. */}
+      <div className="flex min-w-0 flex-col gap-2">
         {office.name && (
           <h1
             data-tina-field={tinaField(office, "name")}
             // m-0 p-0: styles.css gives every h1 `my-4 pb-5 pt-15`.
-            className="m-0 p-0 text-4xl font-medium leading-tight tracking-tight text-foreground lg:text-6xl"
+            className="m-0 p-0 text-4xl font-medium leading-tight tracking-tight text-foreground lg:text-5xl"
           >
             {office.name}
           </h1>
         )}
+        {office.tagline && (
+          <p
+            data-tina-field={tinaField(office, "tagline")}
+            className="m-0 max-w-screen-sm text-xl font-light text-muted-foreground"
+          >
+            {office.tagline}
+          </p>
+        )}
       </div>
-
-      {office.tagline && (
-        <p
-          data-tina-field={tinaField(office, "tagline")}
-          className="m-0 max-w-2xl text-lg text-foreground md:text-xl"
-        >
-          {office.tagline}
-        </p>
-      )}
       {place && (
         <p className="m-0 flex items-center gap-2 text-base font-light text-muted-foreground">
           <FiMapPin aria-hidden className="size-4 text-brand" />
