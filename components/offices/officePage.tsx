@@ -19,7 +19,7 @@ import { Breadcrumbs } from "app/components/breadcrumb";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { FiExternalLink, FiMapPin, FiNavigation } from "react-icons/fi";
-import { MdDirectionsBus, MdLocalParking } from "react-icons/md";
+import { MdDirectionsBus, MdFlight, MdLocalParking } from "react-icons/md";
 import { tinaField } from "tinacms/dist/react";
 import { TinaMarkdown, type TinaMarkdownContent } from "tinacms/dist/rich-text";
 import { OfficeGallery, type GalleryItem } from "./officeGallery";
@@ -40,6 +40,7 @@ type Office = OfficeContact & {
   directions?: RichText | null;
   parking?: RichText | null;
   publicTransport?: RichText | null;
+  flyingIn?: RichText | null;
   team?: RichText | null;
   photos?: RichText | null;
   _body?: RichText | null;
@@ -350,6 +351,13 @@ const DirectionsSection = ({ office }: { office: Office }) => {
       title: "Parking",
       field: tinaField(office, "parking"),
       content: office.parking,
+    },
+    hasContent(office.flyingIn) && {
+      key: "flying",
+      icon: <MdFlight />,
+      title: "Flying in",
+      field: tinaField(office, "flyingIn"),
+      content: office.flyingIn,
     },
   ].filter(Boolean) as {
     key: string;

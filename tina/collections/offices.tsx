@@ -239,6 +239,14 @@ export const officeSchema: Collection = {
     },
     {
       type: "rich-text",
+      label: "Flying in",
+      name: "flyingIn",
+      description:
+        "For offices visitors usually fly to: the nearest airports and how to get here from them. Shown as its own card next to Local tip.",
+      templates: [...Schemas.pageBlocks],
+    },
+    {
+      type: "rich-text",
       label: "Team",
       name: "team",
       templates: [...Schemas.pageBlocks],
