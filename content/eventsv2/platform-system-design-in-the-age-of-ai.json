@@ -80,18 +80,48 @@
       "_template": "v3StackCards"
     },
     {
-      "_template": "accordionBlock",
       "background": {
         "backgroundColour": 7
       },
-      "heading": "Workshop agenda",
-      "body": "Open the agenda to explore the guided one-day workshop.",
-      "accordionItems": [
+      "brow": "Workshop agenda",
+      "heading": "From platform design to architecture review",
+      "description": "Agenda is a proposed workshop plan and can be tailored for a team booking.",
+      "items": [
         {
-          "label": "View the full-day agenda",
-          "content": "9:00–10:00 · Start with the system you need — Identify users, critical workflows, sources of truth, access boundaries, latency and availability expectations.\n\n10:00–11:00 · Design the platform foundations — Sketch service boundaries, APIs and data flows. Decide which capabilities to share across teams and when to process work asynchronously.\n\n11:00–11:15 · Break\n\n11:15–12:15 · Decide where AI belongs — Compare rules, retrieval with a model and a tool-using agent. Define actions that need human approval.\n\n12:15–1:00 · Lunch\n\n1:00–2:00 · Design for failure, cost and control — Test stale runbooks, unauthorised requests, slow model responses and duplicate tickets. Plan permissions, retries, spend limits and fallback behaviour.\n\n2:00–2:15 · Break\n\n2:15–3:15 · Evaluate before and after launch — Create a small evaluation set for useful answers, unsupported claims and correct refusals. Define production traces and rollout pause signals.\n\n3:15–4:30 · Run an AI-assisted architecture review — Challenge your design with AI, check its suggestions, then peer-review the revision. Explain one failure scenario and one trade-off.\n\nAgenda is a proposed workshop plan and can be tailored for a team booking."
+          "heading": "9:00–10:00 · Start with the system you need",
+          "description": "Identify users, critical workflows, sources of truth, access boundaries, latency and availability expectations."
+        },
+        {
+          "heading": "10:00–11:00 · Design the platform foundations",
+          "description": "Sketch service boundaries, APIs and data flows. Decide which capabilities to share across teams and when to process work asynchronously."
+        },
+        {
+          "heading": "11:00–11:15 · Break"
+        },
+        {
+          "heading": "11:15–12:15 · Decide where AI belongs",
+          "description": "Compare rules, retrieval with a model and a tool-using agent. Define actions that need human approval."
+        },
+        {
+          "heading": "12:15–1:00 · Lunch"
+        },
+        {
+          "heading": "1:00–2:00 · Design for failure, cost and control",
+          "description": "Test stale runbooks, unauthorised requests, slow model responses and duplicate tickets. Plan permissions, retries, spend limits and fallback behaviour."
+        },
+        {
+          "heading": "2:00–2:15 · Break"
+        },
+        {
+          "heading": "2:15–3:15 · Evaluate before and after launch",
+          "description": "Create a small evaluation set for useful answers, unsupported claims and correct refusals. Define production traces and rollout pause signals."
+        },
+        {
+          "heading": "3:15–4:30 · Run an AI-assisted architecture review",
+          "description": "Challenge your design with AI, check its suggestions, then peer-review the revision. Explain one failure scenario and one trade-off."
         }
-      ]
+      ],
+      "_template": "v3VerticalList"
     },
     {
       "background": {
@@ -134,8 +164,8 @@
           "role": "Solution Architect",
           "image": {
             "altText": "Daniel Mackay",
-            "imageSource": "/images/ssw-web/courses/platform-system-design-dan.png",
-            "imageWidth": 1080,
+            "imageSource": "/images/people-carousel/dan-mackay-nobg.png",
+            "imageWidth": 1040,
             "imageHeight": 1080
           },
           "sswPeople": "https://www.ssw.com.au/people/daniel-mackay/",
