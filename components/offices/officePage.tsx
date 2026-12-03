@@ -56,9 +56,11 @@ const videoComponents = {
   ),
 };
 
+// Body text at the size and line height of the product pages' body (18px,
+// leading-relaxed), so prose reads the same across the themed pages.
 const aboutProse = cn(
   themedProse,
-  "md:prose-lg",
+  "prose-p:leading-relaxed prose-li:leading-relaxed",
   "prose-h2:mb-4 prose-h2:mt-12 prose-h2:text-2xl prose-h2:font-semibold prose-h2:tracking-tight",
   "prose-a:underline-offset-4 prose-li:marker:text-brand"
 );
