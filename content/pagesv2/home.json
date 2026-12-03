@@ -408,6 +408,14 @@
           }
         },
         {
+          "label": "Specialist - AI Apps on Microsoft Azure",
+          "customImage": {
+            "imageSource": "/images/logos/msoft-4-squares.png",
+            "imageHeight": 960,
+            "imageWidth": 960
+          }
+        },
+        {
           "label": "MAPA Learning Excellence Award",
           "customImage": {
             "imageSource": "/images/logos/mapa-crop.svg",
