@@ -107,6 +107,13 @@ export const officeSchema: Collection = {
     },
     {
       type: "string",
+      name: "tagline",
+      label: "Tagline",
+      description:
+        "One line under the page title: where this office sits in SSW's story (e.g. our 2nd Australian office) and what makes it different.",
+    },
+    {
+      type: "string",
       name: "streetAddress",
       label: "Street Address",
       required: true,
@@ -167,7 +174,9 @@ export const officeSchema: Collection = {
     {
       type: "object",
       name: "sidebarSecondaryPlace",
-      label: "Sidebar secondary place URL",
+      label: "Building",
+      description:
+        "The building the office is in, if it has its own website. Shown under the address, as: Our office is in the [name] building.",
       fields: [
         {
           type: "string",

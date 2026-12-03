@@ -2,6 +2,12 @@
 
 import RippleButton from "@/components/button/rippleButtonV2";
 import { ContentLink } from "@/components/contentLink";
+import {
+  getLinkKind,
+  getLinkRel,
+  opensInNewTab,
+  safeHref,
+} from "@/helpers/links";
 import { newTabProps } from "@/components/products/template/externalLink";
 import { TestimonialCard } from "@/components/company/testimonialCard";
 import {
@@ -11,7 +17,13 @@ import {
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { FiClock, FiExternalLink, FiMapPin, FiPhone } from "react-icons/fi";
+import {
+  FiClock,
+  FiExternalLink,
+  FiHome,
+  FiMapPin,
+  FiPhone,
+} from "react-icons/fi";
 import { tinaField } from "tinacms/dist/react";
 import { officeCard } from "./officeSection";
 
@@ -112,24 +124,65 @@ const useStickyTop = () => {
   return { ref, top };
 };
 
+// The outlined secondary button from the product sidebar. The shared secondary
+// variant is tuned for dark backgrounds, so it is recoloured for the card.
+const secondaryButton = cn(
+  "flex min-h-12 w-full px-5 py-3.5 text-base font-semibold",
+  "border-1.5 border-stroke-strong text-foreground",
+  "hover:border-brand hover:bg-transparent hover:text-brand"
+);
+
+// A secondary button that follows ContentLink's rules: SSW's own sites (Chapel,
+// ssw.com.cn, ssw.fr) stay in the tab, outside ones open a new tab with the
+// external-link icon.
+const SecondaryLinkButton = ({
+  url,
+  label,
+  field,
+}: {
+  url: string;
+  label: string;
+  field: string;
+}) => {
+  const href = safeHref(url);
+  const newTab = opensInNewTab(getLinkKind(href));
+
+  return (
+    <RippleButton
+      variant="secondary"
+      href={href}
+      {...(newTab ? { target: "_blank", rel: getLinkRel(href) } : {})}
+      textTinaField={field}
+      className={secondaryButton}
+    >
+      {label}
+      {newTab && (
+        <>
+          <FiExternalLink aria-hidden className="size-4" />
+          <span className="sr-only"> (opens in a new tab)</span>
+        </>
+      )}
+    </RippleButton>
+  );
+};
+
 export const OfficeSidebar = ({ office }: { office: OfficeContact }) => {
-  const links = [
+  const buttons = [
+    office.chapelLink && {
+      label: "SSW Chapel",
+      href: office.chapelLink,
+      field: tinaField(office, "chapelLink"),
+    },
     office.localWebsiteLink?.url && {
       label: office.localWebsiteLink.title || "Local website",
       href: office.localWebsiteLink.url,
       field: tinaField(office, "localWebsiteLink"),
     },
-    office.chapelLink && {
-      label: `SSW Chapel ${office.addressLocality ?? ""}`.trim(),
-      href: office.chapelLink,
-      field: tinaField(office, "chapelLink"),
-    },
-    office.sidebarSecondaryPlace?.url && {
-      label: office.sidebarSecondaryPlace.name || "Our building",
-      href: office.sidebarSecondaryPlace.url,
-      field: tinaField(office, "sidebarSecondaryPlace"),
-    },
   ].filter(Boolean) as { label: string; href: string; field: string }[];
+
+  const building = office.sidebarSecondaryPlace?.url
+    ? office.sidebarSecondaryPlace
+    : null;
 
   const { ref: stickyRef, top: stickyTop } = useStickyTop();
 
@@ -168,7 +221,7 @@ export const OfficeSidebar = ({ office }: { office: OfficeContact }) => {
           )}
         >
           <h2 className="m-0 p-0 text-xl font-semibold leading-tight text-foreground">
-            Visit SSW {office.addressLocality}
+            Visit us
           </h2>
 
           <DetailRow
@@ -177,6 +230,20 @@ export const OfficeSidebar = ({ office }: { office: OfficeContact }) => {
           >
             {formatAddress(office)}
           </DetailRow>
+
+          {/* The building the office is in, named so the link has context. */}
+          {building && (
+            <DetailRow
+              icon={<FiHome />}
+              tinaFieldName={tinaField(office, "sidebarSecondaryPlace")}
+            >
+              Our office is in the{" "}
+              <ContentLink url={building.url} className={officeLinkClass}>
+                {building.name || "building's website"}
+              </ContentLink>{" "}
+              building.
+            </DetailRow>
+          )}
 
           {office.phone && (
             <DetailRow
@@ -216,21 +283,14 @@ export const OfficeSidebar = ({ office }: { office: OfficeContact }) => {
           {/* No booking button here: the page closes with the shared
               "Book a free initial call" card. */}
 
-          {links.length > 0 && (
-            <p className="m-0 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-              {/* ContentLink applies the site's link rules: SSW's own sites
-                  (Chapel, ssw.com.cn, ssw.fr) stay in the tab with no icon,
-                  outside ones (CivicHub) open a new tab with the external-link
-                  icon. */}
-              {links.map((link) => (
-                <span key={link.href} data-tina-field={link.field}>
-                  <ContentLink url={link.href} className={officeLinkClass}>
-                    {link.label}
-                  </ContentLink>
-                </span>
-              ))}
-            </p>
-          )}
+          {buttons.map((button) => (
+            <SecondaryLinkButton
+              key={button.href}
+              url={button.href}
+              label={button.label}
+              field={button.field}
+            />
+          ))}
         </div>
       </div>
 

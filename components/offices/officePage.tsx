@@ -35,7 +35,8 @@ type RichText = TinaMarkdownContent & { children?: unknown[] };
 
 type Office = OfficeContact & {
   seo?: { title?: string | null } | null;
-  coverImg?: string | null;
+  thumbnail?: string | null;
+  tagline?: string | null;
   map?: string | null;
   aboutUs?: RichText | null;
   directions?: RichText | null;
@@ -142,7 +143,7 @@ export const OfficePage = ({
               <OfficeSection
                 id={OFFICE_SECTIONS.tour}
                 eyebrow="Office tour"
-                title={`Step inside SSW ${office.addressLocality}`}
+                title="Take a look inside"
               >
                 <div
                   data-tina-field={tinaField(office, "_body")}
@@ -166,7 +167,7 @@ export const OfficePage = ({
               <OfficeSection
                 id={OFFICE_SECTIONS.photos}
                 eyebrow="Gallery"
-                title={`Life at SSW ${office.addressLocality}`}
+                title="Life at the office"
               >
                 <div data-tina-field={tinaField(office, "photos")}>
                   <TinaMarkdown
@@ -225,19 +226,38 @@ const OfficeHero = ({ office }: { office: Office }) => {
     .join(", ");
 
   return (
-    <header className="flex flex-col gap-8 pt-6">
-      <div className="flex flex-col gap-4">
-        <p className="m-0 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand">
-          {office.addressCountry && (
-            <Flag
-              country={office.addressCountry as Countries}
-              width={20}
-              height={20}
-              className="rounded-sm"
+    <header className="flex flex-col gap-4 pt-6">
+      <p className="m-0 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand">
+        {office.addressCountry && (
+          <Flag
+            country={office.addressCountry as Countries}
+            width={20}
+            height={20}
+            className="rounded-sm"
+          />
+        )}
+        SSW offices &middot; {office.addressCountry}
+      </p>
+
+      {/* The same small thumbnail as the offices index, beside the title, in
+          place of a full-width cover photo (the sidebar already shows the
+          building). */}
+      <div className="flex items-center gap-4 md:gap-6">
+        {office.thumbnail && (
+          <div
+            data-tina-field={tinaField(office, "thumbnail")}
+            className="relative size-16 shrink-0 overflow-hidden rounded-2xl border-0.75 border-stroke-weak shadow-sm md:size-20 lg:size-24 dark:border-hairline"
+          >
+            <Image
+              src={office.thumbnail}
+              alt=""
+              fill
+              priority
+              sizes="96px"
+              className="!my-0 object-cover"
             />
-          )}
-          SSW offices &middot; {office.addressCountry}
-        </p>
+          </div>
+        )}
         {office.name && (
           <h1
             data-tina-field={tinaField(office, "name")}
@@ -247,30 +267,21 @@ const OfficeHero = ({ office }: { office: Office }) => {
             {office.name}
           </h1>
         )}
-        {place && (
-          <p className="m-0 flex items-center gap-2 text-lg font-light text-muted-foreground">
-            <FiMapPin aria-hidden className="size-4 text-brand" />
-            {place}
-          </p>
-        )}
       </div>
 
-      {office.coverImg && (
-        <div
-          data-tina-field={tinaField(office, "coverImg")}
-          className="relative aspect-video overflow-hidden rounded-card border-0.75 border-stroke-weak shadow-md md:aspect-auto md:h-96 dark:border-hairline"
+      {office.tagline && (
+        <p
+          data-tina-field={tinaField(office, "tagline")}
+          className="m-0 max-w-2xl text-lg text-foreground md:text-xl"
         >
-          <Image
-            src={office.coverImg}
-            alt={`SSW ${office.addressLocality}`}
-            fill
-            priority
-            sizes="(min-width: 1024px) 900px, 100vw"
-            // The covers carry the city's name in their bottom-right corner;
-            // anchor there so a narrow crop keeps it.
-            className="!my-0 object-cover object-right-bottom"
-          />
-        </div>
+          {office.tagline}
+        </p>
+      )}
+      {place && (
+        <p className="m-0 flex items-center gap-2 text-base font-light text-muted-foreground">
+          <FiMapPin aria-hidden className="size-4 text-brand" />
+          {place}
+        </p>
       )}
     </header>
   );
@@ -280,18 +291,16 @@ const AboutSection = ({ office }: { office: Office }) => {
   if (!hasContent(office.aboutUs)) return null;
 
   return (
-    <OfficeSection
+    // No heading of its own: the page title and tagline above introduce it,
+    // so the copy follows straight on.
+    <section
       id={OFFICE_SECTIONS.about}
-      eyebrow="About the office"
-      title={`SSW in ${office.addressLocality}`}
+      aria-label="About the office"
+      className="scroll-mt-28"
     >
       <div
         data-tina-field={tinaField(office, "aboutUs")}
-        className={cn(
-          aboutProse,
-          // The opening paragraph is the office's one-line pitch.
-          "[&>p:first-child]:text-lg [&>p:first-child]:font-normal [&>p:first-child]:text-foreground md:[&>p:first-child]:text-xl"
-        )}
+        className={aboutProse}
       >
         <TinaMarkdown
           content={office.aboutUs}
@@ -312,7 +321,7 @@ const AboutSection = ({ office }: { office: Office }) => {
           </div>
         </div>
       )}
-    </OfficeSection>
+    </section>
   );
 };
 
@@ -391,7 +400,7 @@ const DirectionsSection = ({ office }: { office: Office }) => {
     <OfficeSection
       id={OFFICE_SECTIONS.directions}
       eyebrow="Getting here"
-      title={`Find us in ${office.addressLocality}`}
+      title="Find us"
     >
       <div className="flex flex-col gap-4">
         {office.map && (
@@ -420,7 +429,7 @@ const DirectionsSection = ({ office }: { office: Office }) => {
               {office.directionsUrl && (
                 // The site's external-link icon (as ContentLink draws it):
                 // Google Maps opens in a new tab.
-                <span className="inline-flex items-center gap-1.5 font-semibold text-sswRed">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-sswRed dark:text-white">
                   Open in Google Maps
                   <FiExternalLink aria-hidden className="size-4" />
                   <span className="sr-only"> (opens in a new tab)</span>
