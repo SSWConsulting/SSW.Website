@@ -53,16 +53,20 @@ export const officeLinkClass =
 const label =
   "px-2.5 font-mono text-xs uppercase tracking-wider text-muted-foreground";
 
-export const formatAddress = (office: OfficeContact) =>
-  [
-    office.streetAddress,
-    [office.suburb, office.addressRegion, office.postalCode]
-      .filter(Boolean)
-      .join(" "),
-    office.addressCountry,
-  ]
+// Australian addresses run "Neutral Bay NSW 2089"; elsewhere the city and
+// region are separated by a comma ("Hangzhou, Zhejiang 310000").
+export const formatAddress = (office: OfficeContact) => {
+  const region = [office.addressRegion, office.postalCode]
+    .filter(Boolean)
+    .join(" ");
+  const locality = [office.suburb, region]
+    .filter(Boolean)
+    .join(office.addressCountry === "Australia" ? " " : ", ");
+
+  return [office.streetAddress, locality, office.addressCountry]
     .filter(Boolean)
     .join(", ");
+};
 
 const DetailRow = ({
   icon,
