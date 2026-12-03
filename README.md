@@ -69,7 +69,7 @@ To build the Docker image, execute the following command to extract the necessar
 ./docker-build-cmd.ps1
 ```
 
-This script will generate the final Docker build command and automatically copy it to your clipboard. Simply paste the command into your terminal (CMD), and the Docker image build process will commence.
+This script will generate the final Docker build command and automatically copy it to your clipboard. It also sets `TINA_TOKEN`, `TINA_SEARCH_TOKEN` and `YOUTUBE_PRIVATE_KEY` as environment variables in your PowerShell session, because the build reads them as secrets. Paste the command into the same PowerShell session to start the build.
 
 Once the Docker image is ready, run the following command:
 

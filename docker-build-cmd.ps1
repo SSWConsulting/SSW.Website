@@ -20,16 +20,28 @@ $dockerCmdArray = @("docker", "build")
 $imageName = "ssw-website"
 $dockerCmdArray += "-t", "$imageName"
 
-# Define the list of valid prefixes for environment variables
-$validPrefixes = @("NEXT_PUBLIC_", "GOOGLE_", "MICROSOFT_", "KEY_VAULT", "TINA_", "DYNAMICS_", "SITE_URL")
+# Values the Dockerfile declares as ARG. Only public values belong here: build args are recorded in the image.
+$validPrefixes = @("NEXT_PUBLIC_", "SITE_URL")
 
-# Loop through the environment variables and add build args for matching prefixes
 foreach ($key in $envVars.Keys) {
   foreach ($prefix in $validPrefixes) {
       if ($key.StartsWith($prefix)) {
           $dockerCmdArray += "--build-arg", "$key=$($envVars[$key])"
       }
   }
+}
+
+# Secrets the Dockerfile reads from BuildKit secret mounts. They are set as environment variables in this
+# PowerShell session, so paste the generated command into the same session.
+$secretKeys = @("TINA_TOKEN", "TINA_SEARCH_TOKEN", "YOUTUBE_PRIVATE_KEY")
+
+foreach ($key in $secretKeys) {
+  if (-not $envVars.ContainsKey($key)) {
+      Write-Error "Error: $key not found in .env."
+      exit 1
+  }
+  Set-Item -Path "Env:$key" -Value $envVars[$key]
+  $dockerCmdArray += "--secret", "id=$key,env=$key"
 }
 
 # Add the docker build context (assuming current directory is the context)
