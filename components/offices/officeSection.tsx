@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 export const OFFICE_SECTIONS = {
   about: "about",
-  directions: "directions",
+  directions: "Directions",
   tour: "tour",
   photos: "photos",
 } as const;
