@@ -35,7 +35,6 @@ type RichText = TinaMarkdownContent & { children?: unknown[] };
 
 type Office = OfficeContact & {
   seo?: { title?: string | null } | null;
-  tagline?: string | null;
   map?: string | null;
   aboutUs?: RichText | null;
   directions?: RichText | null;
@@ -238,28 +237,18 @@ const OfficeHero = ({ office }: { office: Office }) => {
         SSW offices &middot; {office.addressCountry}
       </p>
 
-      {/* Title and tagline set exactly as ProductHero sets them, so the office
-          pages read the same as the product pages they share a layout with.
-          No photo here: the sidebar already shows the building. */}
-      <div className="flex min-w-0 flex-col gap-2">
-        {office.name && (
-          <h1
-            data-tina-field={tinaField(office, "name")}
-            // m-0 p-0: styles.css gives every h1 `my-4 pb-5 pt-15`.
-            className="m-0 p-0 text-4xl font-medium leading-tight tracking-tight text-foreground lg:text-5xl"
-          >
-            {office.name}
-          </h1>
-        )}
-        {office.tagline && (
-          <p
-            data-tina-field={tinaField(office, "tagline")}
-            className="m-0 max-w-screen-sm text-xl font-light text-muted-foreground"
-          >
-            {office.tagline}
-          </p>
-        )}
-      </div>
+      {/* The title is set exactly as ProductHero sets it, so the office pages
+          read the same as the product pages they share a layout with. No
+          photo here: the sidebar already shows the building. */}
+      {office.name && (
+        <h1
+          data-tina-field={tinaField(office, "name")}
+          // m-0 p-0: styles.css gives every h1 `my-4 pb-5 pt-15`.
+          className="m-0 p-0 text-4xl font-medium leading-tight tracking-tight text-foreground lg:text-5xl"
+        >
+          {office.name}
+        </h1>
+      )}
       {place && (
         <p className="m-0 flex items-center gap-2 text-base font-light text-muted-foreground">
           <FiMapPin aria-hidden className="size-4 text-brand" />
@@ -274,8 +263,8 @@ const AboutSection = ({ office }: { office: Office }) => {
   if (!hasContent(office.aboutUs)) return null;
 
   return (
-    // No heading of its own: the page title and tagline above introduce it,
-    // so the copy follows straight on.
+    // No heading of its own: the page title above introduces it, so the copy
+    // follows straight on.
     <section
       id={OFFICE_SECTIONS.about}
       aria-label="About the office"

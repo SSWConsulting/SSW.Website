@@ -107,13 +107,6 @@ export const officeSchema: Collection = {
     },
     {
       type: "string",
-      name: "tagline",
-      label: "Tagline",
-      description:
-        "One line under the page title: where this office sits in SSW's story (e.g. our 2nd Australian office) and what makes it different.",
-    },
-    {
-      type: "string",
       name: "streetAddress",
       label: "Street Address",
       required: true,
