@@ -3,6 +3,7 @@ import alternatingHeadingSchema from "../../../blocksSubtemplates/alternatingHea
 import { buttonSchema } from "../../../button/templateButton.schema";
 import { backgroundSchema } from "../../../layout/v2ComponentWrapper.schema";
 import { optimizedImageSchema } from "../../../../tina/collections/shared-fields";
+import { recognitionBadgesField } from "../shared/recognitionBadge.schema";
 
 export const V3HeroSchema: Template = {
   name: "v3Hero",
@@ -51,6 +52,11 @@ export const V3HeroSchema: Template = {
       //@ts-expect-error – fields are not being recognized
       fields: buttonSchema,
     },
+    recognitionBadgesField(
+      "recognitionBadges",
+      "Badges",
+      "Optional small badges shown beneath the buttons, e.g. a partner accreditation."
+    ),
     {
       type: "string",
       label: "Media Type",
