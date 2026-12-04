@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Platform System Design in the Age of AI | SSW Training",
-    "description": "Design an internal platform with AI features in this one-day architecture workshop with Daniel Mackay and Anton Polkanov."
+    "description": "Design an internal platform with AI features in this two-day architecture workshop with Daniel Mackay and Anton Polkanov."
   },
   "blocks": [
     {
@@ -10,7 +10,7 @@
         "gridOverlay": true,
         "redGlow": true
       },
-      "brow": "One-day system design workshop",
+      "brow": "Two-day system design workshop",
       "heading": "Platform System Design in the Age of AI",
       "description": "Design an internal developer platform that can support useful AI features without losing control of reliability, security or cost. In this hands-on workshop, you’ll make architecture decisions, test failure scenarios and review your design with Daniel Mackay and Anton Polkanov.",
       "buttons": [
@@ -83,42 +83,69 @@
       "background": {
         "backgroundColour": 7
       },
-      "brow": "Workshop agenda",
-      "heading": "From platform design to architecture review",
-      "description": "Agenda is a proposed workshop plan and can be tailored for a team booking.",
+      "brow": "Workshop agenda · Day 1",
+      "heading": "Design the platform and the AI workflow",
+      "description": "This proposed agenda can be tailored for a team booking.",
       "items": [
         {
-          "heading": "9:00–10:00 · Start with the system you need",
+          "heading": "9:00–10:15 · Define requirements and constraints",
           "description": "Identify users, critical workflows, sources of truth, access boundaries, latency and availability expectations."
         },
         {
-          "heading": "10:00–11:00 · Design the platform foundations",
-          "description": "Sketch service boundaries, APIs and data flows. Decide which capabilities to share across teams and when to process work asynchronously."
+          "heading": "10:15–10:30 · Break"
         },
         {
-          "heading": "11:00–11:15 · Break"
+          "heading": "10:30–12:00 · Design the platform foundations",
+          "description": "Sketch service boundaries, APIs and data flows. Decide which capabilities to share and which work to process asynchronously."
         },
         {
-          "heading": "11:15–12:15 · Decide where AI belongs",
-          "description": "Compare rules, retrieval with a model and a tool-using agent. Define actions that need human approval."
+          "heading": "12:00–1:00 · Lunch"
         },
         {
-          "heading": "12:15–1:00 · Lunch"
+          "heading": "1:00–2:15 · Decide where AI belongs",
+          "description": "Compare rules, retrieval with a model and a tool-using agent. Define what the assistant can read and which actions need human approval."
         },
         {
-          "heading": "1:00–2:00 · Design for failure, cost and control",
-          "description": "Test stale runbooks, unauthorised requests, slow model responses and duplicate tickets. Plan permissions, retries, spend limits and fallback behaviour."
+          "heading": "2:15–2:30 · Break"
         },
         {
-          "heading": "2:00–2:15 · Break"
+          "heading": "2:30–4:30 · Draft the incident assistant architecture",
+          "description": "Work in groups to map the end-to-end incident workflow, define tool permissions and document an initial architecture decision."
+        }
+      ],
+      "_template": "v3VerticalList"
+    },
+    {
+      "background": {
+        "backgroundColour": 7
+      },
+      "brow": "Workshop agenda · Day 2",
+      "heading": "Test, evaluate and review the design",
+      "items": [
+        {
+          "heading": "9:00–10:15 · Test failure scenarios",
+          "description": "Work through stale runbooks, unauthorised requests, slow model responses and duplicate tickets. Decide where to retry, fall back or hand control to a person."
         },
         {
-          "heading": "2:15–3:15 · Evaluate before and after launch",
-          "description": "Create a small evaluation set for useful answers, unsupported claims and correct refusals. Define production traces and rollout pause signals."
+          "heading": "10:15–10:30 · Break"
         },
         {
-          "heading": "3:15–4:30 · Run an AI-assisted architecture review",
-          "description": "Challenge your design with AI, check its suggestions, then peer-review the revision. Explain one failure scenario and one trade-off."
+          "heading": "10:30–12:00 · Plan production controls and evaluation",
+          "description": "Set spend limits and define production traces. Build an evaluation set for useful answers, unsupported claims and appropriate refusals."
+        },
+        {
+          "heading": "12:00–1:00 · Lunch"
+        },
+        {
+          "heading": "1:00–2:15 · Plan rollout and response",
+          "description": "Use the evaluation results to set release criteria, decide when to pause rollout and assign ownership for responding to production issues."
+        },
+        {
+          "heading": "2:15–2:30 · Break"
+        },
+        {
+          "heading": "2:30–4:30 · Run an AI-assisted architecture review",
+          "description": "Use AI to challenge the design, validate its suggestions in a peer review and revise the system diagram, architecture decision record and evaluation plan."
         }
       ],
       "_template": "v3VerticalList"
@@ -129,7 +156,7 @@
       },
       "brow": "At a glance",
       "heading": "Who it's for and what to expect",
-      "subtitle": "A practical system design day for people who make architecture decisions.",
+      "subtitle": "A practical two-day workshop for people who make architecture decisions.",
       "cards": [
         {
           "title": "Audience",
@@ -137,7 +164,7 @@
         },
         {
           "title": "Format",
-          "description": "One day of guided system design, scenario testing and peer review"
+          "description": "Two days of guided system design, scenario testing and peer review"
         },
         {
           "title": "Case study",
@@ -201,7 +228,7 @@
         },
         {
           "question": "Will I build an application?",
-          "answer": "The day focuses on system design. You’ll develop and review an architecture for the shared incident assistant case study rather than implement the full application."
+          "answer": "Across both days, you’ll design and review an architecture for the shared incident assistant case study. The exercises focus on system diagrams, design decisions and evaluation planning."
         },
         {
           "question": "What will I take away?",
@@ -221,7 +248,7 @@
         "redGlow": true
       },
       "heading": "Design AI features your platform can support",
-      "description": "Talk with SSW about running this one-day hands-on workshop for your developers and architects.",
+      "description": "Talk with SSW about running this two-day hands-on workshop for your developers and architects.",
       "buttons": [
         {
           "buttonText": "Talk to SSW",
