@@ -324,9 +324,9 @@
           "role": "VP of Operations",
           "image": {
             "altText": "levi-jackson",
-            "imageSource": "/images/people/Levi-Jackson.jpg",
-            "imageHeight": 242,
-            "imageWidth": 172
+            "imageSource": "/images/people-carousel/levi-nobg.png",
+            "imageHeight": 533,
+            "imageWidth": 533
           },
           "linkedin": "https://www.linkedin.com/in/levi-jackson-ssw",
           "github": "https://github.com/Levijj22",
