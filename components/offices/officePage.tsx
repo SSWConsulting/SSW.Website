@@ -36,6 +36,7 @@ type RichText = TinaMarkdownContent & { children?: unknown[] };
 
 type Office = OfficeContact & {
   seo?: { title?: string | null } | null;
+  thumbnail?: string | null;
   map?: string | null;
   aboutUs?: RichText | null;
   directions?: RichText | null;
@@ -240,37 +241,57 @@ const OfficeHero = ({ office }: { office: Office }) => {
     .join(", ");
 
   return (
-    <header className="flex flex-col gap-4 pt-6">
-      <p className="m-0 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand">
-        {office.addressCountry && (
-          <Flag
-            country={office.addressCountry as Countries}
-            width={20}
-            height={20}
-            className="rounded-sm"
-          />
-        )}
-        SSW offices &middot; {office.addressCountry}
-      </p>
-
-      {/* The title is set exactly as ProductHero sets it, so the office pages
-          read the same as the product pages they share a layout with. No
-          photo here: the sidebar already shows the building. */}
-      {office.name && (
-        <h1
-          data-tina-field={tinaField(office, "name")}
-          // m-0 p-0: styles.css gives every h1 `my-4 pb-5 pt-15`.
-          className="m-0 p-0 text-4xl font-medium leading-tight tracking-tight text-foreground lg:text-5xl"
+    <header className="flex flex-col items-start gap-4 pt-6 sm:flex-row sm:items-center sm:gap-6">
+      {/* The city thumbnail from the /offices index, kept small, so each page
+          is visibly the one picked from the index. 108px at most (at the 18px
+          root size): the artwork is 115px square. On phones it sits above the
+          title, so the title keeps the width it needs. */}
+      {office.thumbnail && (
+        <div
+          data-tina-field={tinaField(office, "thumbnail")}
+          className="relative size-16 shrink-0 overflow-hidden rounded-2xl border-0.75 border-stroke-weak shadow-sm md:size-20 lg:size-24 dark:border-hairline"
         >
-          {office.name}
-        </h1>
+          <Image
+            src={office.thumbnail}
+            alt=""
+            fill
+            priority
+            sizes="108px"
+            className="!my-0 object-cover"
+          />
+        </div>
       )}
-      {place && (
-        <p className="m-0 flex items-center gap-2 text-base font-light text-muted-foreground">
-          <FiMapPin aria-hidden className="size-4 text-brand" />
-          {place}
+      <div className="flex min-w-0 flex-col gap-4">
+        <p className="m-0 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand">
+          {office.addressCountry && (
+            <Flag
+              country={office.addressCountry as Countries}
+              width={20}
+              height={20}
+              className="rounded-sm"
+            />
+          )}
+          SSW offices &middot; {office.addressCountry}
         </p>
-      )}
+
+        {/* The title is set exactly as ProductHero sets it, so the office
+            pages read the same as the product pages they share a layout with. */}
+        {office.name && (
+          <h1
+            data-tina-field={tinaField(office, "name")}
+            // m-0 p-0: styles.css gives every h1 `my-4 pb-5 pt-15`.
+            className="m-0 p-0 text-4xl font-medium leading-tight tracking-tight text-foreground lg:text-5xl"
+          >
+            {office.name}
+          </h1>
+        )}
+        {place && (
+          <p className="m-0 flex items-center gap-2 text-base font-light text-muted-foreground">
+            <FiMapPin aria-hidden className="size-4 text-brand" />
+            {place}
+          </p>
+        )}
+      </div>
     </header>
   );
 };
