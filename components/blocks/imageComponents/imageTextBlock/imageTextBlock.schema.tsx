@@ -6,6 +6,7 @@ import { listItemSchema } from "../../../blocksSubtemplates/listItem.schema";
 import { pillGroupSchema } from "../../../blocksSubtemplates/pillGroup";
 import { buttonSchema } from "../../../button/templateButton.schema";
 import { ImageComponentLayoutSchema } from "../ImageComponentLayoutSchema";
+import { recognitionBadgesField } from "../../v3/shared/recognitionBadge.schema";
 export const ImageTextBlockSchema: Template = {
   name: "imageTextBlock",
   label: "<V2> Image Text Block",
@@ -94,6 +95,11 @@ export const ImageTextBlockSchema: Template = {
       //@ts-expect-error – fields are not being recognized
       fields: pillGroupSchema,
     },
+    recognitionBadgesField(
+      "recognitionBadges",
+      "Badges",
+      "Optional small badges shown beneath the description, e.g. a partner accreditation."
+    ),
     {
       name: "featureColumns",
       label: "Feature Columns",

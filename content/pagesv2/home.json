@@ -400,7 +400,7 @@
       "recognitionHeading": "Trusted & Recognized",
       "recognitionBadges": [
         {
-          "label": "We ♥ Microsoft - Solutions Partner",
+          "label": "We ♥ Microsoft",
           "customImage": {
             "imageSource": "/images/logos/msoft-4-squares.png",
             "imageHeight": 960,
@@ -408,7 +408,7 @@
           }
         },
         {
-          "label": "Specialist - AI Apps on Microsoft Azure",
+          "label": "Solutions Partner for Cloud & AI Platforms",
           "customImage": {
             "imageSource": "/images/logos/msoft-4-squares.png",
             "imageHeight": 960,
