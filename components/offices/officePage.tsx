@@ -36,6 +36,7 @@ type RichText = TinaMarkdownContent & { children?: unknown[] };
 
 type Office = OfficeContact & {
   seo?: { title?: string | null } | null;
+  coverImg?: string | null;
   thumbnail?: string | null;
   map?: string | null;
   aboutUs?: RichText | null;
@@ -242,24 +243,41 @@ const OfficeHero = ({ office }: { office: Office }) => {
 
   return (
     <header className="flex flex-col items-start gap-4 pt-6 sm:flex-row sm:items-center sm:gap-6">
-      {/* The city thumbnail from the /offices index, so each page is visibly
-          the one picked from the index. 144px on desktop (the artwork is
-          115px square, the only size every office has). On phones it sits
-          above the title, so the title keeps the width it needs. */}
-      {office.thumbnail && (
+      {/* The city banner, shown whole and small (it carries the city's name in
+          its corner, so it isn't cropped). Offices without a banner fall back
+          to the square thumbnail from the /offices index. On phones the image
+          sits above the title, so the title keeps the width it needs. */}
+      {office.coverImg ? (
         <div
-          data-tina-field={tinaField(office, "thumbnail")}
-          className="relative size-20 shrink-0 overflow-hidden rounded-2xl border-0.75 border-stroke-weak shadow-sm md:size-28 lg:size-32 dark:border-hairline"
+          data-tina-field={tinaField(office, "coverImg")}
+          className="w-full shrink-0 overflow-hidden rounded-2xl border-0.75 border-stroke-weak shadow-sm sm:w-60 lg:w-72 dark:border-hairline"
         >
           <Image
-            src={office.thumbnail}
+            src={office.coverImg}
             alt=""
-            fill
+            width={2280}
+            height={820}
             priority
-            sizes="144px"
-            className="!my-0 object-cover"
+            sizes="(min-width: 640px) 324px, 100vw"
+            className="!my-0 block h-auto w-full"
           />
         </div>
+      ) : (
+        office.thumbnail && (
+          <div
+            data-tina-field={tinaField(office, "thumbnail")}
+            className="relative size-20 shrink-0 overflow-hidden rounded-2xl border-0.75 border-stroke-weak shadow-sm md:size-28 lg:size-32 dark:border-hairline"
+          >
+            <Image
+              src={office.thumbnail}
+              alt=""
+              fill
+              priority
+              sizes="144px"
+              className="!my-0 object-cover"
+            />
+          </div>
+        )
       )}
       <div className="flex min-w-0 flex-col gap-4">
         <p className="m-0 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand">
