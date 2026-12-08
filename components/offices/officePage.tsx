@@ -12,6 +12,7 @@ import {
   productSectionStack,
 } from "@/components/products/template/productShell";
 import { ProductVideo } from "@/components/products/template/productVideo";
+import { TikTokEmbed } from "@/components/embeds/tiktokEmbed";
 import type { Countries } from "@/components/util/constants/country";
 import { cn } from "@/lib/utils";
 import { removeExtension } from "@/services/client/utils.service";
@@ -50,10 +51,22 @@ const hasContent = (content?: RichText | null) =>
   Boolean(content?.children?.length);
 
 // Videos in any office field get the template's click-to-play card, with its
-// duration chip and caption, instead of the legacy embed.
+// duration chip, instead of the legacy embed. Every video, YouTube or TikTok,
+// gets the same bold, left-aligned "Video: {caption} ({duration})" caption.
 const videoComponents = {
   VideoEmbed: (props) => (
-    <ProductVideo data={props} className="not-first:mt-8" />
+    <ProductVideo
+      data={props}
+      captionStyle="figure"
+      className="not-first:mt-8"
+    />
+  ),
+  TikTokEmbed: (props) => (
+    <TikTokEmbed
+      {...props}
+      className="mx-0 mb-0 mt-8 lg:w-full"
+      captionClassName="mt-4 text-left text-foreground"
+    />
   ),
 };
 
