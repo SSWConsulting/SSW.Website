@@ -59,7 +59,6 @@ const Card = ({ data, placeholder, className }: CardProps) => {
           </div>
         )
       )}
-      <Icon data={{ name: data.icon }} className="size-6 text-sswRed" />
       {data.chips && <PillGroup data={data.chips} />}
       {data.eyebrow && (
         <p
@@ -69,12 +68,19 @@ const Card = ({ data, placeholder, className }: CardProps) => {
           {data.eyebrow}
         </p>
       )}
-      <h3
-        className="pb-2 text-xl font-semibold leading-6 dark:text-gray-200"
-        data-tina-field={tinaField(data, "heading")}
-      >
-        {data.heading}
-      </h3>
+      {/* The icon sits beside the title, at the title's line height, so it
+          reads as part of it rather than floating above. */}
+      <div className="flex items-start gap-3 pb-2">
+        {data.icon && (
+          <Icon data={{ name: data.icon }} className="size-6 text-sswRed" />
+        )}
+        <h3
+          className="text-xl font-semibold leading-6 dark:text-gray-200"
+          data-tina-field={tinaField(data, "heading")}
+        >
+          {data.heading}
+        </h3>
+      </div>
       {data.description && (
         <p
           className="text-base font-light dark:text-gray-300"
