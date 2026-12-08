@@ -174,7 +174,7 @@
         {
           "guid": "ye7r7",
           "image": "",
-          "altText": "Speed Up Your Apps",
+          "altText": "Faster apps, measured",
           "chips": [
             {
               "chipText": "",
@@ -186,23 +186,23 @@
             }
           ],
           "icon": "BiTachometer",
-          "heading": "Speed Up Your Apps",
-          "description": ".NET's latest updates are all about performance, and we'll make sure you're getting the most out of it.",
+          "heading": "Faster apps, measured",
+          "description": "We prove the gains with numbers, not promises.",
           "featureList": {
             "features": [
               {
-                "heading": "Faster Performance",
-                "description": "Code executes quicker due to JIT compiler and runtime optimizations.",
+                "heading": "Benchmarks before and after",
+                "description": "You see the speed and memory gains, not just hear about them.",
                 "icon": "BiCheck"
               },
               {
-                "heading": "Reduced Load Times",
-                "description": "Benefit from quicker startup via ReadyToRun (R2R) compilation and optimized assembly loading.",
+                "heading": "New features where they count",
+                "description": "We update the hot paths of your code to use what's new in .NET 10.",
                 "icon": "BiCheck"
               },
               {
-                "heading": "Lower Memory Use",
-                "description": "NET is now leaner with improved Garbage Collection and efficient data structures.",
+                "heading": "Lower hosting costs",
+                "description": "A leaner app needs less infrastructure.",
                 "icon": "BiCheck"
               }
             ]
@@ -214,7 +214,7 @@
         {
           "guid": "imtiro",
           "image": "",
-          "altText": "Skip the Upgrade Hassles",
+          "altText": "An upgrade without surprises",
           "chips": [
             {
               "chipText": "",
@@ -222,23 +222,23 @@
             }
           ],
           "icon": "BiSkipNext",
-          "heading": "Skip the Upgrade Hassles",
-          "description": "We've already solved the tricky bits of .NET migrations. Avoid common pitfalls with",
+          "heading": "An upgrade without surprises",
+          "description": "We find the risks before your users do.",
           "featureList": {
             "features": [
               {
-                "heading": "Built-in security patches ",
-                "description": " We'll ensure you're on the latest security patches.",
+                "heading": "Breaking changes mapped first",
+                "description": "We find and fix them before they reach your users.",
                 "icon": "BiCheck"
               },
               {
-                "heading": "Breaking changes mapped out",
-                "description": "We identify and address breaking changes before they impact your users.",
+                "heading": "Tests around what matters",
+                "description": "We add tests to your critical paths before changing anything.",
                 "icon": "BiCheck"
               },
               {
-                "heading": "Testing You Can Trust",
-                "description": "We've got test suites ready to go, so your upgrade goes smoothly.",
+                "heading": "Minimal downtime",
+                "description": "Staged rollouts, with a way back if something goes wrong.",
                 "icon": "BiCheck"
               }
             ]
@@ -250,7 +250,7 @@
         {
           "guid": "m0bkqf",
           "image": "",
-          "altText": "Beyond Basic Migration",
+          "altText": "Supported until 2028",
           "chips": [
             {
               "chipText": "",
@@ -258,23 +258,23 @@
             }
           ],
           "icon": "BiRocket",
-          "heading": "Beyond Basic Migration",
-          "description": "Our team isn't just good with upgrades. We're .NET experts and can optimize your code for this new version.",
+          "heading": "Supported until 2028",
+          "description": "Stay patched now and ready for the next release.",
           "featureList": {
             "features": [
               {
-                "heading": "Find and fix bottlenecks",
-                "description": "We'll pinpoint where your code can be improved and make it faster using new .NET features.",
+                "heading": "Long-term support",
+                "description": ".NET 10 gets security patches until November 2028.",
                 "icon": "BiCheck"
               },
               {
-                "heading": "Catch security issues early",
-                "description": "We hunt for potential security issues.",
+                "heading": "Security issues found",
+                "description": "We check your dependencies and code for known vulnerabilities.",
                 "icon": "BiCheck"
               },
               {
-                "heading": "Plan your next tech moves",
-                "description": "We'll make sure your apps are ready for what's coming next in .NET.",
+                "heading": "A plan for what's next",
+                "description": "A roadmap that makes your next upgrade routine.",
                 "icon": "BiCheck"
               }
             ]
