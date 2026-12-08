@@ -69,13 +69,14 @@ const Card = ({ data, placeholder, className }: CardProps) => {
         </p>
       )}
       {/* The icon sits beside the title, at the title's line height, so it
-          reads as part of it rather than floating above. */}
-      <div className="flex items-start gap-3 pb-2">
+          reads as part of it rather than floating above. The global h3 top
+          margin moves to the row so the icon lines up with the text. */}
+      <div className="mt-3 flex items-start gap-3 pb-2">
         {data.icon && (
           <Icon data={{ name: data.icon }} className="size-6 text-sswRed" />
         )}
         <h3
-          className="text-xl font-semibold leading-6 dark:text-gray-200"
+          className="mt-0 text-xl font-semibold leading-6 dark:text-gray-200"
           data-tina-field={tinaField(data, "heading")}
         >
           {data.heading}
