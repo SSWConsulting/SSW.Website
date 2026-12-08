@@ -243,23 +243,22 @@ const OfficeHero = ({ office }: { office: Office }) => {
 
   return (
     <header className="flex flex-col items-start gap-4 pt-6 sm:flex-row sm:items-center sm:gap-6">
-      {/* The city banner, shown whole and small (it carries the city's name in
-          its corner, so it isn't cropped). Offices without a banner fall back
-          to the square thumbnail from the /offices index. On phones the image
-          sits above the title, so the title keeps the width it needs. */}
+      {/* A 4:3 crop of the city banner, anchored to its bottom-right corner
+          so the city name printed there stays in view. Offices without a
+          banner fall back to the square thumbnail from the /offices index.
+          On phones the image sits above the title. */}
       {office.coverImg ? (
         <div
           data-tina-field={tinaField(office, "coverImg")}
-          className="w-full shrink-0 overflow-hidden rounded-2xl border-0.75 border-stroke-weak shadow-sm sm:w-60 lg:w-72 dark:border-hairline"
+          className="relative aspect-4/3 w-40 shrink-0 overflow-hidden rounded-2xl border-0.75 border-stroke-weak shadow-sm lg:w-44 dark:border-hairline"
         >
           <Image
             src={office.coverImg}
             alt=""
-            width={2280}
-            height={820}
+            fill
             priority
-            sizes="(min-width: 640px) 324px, 100vw"
-            className="!my-0 block h-auto w-full"
+            sizes="(min-width: 1024px) 198px, 180px"
+            className="!my-0 object-cover object-right-bottom"
           />
         </div>
       ) : (
