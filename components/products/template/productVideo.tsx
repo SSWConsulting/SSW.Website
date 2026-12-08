@@ -13,11 +13,6 @@ type ProductVideoProps = {
   className?: string;
   /** Set on the hero video so its poster can be preloaded as the LCP image. */
   priority?: boolean;
-  /**
-   * "figure": the site's figure caption rule, bold and in the form
-   * "Video: {caption} ({duration})". Used where videos sit in body copy.
-   */
-  captionStyle?: "muted" | "figure";
 };
 
 // 16/9 video with the site's standard click-to-play thumbnail, plus the
@@ -27,7 +22,6 @@ export const ProductVideo = ({
   data,
   className,
   priority,
-  captionStyle = "muted",
 }: ProductVideoProps) => {
   if (!data?.url) return null;
 
@@ -52,20 +46,9 @@ export const ProductVideo = ({
       {data.caption && (
         <figcaption
           data-tina-field={tinaField(data, "caption")}
-          className={
-            captionStyle === "figure"
-              ? "mt-4 text-left font-bold text-foreground"
-              : "mt-4 text-sm text-muted-foreground"
-          }
+          className="mt-4 text-sm text-muted-foreground"
         >
-          {captionStyle === "figure" ? (
-            <>
-              Video: {data.caption}
-              {data.duration && <> ({data.duration})</>}
-            </>
-          ) : (
-            data.caption
-          )}
+          {data.caption}
         </figcaption>
       )}
     </figure>

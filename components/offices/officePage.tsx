@@ -11,8 +11,6 @@ import {
   productPageContainer,
   productSectionStack,
 } from "@/components/products/template/productShell";
-import { ProductVideo } from "@/components/products/template/productVideo";
-import { TikTokEmbed } from "@/components/embeds/tiktokEmbed";
 import type { Countries } from "@/components/util/constants/country";
 import { cn } from "@/lib/utils";
 import { removeExtension } from "@/services/client/utils.service";
@@ -24,6 +22,7 @@ import { MdDirectionsBus, MdFlight, MdLocalParking } from "react-icons/md";
 import { tinaField } from "tinacms/dist/react";
 import { TinaMarkdown, type TinaMarkdownContent } from "tinacms/dist/rich-text";
 import { OfficeGallery, type GalleryItem } from "./officeGallery";
+import { OfficeTikTok, OfficeVideo } from "./officeVideo";
 import { OFFICE_SECTIONS, OfficeSection, officeCard } from "./officeSection";
 import {
   OfficeSidebar,
@@ -54,20 +53,8 @@ const hasContent = (content?: RichText | null) =>
 // duration chip, instead of the legacy embed. Every video, YouTube or TikTok,
 // gets the same bold, left-aligned "Video: {caption} ({duration})" caption.
 const videoComponents = {
-  VideoEmbed: (props) => (
-    <ProductVideo
-      data={props}
-      captionStyle="figure"
-      className="not-first:mt-8"
-    />
-  ),
-  TikTokEmbed: (props) => (
-    <TikTokEmbed
-      {...props}
-      className="mx-0 mb-0 mt-8 lg:w-full"
-      captionClassName="mt-4 text-left text-foreground"
-    />
-  ),
+  VideoEmbed: (props) => <OfficeVideo {...props} />,
+  TikTokEmbed: (props) => <OfficeTikTok {...props} />,
 };
 
 // Body text at the size and line height of the product pages' body (18px,
