@@ -158,8 +158,10 @@
         "mediaType": "youtube",
         "placement": "Right",
         "verticalPlacement": "Top",
-        "youtubeUrl": "https://youtu.be/N9QOoTwOo_U?si=nFwcvCSFgc0k37Nn",
-        "altText": "Strategic .NET 10 Migration: A Phased Approach"
+        "youtubeUrl": "https://www.youtube.com/watch?v=ol6Jbrp06CE",
+        "videoCaption": "Modernizing .NET Applications",
+        "videoDuration": "1 hr 15 min",
+        "altText": "Modernizing .NET Applications"
       },
       "_template": "accordionBlock"
     },
