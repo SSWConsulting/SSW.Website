@@ -54,7 +54,7 @@
         "mobilePlacement": "Above",
         "imageHeight": 700,
         "imageWidth": 1400,
-        "youtubeUrl": "https://www.youtube.com/watch?v=gQ9Dg5WuUtQ"
+        "youtubeUrl": "https://www.youtube.com/watch?v=N9QOoTwOo_U"
       },
       "_template": "imageTextBlock"
     },
@@ -116,23 +116,23 @@
       "body": "Your .NET applications need care and planning to upgrade to the latest version. The payoff? More stable, efficient systems that keep your business running at top speed. We’ll handle upgrades so you can sleep at night, knowing your vital operations won’t skip a beat. ",
       "accordionItems": [
         {
-          "label": "Phase 1: Understanding Your .NET Landscape",
+          "label": "Phase 1: Understanding your .NET landscape",
           "content": "We start with a comprehensive evaluation of your current system through our **Specification Review.** This critical first step helps us:\n\n* Map out your application's architecture and dependencies: Gain a clear understanding of your currently used .NET Framework or older .NET version, identifying all components and their inter-relationships for a smoother upgrade process.\n* Identify potential migration challenges and compatibility issues: Proactively pinpoint roadblocks and latest version compatibility concerns early on, minimizing risks during the migration execution. This is where our expertise with tools like the .NET Upgrade Assistant and Microsoft's GitHub Copilot Modernization Agent proves invaluable.\n* Document critical business functionality that must be preserved: Ensure no essential features are overlooked during the .NET upgrade, safeguarding core business operations throughout the migration to the latest .NET framework.\n* Assess your team's readiness and training needs: Evaluate your team's current skill set and identify any training requirements to effectively manage and maintain your applications post .NET upgrade.\n"
         },
         {
-          "label": "Phase 2: Tailoring the Right Migration Path",
+          "label": "Phase 2: Tailoring the right migration path",
           "content": "Based on the assessment, we'll recommend the optimal migration strategy for your specific needs. We often leverage two proven approaches:\n\nStrangler Fig Method: Gradual and Low-Risk for Complex Applications\n\nPerfect for larger, more complex applications, this migration approach allows us to replace older parts incrementally, ensuring system stability and minimal business disruption. This upgrade strategy is ideal when you need to:\n\n* Keep critical systems running 24/7: Maintain continuous uptime and availability for mission-critical applications throughout the .NET upgrade.\n* Test changes safely in production: Implement and validate changes in a controlled, live environment, reducing the risks associated with a large-scale .NET migration.\n* Manage risk with gradual updates: Mitigate potential issues by rolling out the .NET upgrade in manageable stages, ensuring a more controlled and predictable migration process.\n\nBig Bang Approach: Swift and Efficient for Simpler Systems\n\nBuilt for smaller applications or scenarios requiring a rapid transition, the Big Bang approach involves upgrading everything at once in a coordinated effort. This upgrade strategy is most suitable when you:\n\n* Have a simpler codebase: Applications with fewer dependencies and less complexity can benefit from a faster, more direct .NET migration.\n* Need to move fast: Accelerate your .NET upgrade timeline when speed is paramount, quickly realizing the benefits of the latest version's performance\n* Can handle brief downtime: This approach may involve a short, planned downtime window for the final cutover.\n"
         },
         {
-          "label": "Phase 3: Charting Your Course to the latest version",
+          "label": "Phase 3: Charting your course to the latest version",
           "content": "For each part of your system, we'll pick one of these three paths:\n\nPath 1: Refactor - Enhance and Optimize Existing Code\n\n* Add .NET's new features to your existing code: Modernize your application by strategically incorporating the latest enhancements and functionalities offered.\n* Keep your business logic intact while making it faster: Preserve your core business rules and processes while leveraging .NET's performance improvements to optimize efficiency.\n* Get your packages and dependencies up to date: Ensure compatibility and security by updating all necessary packages and dependencies.\n\nPath 2: Replace - Modernize Components with Superior Alternatives\n\n* Find better options for older components: Identify outdated or inefficient components within your system and explore modern, more performant replacements.\n* Pick third-party tools that fit your needs: Select and integrate best-of-breed third-party tools and libraries that align with your specific requirements and .NET ecosystem.\n* Hook everything into your current setup smoothly: Ensure seamless integration of new components and tools into your existing infrastructure during the .NET upgrade, maintaining overall system coherence.\n\nPath 3: Rebuild - A Fresh Start with Modern Architecture\n\n* Start fresh when old code isn't worth fixing: For legacy or heavily technical debt-laden components, a complete rebuild may be the most effective path to a future-proof .NET application.\n* Build with clean, modern patterns: Leverage contemporary architectural patterns and best practices to create a robust and maintainable .NET solution.\n* Use the latest .NET's best features from the ground up: Capitalize on the full potential of .NET's cutting-edge capabilities by designing and developing new components from scratch, optimized for the latest framework.\n"
         },
         {
-          "label": "Phase 4: Proven Development Practices in Action",
+          "label": "Phase 4: Proven development practices in action",
           "content": "During the migration execution phase, we adhere to industry-leading development practices to guarantee a smooth and reliable .NET upgrade:\n\n* Run parallel test environments to catch issues early: Establish comprehensive testing environments that mirror production to identify and resolve potential issues before they impact live systems during the migration.\n* Deploy through automated CI/CD pipelines: Implement robust Continuous Integration and Continuous Deployment (CI/CD) pipelines to automate the deployment process, ensuring consistency and reducing manual errors.\n* Test thoroughly at every step: Conduct rigorous testing at each stage of the .NET migration process, including unit, integration, and user acceptance testing, to validate functionality and performance.\n* Watch system health in real-time: Implement real-time monitoring and logging to track system performance and identify any anomalies during and after the .NET upgrade, ensuring immediate issue detection and resolution\n* Keep rollback plans ready (just in case): Develop and maintain comprehensive rollback plans to quickly revert to the previous system state in the unlikely event of critical issues during the migration.\n"
         },
         {
-          "label": "Phase 5: Ensuring Peak Performance and Long-Term Success",
+          "label": "Phase 5: Ensuring peak performance and long-term success",
           "content": "After the upgrade, we make sure everything runs at peak performance:\n\n* Speed up slow spots in your code: Identify and address performance bottlenecks within your code, leveraging .NET's performance enhancements to maximize application speed and responsiveness.\n* Lock down security: Implement robust security measures and best practices to protect your .NET applications from potential vulnerabilities, ensuring a secure and reliable environment.\n* Train your team on the new setup: Provide comprehensive training and knowledge transfer to your team, empowering them to effectively manage and maintain your newly upgraded .NET systems.\n* Update all your docs: Ensure all documentation is updated to reflect the .NET upgrade, providing a clear and accurate reference for ongoing maintenance and development.\n* Set up long-term monitoring: Establish proactive, long-term monitoring solutions to continuously track system health, performance, and security, ensuring the ongoing stability and efficiency of your .NET applications.\n"
         }
       ],
@@ -158,8 +158,10 @@
         "mediaType": "youtube",
         "placement": "Right",
         "verticalPlacement": "Top",
-        "youtubeUrl": "https://youtu.be/N9QOoTwOo_U?si=nFwcvCSFgc0k37Nn",
-        "altText": "Strategic .NET 10 Migration: A Phased Approach"
+        "youtubeUrl": "https://www.youtube.com/watch?v=ol6Jbrp06CE",
+        "videoCaption": "Modernizing .NET Applications",
+        "videoDuration": "1 hr 15 min",
+        "altText": "Modernizing .NET Applications"
       },
       "_template": "accordionBlock"
     },
@@ -174,7 +176,7 @@
         {
           "guid": "ye7r7",
           "image": "",
-          "altText": "Speed Up Your Apps",
+          "altText": "Faster apps, measured",
           "chips": [
             {
               "chipText": "",
@@ -186,23 +188,23 @@
             }
           ],
           "icon": "BiTachometer",
-          "heading": "Speed Up Your Apps",
-          "description": ".NET's latest updates are all about performance, and we'll make sure you're getting the most out of it.",
+          "heading": "Faster apps, measured",
+          "description": "We prove the gains with numbers, not promises.",
           "featureList": {
             "features": [
               {
-                "heading": "Faster Performance",
-                "description": "Code executes quicker due to JIT compiler and runtime optimizations.",
+                "heading": "Benchmarks before and after",
+                "description": "You see the speed and memory gains, not just hear about them.",
                 "icon": "BiCheck"
               },
               {
-                "heading": "Reduced Load Times",
-                "description": "Benefit from quicker startup via ReadyToRun (R2R) compilation and optimized assembly loading.",
+                "heading": "New features where they count",
+                "description": "We update the hot paths of your code to use what's new in .NET 10.",
                 "icon": "BiCheck"
               },
               {
-                "heading": "Lower Memory Use",
-                "description": "NET is now leaner with improved Garbage Collection and efficient data structures.",
+                "heading": "Lower hosting costs",
+                "description": "A leaner app needs less infrastructure.",
                 "icon": "BiCheck"
               }
             ]
@@ -214,7 +216,7 @@
         {
           "guid": "imtiro",
           "image": "",
-          "altText": "Skip the Upgrade Hassles",
+          "altText": "An upgrade without surprises",
           "chips": [
             {
               "chipText": "",
@@ -222,23 +224,23 @@
             }
           ],
           "icon": "BiSkipNext",
-          "heading": "Skip the Upgrade Hassles",
-          "description": "We've already solved the tricky bits of .NET migrations. Avoid common pitfalls with",
+          "heading": "An upgrade without surprises",
+          "description": "We find the risks before your users do.",
           "featureList": {
             "features": [
               {
-                "heading": "Built-in security patches ",
-                "description": " We'll ensure you're on the latest security patches.",
+                "heading": "Breaking changes mapped first",
+                "description": "We find and fix them before they reach your users.",
                 "icon": "BiCheck"
               },
               {
-                "heading": "Breaking changes mapped out",
-                "description": "We identify and address breaking changes before they impact your users.",
+                "heading": "Tests around what matters",
+                "description": "We add tests to your critical paths before changing anything.",
                 "icon": "BiCheck"
               },
               {
-                "heading": "Testing You Can Trust",
-                "description": "We've got test suites ready to go, so your upgrade goes smoothly.",
+                "heading": "Minimal downtime",
+                "description": "Staged rollouts, with a way back if something goes wrong.",
                 "icon": "BiCheck"
               }
             ]
@@ -250,7 +252,7 @@
         {
           "guid": "m0bkqf",
           "image": "",
-          "altText": "Beyond Basic Migration",
+          "altText": "Supported until 2028",
           "chips": [
             {
               "chipText": "",
@@ -258,23 +260,23 @@
             }
           ],
           "icon": "BiRocket",
-          "heading": "Beyond Basic Migration",
-          "description": "Our team isn't just good with upgrades. We're .NET experts and can optimize your code for this new version.",
+          "heading": "Supported until 2028",
+          "description": "Stay patched now and ready for the next release.",
           "featureList": {
             "features": [
               {
-                "heading": "Find and fix bottlenecks",
-                "description": "We'll pinpoint where your code can be improved and make it faster using new .NET features.",
+                "heading": "Long-term support",
+                "description": ".NET 10 gets security patches until November 2028.",
                 "icon": "BiCheck"
               },
               {
-                "heading": "Catch security issues early",
-                "description": "We hunt for potential security issues.",
+                "heading": "Security issues found",
+                "description": "We check your dependencies and code for known vulnerabilities.",
                 "icon": "BiCheck"
               },
               {
-                "heading": "Plan your next tech moves",
-                "description": "We'll make sure your apps are ready for what's coming next in .NET.",
+                "heading": "A plan for what's next",
+                "description": "A roadmap that makes your next upgrade routine.",
                 "icon": "BiCheck"
               }
             ]
@@ -297,11 +299,11 @@
       },
       "heading": "BizCover: From microservice maze to monolith magic",
       "isH1": false,
-      "description": "We Marie Kondo'd [BizCover's](https://www.bizcover.com.au/) codebase, swapping their microservice sprawl for a tidy .NET8 modular monolith (MoMo). Domain-driven design helped us define the modules, while OpenTelemetry, Prometheus, and Grafana kept things monitored.\n",
+      "description": "We Marie Kondo'd [BizCover's](https://www.bizcover.com.au/) codebase, swapping their microservice sprawl for a tidy .NET modular monolith (MoMo). Domain-driven design helped us define the modules, while OpenTelemetry, Prometheus, and Grafana kept things monitored.\n",
       "tabletTextAlignment": "Left",
       "chips": [
         {
-          "chipText": ".NET8",
+          "chipText": ".NET",
           "chipType": "filledChip"
         },
         {
