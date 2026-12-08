@@ -45,14 +45,11 @@ runs:
         $alreadyGone = 0
         foreach ($o in $orphans) {
           $output = az acr repository delete -n $env:ACR_NAME -t "$($env:IMAGE_NAME)@$($o.digest)" --yes 2>&1
-          if ($LASTEXITCODE -eq 0) { continue }
-          $output = $output | Out-String
-          if ($output -match "manifest $([regex]::Escape($o.digest)) is not found") {
-            $alreadyGone++
-          } else {
-            Write-Host $output
-            $failed++
-          }
+          $code = $LASTEXITCODE
+          $text = ($output | Out-String).Trim()
+          Write-Host $text
+          if ($code -eq 0) { continue }
+          if ($text -match "manifest $([regex]::Escape($o.digest)) is not found") { $alreadyGone++ } else { $failed++ }
         }
         Write-Host "✅ Deleted $(@($orphans).Count - $failed - $alreadyGone) orphaned manifests ($alreadyGone already gone), kept $($protected.Count) index children"
         if ($failed -gt 0) { throw "$failed orphaned manifest deletes failed" }
