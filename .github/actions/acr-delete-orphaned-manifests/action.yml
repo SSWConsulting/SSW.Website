@@ -56,3 +56,5 @@ runs:
         }
         Write-Host "✅ Deleted $(@($orphans).Count - $failed - $alreadyGone) orphaned manifests ($alreadyGone already gone), kept $($protected.Count) index children"
         if ($failed -gt 0) { throw "$failed orphaned manifest deletes failed" }
+        # The runner exits with $LASTEXITCODE, which a last "not found" delete leaves non-zero.
+        exit 0
