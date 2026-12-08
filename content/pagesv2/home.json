@@ -320,17 +320,17 @@
           "sswPeople": "https://www.ssw.com.au/people/adam-cogan/"
         },
         {
-          "name": "Ulysses Maclaren",
-          "role": "COO",
+          "name": "Levi Jackson",
+          "role": "VP of Operations",
           "image": {
-            "altText": "uly-maclaren",
-            "imageSource": "/images/people-carousel/uly-nobg.png",
-            "imageHeight": 534,
+            "altText": "levi-jackson",
+            "imageSource": "/images/people-carousel/levi-nobg.png",
+            "imageHeight": 533,
             "imageWidth": 533
           },
-          "linkedin": "https://www.linkedin.com/in/ulyssesmaclaren/",
-          "twitter": "https://x.com/ulyssesmac",
-          "sswPeople": "https://www.ssw.com.au/people/ulysses-maclaren/"
+          "linkedin": "https://www.linkedin.com/in/levi-jackson-ssw",
+          "github": "https://github.com/Levijj22",
+          "sswPeople": "https://www.ssw.com.au/people/levi-jackson/"
         },
         {
           "name": "Calum Simpson",
@@ -400,7 +400,7 @@
       "recognitionHeading": "Trusted & Recognized",
       "recognitionBadges": [
         {
-          "label": "We ♥ Microsoft - Solutions Partner",
+          "label": "We ♥ Microsoft",
           "customImage": {
             "imageSource": "/images/logos/msoft-4-squares.png",
             "imageHeight": 960,
@@ -408,7 +408,7 @@
           }
         },
         {
-          "label": "Specialist - AI Apps on Microsoft Azure",
+          "label": "Solutions Partner for Cloud & AI Platforms",
           "customImage": {
             "imageSource": "/images/logos/msoft-4-squares.png",
             "imageHeight": 960,
