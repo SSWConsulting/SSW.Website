@@ -211,51 +211,44 @@ const PAYMENT_ROWS = [
   ["acn", "ACN"],
 ] as const;
 
-// Decorative cards for the "Card payments" panel, fanned out like a hand.
+// A small fanned stack of cards beside the "Card payments" title. It spreads a
+// little when the panel is hovered.
 const PAYMENT_NETWORKS = [
   {
     name: "Visa",
-    className: "bg-gradient-to-br from-indigo-700 to-indigo-950",
-    position:
-      "-rotate-12 -translate-x-16 sm:-translate-x-40 sm:group-hover:-translate-x-44",
+    className: "bg-gradient-to-br from-indigo-600 to-indigo-950",
+    position: "-rotate-12 -translate-x-6 group-hover:-translate-x-8",
   },
   {
     name: "Mastercard",
-    className: "bg-gradient-to-br from-neutral-700 to-neutral-950",
-    position:
-      "-rotate-3 -translate-x-5 sm:-translate-x-14 sm:group-hover:-translate-x-16",
+    className: "bg-gradient-to-br from-neutral-600 to-neutral-950",
+    position: "-rotate-3 -translate-x-2 group-hover:-translate-x-3",
   },
   {
     name: "Amex",
-    className: "bg-gradient-to-br from-sky-500 to-sky-800",
-    position:
-      "rotate-3 translate-x-5 sm:translate-x-14 sm:group-hover:translate-x-16",
+    className: "bg-gradient-to-br from-sky-400 to-sky-800",
+    position: "rotate-3 translate-x-2 group-hover:translate-x-3",
   },
   {
     name: "Diners Club",
     className: "bg-gradient-to-br from-red-500 to-red-800",
-    position:
-      "rotate-12 translate-x-16 sm:translate-x-40 sm:group-hover:translate-x-44",
+    position: "rotate-12 translate-x-6 group-hover:translate-x-8",
   },
 ] as const;
 
 const CardFan = () => (
-  <div aria-hidden className="relative mx-auto mt-12 h-44 w-full sm:h-56">
+  <div aria-hidden className="relative h-10 w-24 flex-none">
     {PAYMENT_NETWORKS.map((network) => (
-      <div
+      <span
         key={network.name}
         className={cn(
-          "absolute bottom-0 left-1/2 -ml-20 flex h-28 w-40 origin-bottom flex-col justify-between rounded-xl p-4 text-white shadow-2xl ring-1 ring-white/10 motion-safe:transition-transform motion-safe:duration-500 sm:-ml-28 sm:h-36 sm:w-56",
+          "absolute bottom-0 left-1/2 -ml-6 h-8 w-12 origin-bottom rounded-md shadow-md ring-1 ring-white/10 motion-safe:transition-transform motion-safe:duration-300",
           network.className,
           network.position
         )}
       >
-        <span className="h-6 w-9 rounded-md bg-gradient-to-br from-amber-200 to-amber-500" />
-        <span className="text-xs tracking-widest text-white/60">
-          •••• •••• ••••
-        </span>
-        <span className="text-xs font-semibold sm:text-sm">{network.name}</span>
-      </div>
+        <span className="absolute left-1.5 top-1.5 h-2 w-3 rounded-sm bg-gradient-to-br from-amber-200 to-amber-500" />
+      </span>
     ))}
   </div>
 );
@@ -266,6 +259,7 @@ const PaymentPanel = ({
   content,
   className,
   tinaFieldName,
+  aside,
   children,
 }: {
   icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
@@ -273,20 +267,26 @@ const PaymentPanel = ({
   content: TinaMarkdownContent | null;
   className?: string;
   tinaFieldName?: string;
+  aside?: React.ReactNode;
   children?: React.ReactNode;
 }) => (
-  <div className={cn(themedCard, "relative p-8 md:p-10", className)}>
-    <span className="inline-flex size-12 items-center justify-center rounded-full bg-brand-subtle text-brand">
-      <Icon aria-hidden className="size-6" />
-    </span>
-    <h3 className="m-0 mt-6 p-0 text-2xl font-semibold tracking-tight text-foreground">
-      {title}
-    </h3>
+  <div className={cn(themedCard, "p-6", className)}>
+    <div className="flex items-center justify-between gap-4">
+      <div className="flex items-center gap-3">
+        <span className="inline-flex size-10 flex-none items-center justify-center rounded-full bg-brand-subtle text-brand">
+          <Icon aria-hidden className="size-5" />
+        </span>
+        <h3 className="m-0 whitespace-nowrap p-0 text-lg font-semibold tracking-tight text-foreground">
+          {title}
+        </h3>
+      </div>
+      {aside}
+    </div>
     {content && (
       <div
         className={cn(
           themedProse,
-          "mt-3 text-base leading-relaxed prose-p:my-0 prose-p:mt-3 first:prose-p:mt-0"
+          "mt-4 text-sm leading-relaxed prose-p:my-0 prose-p:mt-2 first:prose-p:mt-0"
         )}
         data-tina-field={tinaFieldName}
       >
@@ -307,50 +307,44 @@ const PaymentSection = ({ block }) => {
       <p className={eyebrow}>Paying an invoice</p>
       <h2
         id="payment-heading"
-        className="m-0 mt-5 p-0 text-4xl font-semibold leading-none tracking-tighter text-foreground sm:text-5xl xl:text-6xl"
+        className="m-0 mt-4 p-0 text-3xl font-semibold leading-tight tracking-tight text-foreground md:text-4xl"
         data-tina-field={tinaField(block, "title")}
       >
         {block.title}
       </h2>
       {block.subTitle && (
         <p
-          className="m-0 mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl"
+          className="m-0 mt-3 text-muted-foreground"
           data-tina-field={tinaField(block, "subTitle")}
         >
           {block.subTitle}
         </p>
       )}
 
-      <div className="mt-12 grid gap-6 lg:grid-cols-12">
+      <div className="mt-8 grid gap-4 md:grid-cols-3">
         <PaymentPanel
           icon={FiCreditCard}
           title="Card payments"
           content={sections.card}
           tinaFieldName={footerField}
-          className="group overflow-hidden lg:col-span-7 lg:row-span-2"
-        >
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 left-1/2 -z-10 size-96 -translate-x-1/2 rounded-full bg-red-radial opacity-30 blur-3xl"
-          />
-          <CardFan />
-        </PaymentPanel>
+          aside={<CardFan />}
+          className="group"
+        />
 
         <PaymentPanel
           icon={HiOutlineBuildingLibrary}
           title="Direct deposit"
           content={sections.bankTransfer}
           tinaFieldName={footerField}
-          className="lg:col-span-5"
         >
           {payments && (
-            <dl className="m-0 mt-6 grid grid-cols-2 gap-x-4 gap-y-3 border-t-0.75 border-stroke-weak pt-6 text-sm dark:border-hairline">
+            <dl className="m-0 mt-4 grid grid-cols-2 gap-x-4 gap-y-2 border-t-0.75 border-stroke-weak pt-4 text-sm dark:border-hairline">
               {PAYMENT_ROWS.filter(([key]) => payments[key]).map(
                 ([key, label]) => (
                   <div key={key}>
                     <dt className="text-muted-foreground">{label}</dt>
                     <dd
-                      className="m-0 mt-0.5 font-semibold text-foreground"
+                      className="m-0 font-semibold text-foreground"
                       data-tina-field={tinaField(payments, key)}
                     >
                       {payments[key]}
@@ -367,7 +361,7 @@ const PaymentSection = ({ block }) => {
           title="Stay safe"
           content={sections.safety}
           tinaFieldName={footerField}
-          className="border-brand bg-brand-subtle lg:col-span-5 dark:border-brand"
+          className="border-brand bg-brand-subtle dark:border-brand"
         />
       </div>
     </motion.section>
