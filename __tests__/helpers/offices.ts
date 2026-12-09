@@ -2,7 +2,6 @@ import { describe, expect, it } from "@jest/globals";
 import {
   isOfficeOpen,
   officeAddressLines,
-  officeMapState,
   officeTimeZone,
   telHref,
   type Office,
@@ -33,15 +32,6 @@ describe("officeTimeZone", () => {
     for (const office of offices) {
       expect(officeTimeZone(office)).toBeDefined();
     }
-  });
-});
-
-describe("officeMapState", () => {
-  it("only places Australian offices on the map", () => {
-    expect(officeMapState(byLocality("Melbourne"))).toBe("VIC");
-    expect(officeMapState(byLocality("Hangzhou, China"))).toBeUndefined();
-    // The US office's region is Delaware, not an Australian state.
-    expect(officeMapState(byLocality("North America"))).toBeUndefined();
   });
 });
 

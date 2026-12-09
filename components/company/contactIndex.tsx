@@ -1,7 +1,7 @@
 "use client";
 
-import { australiaStates } from "@/components/blocks/australiaStates";
 import { componentRenderer } from "@/components/blocks/mdxComponentRenderer";
+import { V3Globe } from "@/components/blocks/v3/globe/globe";
 import RippleButton from "@/components/button/rippleButtonV2";
 import { BOOKING_CTA } from "@/components/button/templateButton.constants";
 import { HomeThemeShell } from "@/components/layout/homeTheme";
@@ -11,7 +11,6 @@ import { SESSION_STORAGE_KEYS } from "@/components/util/constants";
 import {
   isOfficeOpen,
   officeAddressLines,
-  officeMapState,
   officeTimeZone,
   telHref,
   type Office,
@@ -26,17 +25,12 @@ import { MotionConfig, motion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import Jotform from "react-jotform";
-import {
-  FiArrowUpRight,
-  FiCalendar,
-  FiClock,
-  FiMapPin,
-  FiPhone,
-} from "react-icons/fi";
+import { FiCalendar, FiClock, FiMapPin, FiPhone } from "react-icons/fi";
 import { tinaField } from "tinacms/dist/react";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
 import { useSessionStorage } from "usehooks-ts";
 import globals from "../../content/global/index.json";
+import homePage from "../../content/pagesv2/home.json";
 import { themedProse } from "./clientStoryDialog";
 import { rise } from "./rise";
 import {
@@ -49,18 +43,21 @@ import {
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
-type StateKey = keyof typeof australiaStates;
-
-// The ACT is drawn on top of NSW, whose outline already covers it. The fills
-// are translucent, so drawing both would leave a darker patch.
-const mapStates = (Object.keys(australiaStates) as StateKey[]).filter(
-  (key) => !("inland" in australiaStates[key])
-);
-
 const offices: Office[] = globals.homePageOfficeList;
 const headOffice =
   offices.find((office) => office.addressLocality === "Sydney") ?? offices[0];
-const officeStates = new Set(offices.map(officeMapState).filter(Boolean));
+
+// The home page's "SSW around the globe" block, reused so the offices are kept
+// in one place. Its booking button is dropped (the hero already has one), and
+// so is its grey band, so it sits on this page's background.
+const homeGlobe = homePage.blocks.find(
+  (block) => block._template === "v3Globe"
+);
+const globeData = homeGlobe && {
+  ...homeGlobe,
+  background: undefined,
+  buttons: [],
+};
 
 // The current time, refreshed each minute. Null until mounted: the page is
 // statically rendered, so open/closed can only be worked out in the browser.
@@ -196,143 +193,6 @@ const HeadOfficeCard = ({ now }: { now: Date | null }) => (
   </div>
 );
 
-const OfficeMap = ({
-  activeState,
-  onHoverState,
-}: {
-  activeState: StateKey | null;
-  onHoverState: (state: StateKey | null) => void;
-}) => (
-  <svg
-    viewBox="0 0 250 250"
-    role="img"
-    aria-label="Map of Australia showing the states with an SSW office"
-    className="w-full"
-  >
-    {mapStates.map((key) => {
-      const state = australiaStates[key];
-      const hasOffice = officeStates.has(key);
-      const active = key === activeState;
-      return (
-        <g
-          key={key}
-          className={cn(
-            "transition-colors duration-300",
-            active
-              ? "fill-brand"
-              : hasOffice
-                ? "fill-stroke-strong"
-                : "fill-stroke-weak"
-          )}
-          onMouseEnter={hasOffice ? () => onHoverState(key) : undefined}
-          onMouseLeave={hasOffice ? () => onHoverState(null) : undefined}
-        >
-          {state.path.map((d) => (
-            <path
-              key={d}
-              d={d}
-              className={cn(
-                "stroke-card stroke-1",
-                hasOffice && "cursor-pointer"
-              )}
-            />
-          ))}
-          {"label" in state && hasOffice && (
-            <text
-              x={state.label.x}
-              y={state.label.y}
-              fontSize={9}
-              className={cn(
-                "pointer-events-none font-semibold",
-                active ? "fill-white" : "fill-background"
-              )}
-            >
-              {key}
-            </text>
-          )}
-        </g>
-      );
-    })}
-  </svg>
-);
-
-const OfficeCard = ({
-  office,
-  now,
-  highlighted,
-  onHoverState,
-}: {
-  office: Office;
-  now: Date | null;
-  highlighted: boolean;
-  onHoverState: (state: StateKey | null) => void;
-}) => {
-  const state = officeMapState(office);
-  const [city, country] = office.addressLocality.split(", ");
-  // The US entry points at the home page; it has no office page of its own.
-  const hasPage = !/^https:\/\/www\.ssw\.com\.au\/?$/.test(office.url);
-  const external = office.url.startsWith("http");
-
-  return (
-    <article
-      className={cn(
-        themedCard,
-        "flex h-full flex-col p-6 transition-colors duration-300",
-        highlighted && "border-brand dark:border-brand"
-      )}
-      onMouseEnter={state ? () => onHoverState(state) : undefined}
-      onMouseLeave={state ? () => onHoverState(null) : undefined}
-      onFocus={state ? () => onHoverState(state) : undefined}
-      onBlur={state ? () => onHoverState(null) : undefined}
-    >
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div>
-          <h3 className="m-0 p-0 text-xl font-semibold tracking-tight text-foreground">
-            {city}
-          </h3>
-          <p className="m-0 mt-1 text-sm text-muted-foreground">
-            {country ?? office.addressCountry}
-          </p>
-        </div>
-        <OfficeStatus office={office} now={now} />
-      </div>
-
-      <address className="mt-5 text-sm not-italic leading-relaxed text-muted-foreground">
-        {officeAddressLines(office).map((line) => (
-          <span key={line} className="block">
-            {line}
-          </span>
-        ))}
-      </address>
-
-      <div className="mt-5 space-y-1.5 text-sm">
-        <a
-          href={telHref(office.phone)}
-          className="unstyled flex items-center gap-2 font-medium text-foreground no-underline transition-colors hover:text-brand"
-        >
-          <FiPhone aria-hidden className="size-3.5 text-brand" />
-          {office.phone}
-        </a>
-        <p className="m-0 flex items-center gap-2 text-muted-foreground">
-          <FiClock aria-hidden className="size-3.5 text-brand" />
-          {office.hours}
-        </p>
-      </div>
-
-      {hasPage && (
-        <a
-          href={office.url}
-          {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-          className="unstyled mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-foreground no-underline transition-colors hover:text-brand"
-        >
-          {external ? `Visit ${office.name}` : `About the ${city} office`}
-          <FiArrowUpRight aria-hidden className="size-4" />
-        </a>
-      )}
-    </article>
-  );
-};
-
 const PAYMENT_ROWS = [
   ["bankName", "Bank name"],
   ["accountName", "Account name"],
@@ -351,7 +211,7 @@ const PaymentCard = ({ block }) => {
       aria-labelledby="payment-heading"
       className={cn(
         themedCard,
-        "mt-24 grid gap-10 p-8 md:p-12 lg:grid-cols-12 lg:gap-14"
+        "grid gap-10 p-8 md:p-12 lg:grid-cols-12 lg:gap-14"
       )}
     >
       <div className="lg:col-span-5">
@@ -425,7 +285,6 @@ const PaymentCard = ({ block }) => {
 
 export const ContactIndex = ({ company, relativePath }) => {
   const now = useNow();
-  const [activeState, setActiveState] = useState<StateKey | null>(null);
 
   const blocks = company._body ?? [];
   const booking = blocks.find((block) =>
@@ -503,50 +362,12 @@ export const ContactIndex = ({ company, relativePath }) => {
             <HeadOfficeCard now={now} />
           </section>
 
-          <section aria-labelledby="offices-heading" className="mt-24">
-            <motion.div {...reveal()}>
-              <p className={eyebrow}>Our offices</p>
-              <h2
-                id="offices-heading"
-                className="m-0 mt-4 p-0 text-3xl font-semibold leading-tight tracking-tight text-foreground md:text-4xl"
-              >
-                Come and say hello
-              </h2>
-            </motion.div>
-
-            <div className="mt-8 grid gap-6 lg:grid-cols-12">
-              <motion.div
-                {...reveal(0.1)}
-                className={cn(
-                  themedCard,
-                  "hidden p-8 sm:block lg:sticky lg:top-28 lg:col-span-5 lg:self-start"
-                )}
-              >
-                <OfficeMap
-                  activeState={activeState}
-                  onHoverState={setActiveState}
-                />
-                <p className="m-0 mt-4 text-sm text-muted-foreground">
-                  Hover over an office to find it on the map.
-                </p>
-              </motion.div>
-
-              <ul className="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:col-span-7">
-                {offices.map((office) => (
-                  <li key={office.name}>
-                    <OfficeCard
-                      office={office}
-                      now={now}
-                      highlighted={
-                        !!activeState && officeMapState(office) === activeState
-                      }
-                      onHoverState={setActiveState}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
+          {globeData && (
+            <V3Globe
+              data={globeData}
+              containerClassName="max-w-none px-0 sm:px-0"
+            />
+          )}
 
           {payment && <PaymentCard block={payment} />}
         </div>

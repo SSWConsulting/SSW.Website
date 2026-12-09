@@ -1,7 +1,6 @@
 import dayjs from "dayjs";
 import timezone from "dayjs/plugin/timezone";
 import utc from "dayjs/plugin/utc";
-import { australiaStates } from "@/components/blocks/australiaStates";
 import layoutData from "../content/global/index.json";
 
 dayjs.extend(utc);
@@ -11,30 +10,25 @@ export type Office = (typeof layoutData.homePageOfficeList)[number];
 
 export const OFFICE_HOURS = { open: 9, close: 18 } as const;
 
-// Offices outside Australia have no state on the map, so their time zone comes
-// from the country instead.
+// Australian offices go by their state, the others by their country.
+const REGION_TIME_ZONES: Record<string, string> = {
+  NSW: "Australia/Sydney",
+  QLD: "Australia/Brisbane",
+  VIC: "Australia/Melbourne",
+};
+
 const COUNTRY_TIME_ZONES: Record<string, string> = {
   China: "Asia/Shanghai",
   France: "Europe/Paris",
   USA: "America/New_York",
 };
 
-// The state an office sits in on the Australia map, if any.
-export const officeMapState = (
-  office: Pick<Office, "addressRegion">
-): keyof typeof australiaStates | undefined =>
-  office.addressRegion in australiaStates
-    ? (office.addressRegion as keyof typeof australiaStates)
-    : undefined;
-
 export const officeTimeZone = (
   office: Pick<Office, "addressRegion" | "addressCountry">
-): string | undefined => {
-  const state = officeMapState(office);
-  return state
-    ? australiaStates[state].timeZone
-    : COUNTRY_TIME_ZONES[office.addressCountry];
-};
+): string | undefined =>
+  (office.addressCountry === "Australia"
+    ? REGION_TIME_ZONES[office.addressRegion]
+    : undefined) ?? COUNTRY_TIME_ZONES[office.addressCountry];
 
 // Open 9am–6pm local time, Monday to Friday.
 export const isOfficeOpen = (timeZone: string, now: Date): boolean => {
