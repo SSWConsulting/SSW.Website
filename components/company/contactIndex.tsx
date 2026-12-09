@@ -34,6 +34,7 @@ import {
   FiShield,
 } from "react-icons/fi";
 import { HiOutlineBuildingLibrary } from "react-icons/hi2";
+import { SiAmericanexpress, SiDinersclub, SiVisa } from "react-icons/si";
 import { tinaField } from "tinacms/dist/react";
 import { TinaMarkdown, type TinaMarkdownContent } from "tinacms/dist/rich-text";
 import { useSessionStorage } from "usehooks-ts";
@@ -211,46 +212,53 @@ const PAYMENT_ROWS = [
   ["acn", "ACN"],
 ] as const;
 
-// A small fanned stack of cards beside the "Card payments" title. It spreads a
-// little when the panel is hovered.
+// Mastercard's mark: two overlapping circles, red and yellow, with an orange
+// overlap. Drawn here because the icon sets only have a one-colour version.
+const MastercardMark = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 32 20" className={className} aria-hidden>
+    <circle cx="10" cy="10" r="10" fill="#EB001B" />
+    <circle cx="22" cy="10" r="10" fill="#F79E1B" />
+    <path d="M16 2a10 10 0 0 1 0 16a10 10 0 0 1 0-16z" fill="#FF5F00" />
+  </svg>
+);
+
+// The card networks the payment block's footer says are accepted, as
+// acceptance marks in each brand's own colours on a white tile.
 const PAYMENT_NETWORKS = [
   {
     name: "Visa",
-    className: "bg-gradient-to-br from-indigo-600 to-indigo-950",
-    position: "-rotate-12 -translate-x-6 group-hover:-translate-x-8",
+    logo: <SiVisa aria-hidden color="#1A1F71" className="size-12" />,
   },
   {
     name: "Mastercard",
-    className: "bg-gradient-to-br from-neutral-600 to-neutral-950",
-    position: "-rotate-3 -translate-x-2 group-hover:-translate-x-3",
+    logo: <MastercardMark className="h-6 w-9" />,
   },
   {
-    name: "Amex",
-    className: "bg-gradient-to-br from-sky-400 to-sky-800",
-    position: "rotate-3 translate-x-2 group-hover:translate-x-3",
+    name: "American Express",
+    logo: <SiAmericanexpress aria-hidden color="#2E77BC" className="size-9" />,
   },
   {
     name: "Diners Club",
-    className: "bg-gradient-to-br from-red-500 to-red-800",
-    position: "rotate-12 translate-x-6 group-hover:translate-x-8",
+    logo: <SiDinersclub aria-hidden color="#004C97" className="size-7" />,
   },
 ] as const;
 
-const CardFan = () => (
-  <div aria-hidden className="relative h-10 w-24 flex-none">
+const AcceptedCards = () => (
+  <ul
+    aria-label="Accepted cards"
+    className="m-0 mt-5 flex list-none flex-wrap gap-2 p-0"
+  >
     {PAYMENT_NETWORKS.map((network) => (
-      <span
+      <li
         key={network.name}
-        className={cn(
-          "absolute bottom-0 left-1/2 -ml-6 h-8 w-12 origin-bottom rounded-md shadow-md ring-1 ring-white/10 motion-safe:transition-transform motion-safe:duration-300",
-          network.className,
-          network.position
-        )}
+        title={network.name}
+        className="flex h-11 w-14 items-center justify-center overflow-hidden rounded-md border-0.75 border-stroke-weak bg-white shadow-sm dark:border-transparent"
       >
-        <span className="absolute left-1.5 top-1.5 h-2 w-3 rounded-sm bg-gradient-to-br from-amber-200 to-amber-500" />
-      </span>
+        {network.logo}
+        <span className="sr-only">{network.name}</span>
+      </li>
     ))}
-  </div>
+  </ul>
 );
 
 const PaymentPanel = ({
@@ -259,7 +267,6 @@ const PaymentPanel = ({
   content,
   className,
   tinaFieldName,
-  aside,
   children,
 }: {
   icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
@@ -267,20 +274,16 @@ const PaymentPanel = ({
   content: TinaMarkdownContent | null;
   className?: string;
   tinaFieldName?: string;
-  aside?: React.ReactNode;
   children?: React.ReactNode;
 }) => (
   <div className={cn(themedCard, "p-6", className)}>
-    <div className="flex items-center justify-between gap-4">
-      <div className="flex items-center gap-3">
-        <span className="inline-flex size-10 flex-none items-center justify-center rounded-full bg-brand-subtle text-brand">
-          <Icon aria-hidden className="size-5" />
-        </span>
-        <h3 className="m-0 whitespace-nowrap p-0 text-lg font-semibold tracking-tight text-foreground">
-          {title}
-        </h3>
-      </div>
-      {aside}
+    <div className="flex items-center gap-3">
+      <span className="inline-flex size-10 flex-none items-center justify-center rounded-full bg-brand-subtle text-brand">
+        <Icon aria-hidden className="size-5" />
+      </span>
+      <h3 className="m-0 whitespace-nowrap p-0 text-lg font-semibold tracking-tight text-foreground">
+        {title}
+      </h3>
     </div>
     {content && (
       <div
@@ -327,9 +330,9 @@ const PaymentSection = ({ block }) => {
           title="Card payments"
           content={sections.card}
           tinaFieldName={footerField}
-          aside={<CardFan />}
-          className="group"
-        />
+        >
+          <AcceptedCards />
+        </PaymentPanel>
 
         <PaymentPanel
           icon={HiOutlineBuildingLibrary}
@@ -361,7 +364,6 @@ const PaymentSection = ({ block }) => {
           title="Stay safe"
           content={sections.safety}
           tinaFieldName={footerField}
-          className="border-brand bg-brand-subtle dark:border-brand"
         />
       </div>
     </motion.section>
