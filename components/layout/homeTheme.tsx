@@ -29,6 +29,7 @@ export const THEMED_ROUTES = [
   "/events",
   "/company/clients",
   "/company/testimonials",
+  "/company/contact-us",
 ];
 
 // Routes whose descendants are themed too. Every /products/<slug> page and its
