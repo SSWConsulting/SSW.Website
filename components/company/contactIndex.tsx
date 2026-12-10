@@ -128,14 +128,14 @@ const BookMeetingButton = ({ block }) => {
 
   return (
     // Wrapped so the popup's empty div doesn't add a second flex gap.
-    <div className="max-sm:w-full">
+    <div className="max-sm:w-full sm:flex-auto">
       <RippleButton
         type="button"
         variant="primary"
         onClick={() => setOpen(true)}
         data-cta={BOOKING_CTA}
         textTinaField={block ? tinaField(block, "buttonText") : undefined}
-        className="inline-block text-base font-semibold max-sm:w-full"
+        className="inline-block w-full text-base font-semibold"
       >
         <FiCalendar aria-hidden className="size-4" />
         <span>{block?.buttonText || globals.bookingButtonText}</span>
@@ -168,7 +168,7 @@ const HeadOfficeCard = ({ now }: { now: Date | null }) => (
       </h2>
       <a
         href={telHref(headOffice.phone)}
-        className="unstyled mt-6 flex items-center gap-3 whitespace-nowrap text-xl font-semibold text-foreground no-underline transition-colors hover:text-brand sm:text-2xl md:text-3xl"
+        className="unstyled mt-6 flex items-center gap-3 whitespace-nowrap text-xl font-semibold text-foreground no-underline transition-colors hover:text-brand sm:text-2xl md:text-3xl lg:text-2xl xl:text-3xl"
       >
         <FiPhone aria-hidden className="size-6 flex-none text-brand" />
         {headOffice.phone}
@@ -259,8 +259,10 @@ const PaymentOptions = ({ block }) => {
   const payments = !block.hidePayments && block.payments;
 
   return (
-    <details className={cn(themedCard, "group mt-4 max-w-xl")}>
-      <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2 rounded-card px-4 py-3 transition-colors hover:bg-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+    // w-0 + min-w-full: as wide as the buttons above, without the opened text
+    // stretching the shared wrapper.
+    <details className="group mt-3 w-0 min-w-full rounded-control border-0.75 border-stroke-weak bg-card dark:border-hairline">
+      <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2 rounded-control px-4 py-3 transition-colors hover:bg-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
         <h2
           className="m-0 whitespace-nowrap p-0 text-sm font-semibold text-foreground"
           data-tina-field={tinaField(block, "title")}
@@ -377,28 +379,33 @@ export const ContactIndex = ({ company, relativePath }) => {
                 </div>
               )}
 
-              <div
-                {...rise(
-                  3,
-                  "mt-8 flex flex-wrap items-center gap-3 max-sm:flex-col"
-                )}
-              >
-                <BookMeetingButton block={booking} />
-                <RippleButton
-                  variant="secondary"
-                  href={telHref(globals.bookingPhone)}
-                  className={cn(secondaryCtaClassName, "max-sm:w-full")}
+              <div className="mt-8 sm:w-fit">
+                <div
+                  {...rise(
+                    3,
+                    "flex flex-wrap items-center gap-3 max-sm:flex-col"
+                  )}
                 >
-                  <FiPhone aria-hidden className="size-4" />
-                  <span>Call {globals.bookingPhone}</span>
-                </RippleButton>
-              </div>
-
-              {payment && (
-                <div {...rise(4, "")}>
-                  <PaymentOptions block={payment} />
+                  <BookMeetingButton block={booking} />
+                  <RippleButton
+                    variant="secondary"
+                    href={telHref(globals.bookingPhone)}
+                    className={cn(
+                      secondaryCtaClassName,
+                      "max-sm:w-full sm:flex-auto"
+                    )}
+                  >
+                    <FiPhone aria-hidden className="size-4" />
+                    <span>Call {globals.bookingPhone}</span>
+                  </RippleButton>
                 </div>
-              )}
+
+                {payment && (
+                  <div {...rise(4, "")}>
+                    <PaymentOptions block={payment} />
+                  </div>
+                )}
+              </div>
             </div>
 
             <HeadOfficeCard now={now} />
