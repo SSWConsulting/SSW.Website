@@ -30,6 +30,10 @@ export const Carousel = ({ data }) => {
     }
   };
 
+  // With one slide there is nothing to page through, so drop the indicator,
+  // autoplay and looping rather than show a single dead button.
+  const hasMultipleSlides = (data.items?.length ?? 0) > 1;
+
   return (
     <Section
       className={`${data.showOnMobileDevices ? "flex" : "hidden md:flex"}`}
@@ -41,8 +45,9 @@ export const Carousel = ({ data }) => {
         data-tina-field={tinaField(data, carouselBlock.delay)}
       >
         <CarouselImplementation
-          autoPlay={true}
-          infiniteLoop={true}
+          autoPlay={hasMultipleSlides}
+          infiniteLoop={hasMultipleSlides}
+          showIndicators={hasMultipleSlides}
           showArrows={false}
           showThumbs={false}
           showStatus={false}
