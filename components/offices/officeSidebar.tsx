@@ -309,19 +309,16 @@ export const OfficeSidebar = ({ office }: { office: OfficeContact }) => {
 export const PartnerCard = () => (
   <div className={cn(officeCard, "flex flex-col gap-4")}>
     <span className={cn(label, "px-0")}>Microsoft partner</span>
-    {/* White tile in both themes: the logo artwork has dark text. */}
-    <div className="flex items-center justify-center rounded-xl bg-white p-3">
-      <Image
-        className="!my-0"
-        src="/images/logos/Microsoft-Solutions-Partner.png"
-        width={177}
-        height={50}
-        alt="Microsoft Solutions Partner"
-      />
-    </div>
+    <Image
+      className="!my-0 mx-auto h-auto w-52"
+      src="/images/company/microsoft-solutions-partner-ai-apps-azure.png"
+      width={400}
+      height={339}
+      alt="Microsoft Solutions Partner - Cloud & AI Platforms, Specialist in AI Apps on Microsoft Azure"
+    />
     <p className="m-0 text-sm leading-relaxed text-muted-foreground">
-      As a Microsoft Solutions Partner, SSW has met Microsoft&rsquo;s highest
-      bar for skills and proven customer deployments.
+      We are a Solutions Partner for Cloud &amp; AI Platforms, with the AI Apps
+      on Microsoft Azure specialization.
     </p>
   </div>
 );
