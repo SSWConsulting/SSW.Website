@@ -7,6 +7,7 @@ describe("isThemedRoute", () => {
     expect(isThemedRoute("/products")).toBe(true);
     expect(isThemedRoute("/consulting")).toBe(true);
     expect(isThemedRoute("/events")).toBe(true);
+    expect(isThemedRoute("/offices")).toBe(true);
   });
 
   it("themes pages under /products, including sub-pages", () => {
@@ -21,6 +22,10 @@ describe("isThemedRoute", () => {
 
   it("themes the testimonials page", () => {
     expect(isThemedRoute("/company/testimonials")).toBe(true);
+  });
+
+  it("themes the office pages", () => {
+    expect(isThemedRoute("/offices/sydney")).toBe(true);
   });
 
   it("leaves the other sections' detail pages unthemed", () => {

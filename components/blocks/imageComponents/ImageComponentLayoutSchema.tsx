@@ -1,6 +1,7 @@
 import { backgroundSchema } from "../../../components/layout/v2ComponentWrapper.schema";
 import { optimizedImageSchema } from "../../../tina/collections/shared-fields";
 import { mediaTypeField } from "../mediaType.schema";
+import { videoCaptionFields } from "../../videoCaption.schema";
 export const ImageComponentLayoutSchema = [
   backgroundSchema,
   {
@@ -69,6 +70,8 @@ export const ImageComponentLayoutSchema = [
         description:
           "Enter the YouTube video URL (only used if Media Type is set to youtube)",
       },
+      // Only shown under a YouTube video.
+      ...videoCaptionFields("videoCaption", "videoDuration"),
       {
         type: "string",
         label: "Alt Text",
