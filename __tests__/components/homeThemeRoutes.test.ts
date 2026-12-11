@@ -24,10 +24,13 @@ describe("isThemedRoute", () => {
     expect(isThemedRoute("/company/testimonials")).toBe(true);
   });
 
+  it("themes the office pages", () => {
+    expect(isThemedRoute("/offices/sydney")).toBe(true);
+  });
+
   it("leaves the other sections' detail pages unthemed", () => {
     expect(isThemedRoute("/consulting/bots")).toBe(false);
     expect(isThemedRoute("/events/user-group")).toBe(false);
-    expect(isThemedRoute("/offices/sydney")).toBe(false);
   });
 
   it("does not match a route that merely starts with the same text", () => {
