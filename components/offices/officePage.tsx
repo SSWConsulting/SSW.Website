@@ -256,7 +256,7 @@ const OfficeHero = ({ office }: { office: Office }) => {
             priority
             // The photo is about twice as wide as the crop it fills.
             sizes="414px"
-            className="!my-0 object-cover"
+            className="!my-0 object-cover object-left-of-center"
           />
         </div>
       )}

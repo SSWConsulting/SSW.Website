@@ -50,6 +50,10 @@ export default {
         // Portrait video, such as the TikTok embed player.
         "9/16": "9 / 16",
       },
+      objectPosition: {
+        // A little left of center, for cropping wide photos.
+        "left-of-center": "38% 50%",
+      },
       scale: {
         165: "1.65",
       },
