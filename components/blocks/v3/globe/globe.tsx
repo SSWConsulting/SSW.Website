@@ -88,7 +88,15 @@ function OfficeAccordionItem({ office, isOpen, onToggle }) {
   );
 }
 
-export function V3Globe({ data }) {
+export function V3Globe({
+  data,
+  containerClassName,
+}: {
+  data;
+  // Merged over the default width and padding, for pages that place the block
+  // inside their own container (the contact us page).
+  containerClassName?: string;
+}) {
   const offices = (data?.offices ?? []).filter(Boolean);
   const [openIndex, setOpenIndex] = useState(0);
   // The globe stage is `hidden lg:block`; only mount the WebGL canvas on the
@@ -104,7 +112,7 @@ export function V3Globe({ data }) {
         size="custom"
         width="custom"
         padding="px-4 sm:px-8"
-        className="max-w-screen-xl py-24"
+        className={cn("max-w-screen-xl py-24", containerClassName)}
       >
         <div className="flex flex-col gap-12">
           <div>
