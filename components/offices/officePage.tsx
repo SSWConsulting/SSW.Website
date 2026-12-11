@@ -36,7 +36,6 @@ type RichText = TinaMarkdownContent & { children?: unknown[] };
 
 type Office = OfficeContact & {
   seo?: { title?: string | null } | null;
-  coverImg?: string | null;
   thumbnail?: string | null;
   map?: string | null;
   aboutUs?: RichText | null;
@@ -243,40 +242,23 @@ const OfficeHero = ({ office }: { office: Office }) => {
 
   return (
     <header className="flex flex-col items-start gap-4 pt-6 sm:flex-row sm:items-center sm:gap-6">
-      {/* A 4:3 crop of the city banner, anchored to its bottom-right corner
-          so the city name printed there stays in view. Offices without a
-          banner fall back to the square thumbnail from the /offices index.
-          On phones the image sits above the title. */}
-      {office.coverImg ? (
+      {/* The same photo as the office's card on the /offices index, cropped to
+          4:3 so it leaves room for the title. On phones it sits above it. */}
+      {office.thumbnail && (
         <div
-          data-tina-field={tinaField(office, "coverImg")}
+          data-tina-field={tinaField(office, "thumbnail")}
           className="relative aspect-4/3 w-40 shrink-0 overflow-hidden rounded-2xl border-0.75 border-stroke-weak shadow-sm lg:w-44 dark:border-hairline"
         >
           <Image
-            src={office.coverImg}
+            src={office.thumbnail}
             alt=""
             fill
             priority
-            sizes="(min-width: 1024px) 198px, 180px"
-            className="!my-0 object-cover object-right-bottom"
+            // The photo is about twice as wide as the crop it fills.
+            sizes="414px"
+            className="!my-0 object-cover"
           />
         </div>
-      ) : (
-        office.thumbnail && (
-          <div
-            data-tina-field={tinaField(office, "thumbnail")}
-            className="relative size-20 shrink-0 overflow-hidden rounded-2xl border-0.75 border-stroke-weak shadow-sm md:size-28 lg:size-32 dark:border-hairline"
-          >
-            <Image
-              src={office.thumbnail}
-              alt=""
-              fill
-              priority
-              sizes="144px"
-              className="!my-0 object-cover"
-            />
-          </div>
-        )
       )}
       <div className="flex min-w-0 flex-col gap-4">
         <p className="m-0 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand">
