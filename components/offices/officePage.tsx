@@ -243,18 +243,18 @@ const OfficeHero = ({ office }: { office: Office }) => {
   return (
     <header className="flex flex-col items-start gap-4 pt-6 sm:flex-row sm:items-center sm:gap-6">
       {/* The same photo as the office's card on the /offices index, cropped to
-          14:9 so it leaves room for the title. On phones it sits above it. */}
+          15:9 so it leaves room for the title. On phones it sits above it. */}
       {office.thumbnail && (
         <div
           data-tina-field={tinaField(office, "thumbnail")}
-          className="relative aspect-14/9 w-48 shrink-0 overflow-hidden rounded-2xl border-0.75 border-stroke-weak shadow-sm xl:w-56 dark:border-hairline"
+          className="relative aspect-15/9 w-48 shrink-0 overflow-hidden rounded-2xl border-0.75 border-stroke-weak shadow-sm xl:w-56 dark:border-hairline"
         >
           <Image
             src={office.thumbnail}
             alt=""
             fill
             priority
-            // The photo is about 1.8 times as wide as the crop it fills.
+            // The photo is about 1.7 times as wide as the crop it fills.
             sizes="414px"
             className="!my-0 object-cover object-left-of-center"
           />
