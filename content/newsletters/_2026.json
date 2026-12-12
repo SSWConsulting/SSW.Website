@@ -20,6 +20,16 @@
       "month": 9,
       "file": "/images/newsletter-uploads/2026/_2026_09__SSW%201996%20to%202026%20-%20A%20Fun%2030%20Year%20Website%20Journey_.html",
       "description": "   SSW 1996 to 2026 - A Fun 30 Year Website Journey"
+    },
+    {
+      "month": 10,
+      "file": "/images/newsletter-uploads/2026/_2026_10__Did%20Long%20Context%20Kill%20RAG_.html",
+      "description": "Did Long Context Kill RAG?"
+    },
+    {
+      "month": 12,
+      "file": "/images/newsletter-uploads/2026/_2026_12__Design%20Systems%20Guardrails%20for%20AI-Generated%20UI_.html",
+      "description": "Design Systems: Guardrails for AI-Generated UI"
     }
   ]
 }
