@@ -44,6 +44,7 @@ jobs:
           commenter: ${{ github.event.comment.user.login }}
           command: /deploy
           min_role: write
+          reaction: rocket
           require_same_repo_branch: "true"
           refuse_message: "🛑 Sorry @{commenter} - this PR can't get a staging slot because {reason}. A fork's code would build with our Azure login. Push the branch to this repo and open a new PR from it."
 
