@@ -12,7 +12,7 @@ import { rise } from "./rise";
 
 export const CLIENT_STORY_ID = "story";
 
-const eyebrow =
+const eyebrowClassName =
   "m-0 text-xs font-semibold uppercase tracking-widest text-brand";
 
 type ClientStoryHeroProps = {
@@ -20,6 +20,12 @@ type ClientStoryHeroProps = {
   story: ClientDisplay | null;
   video: StoryVideo | null;
   readMinutes: number;
+  // Other pages that borrow this hero name themselves here; a client story
+  // gets "Client story" and its service and industries.
+  eyebrow?: string;
+  readLabel?: string;
+  // The Tina field to open on click, when the heading isn't a field of its own.
+  editField?: string;
 };
 
 export const ClientStoryHero = ({
@@ -27,6 +33,9 @@ export const ClientStoryHero = ({
   story,
   video,
   readMinutes,
+  eyebrow,
+  readLabel = "Read the story",
+  editField,
 }: ClientStoryHeroProps) => {
   // The eyebrow carries what the page doesn't say elsewhere: the service,
   // then the client's industries.
@@ -40,9 +49,9 @@ export const ClientStoryHero = ({
   return (
     <section className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
       <div className="min-w-0 lg:col-span-6 xl:col-span-7">
-        <p {...rise(0, eyebrow)}>
-          Client story
-          {eyebrowDetail && (
+        <p {...rise(0, eyebrowClassName)}>
+          {eyebrow ?? "Client story"}
+          {!eyebrow && eyebrowDetail && (
             <span className="text-muted-foreground"> · {eyebrowDetail}</span>
           )}
         </p>
@@ -51,7 +60,7 @@ export const ClientStoryHero = ({
             1,
             "m-0 mt-5 p-0 text-4xl font-semibold leading-none tracking-tighter text-foreground sm:text-5xl xl:text-6xl"
           )}
-          data-tina-field={tinaField(caseStudy, "heading")}
+          data-tina-field={editField ?? tinaField(caseStudy, "heading")}
         >
           {caseStudy.heading}
         </h1>
@@ -61,7 +70,7 @@ export const ClientStoryHero = ({
               2,
               "m-0 mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl"
             )}
-            data-tina-field={tinaField(caseStudy, "subHeading")}
+            data-tina-field={editField ?? tinaField(caseStudy, "subHeading")}
           >
             {caseStudy.subHeading}
           </p>
@@ -84,7 +93,7 @@ export const ClientStoryHero = ({
             fontClassName="gap-3"
           >
             <span>
-              Read the story
+              {readLabel}
               <span className="font-normal text-muted-foreground">
                 {" "}
                 · {readMinutes} min
