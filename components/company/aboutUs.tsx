@@ -177,7 +177,7 @@ export const AboutUs = ({ company, relativePath }: AboutUsProps) => {
               <RippleButton
                 variant="primary"
                 href="/company/contact-us"
-                className="mt-6 inline-block text-base font-semibold"
+                className="mt-6 inline-block w-full text-base font-semibold sm:w-auto"
               >
                 <span>Talk to our team</span>
                 <FiArrowRight aria-hidden className="size-4" />
