@@ -69,6 +69,32 @@ const SectionNav = ({ headings }: { headings: StoryHeading[] }) => {
   );
 };
 
+// A paragraph that is nothing but bold text is a statement, not body copy. On
+// this page that is the mission statement, so editors can change it in Tina
+// and it keeps its look.
+const isStatement = (children: ReactNode) => {
+  const nodes = (headingContent(children) ?? []) as {
+    text?: string;
+    bold?: boolean;
+  }[];
+  const written = nodes.filter((node) => node.text?.trim() !== "");
+  return written.length > 0 && written.every((node) => node.bold);
+};
+
+// The red rule of the site's pull quotes, on the glowing card the testimonials
+// page uses for its featured quote.
+const Statement = ({ children }: { children?: ReactNode }) => (
+  <div className="not-prose relative isolate my-8 overflow-hidden rounded-card border-0.75 border-stroke-weak bg-card p-8 md:p-10 dark:border-hairline">
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute -right-20 -top-20 -z-10 size-72 rounded-full bg-red-radial opacity-25 blur-3xl"
+    />
+    <p className="m-0 border-l-2 border-sswRed py-1 pl-5 text-3xl font-medium leading-tight tracking-tight text-foreground md:pl-6 lg:text-4xl [&_strong]:font-medium">
+      {children}
+    </p>
+  </div>
+);
+
 type AboutUsProps = {
   company: {
     subTitle?: unknown;
@@ -104,6 +130,12 @@ export const AboutUs = ({ company, relativePath }: AboutUsProps) => {
       VideoEmbed: (props) => (
         <ProductVideo data={props} className="not-prose my-6" />
       ),
+      p: ({ children }: { children?: ReactNode }) =>
+        isStatement(children) ? (
+          <Statement>{children}</Statement>
+        ) : (
+          <p>{children}</p>
+        ),
       // Sized like the product pages' section headings.
       h2: ({ children }: { children?: ReactNode }) => (
         <h2
