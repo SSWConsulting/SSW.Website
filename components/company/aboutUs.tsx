@@ -156,7 +156,7 @@ export const AboutUs = ({ company, relativePath }: AboutUsProps) => {
 
           <div className="mt-12 md:mt-16">
             <StickySidebarLayout
-              title="On this page"
+              title="About SSW"
               titleAs="h2"
               sidebar={<SectionNav headings={headings} />}
             >
