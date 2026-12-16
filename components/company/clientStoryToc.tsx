@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 // The heading nearest the top of the viewport is the one being read. The
 // observer only fires on crossings, so it tracks which headings sit above the
 // reading line and highlights the last of them.
-const useActiveHeading = (headings: StoryHeading[]) => {
+export const useActiveHeading = (headings: StoryHeading[]) => {
   const [active, setActive] = useState(headings[0]?.id);
 
   useEffect(() => {

@@ -14,20 +14,22 @@ export const RDPanel = () => {
         Australia!
       </h3>
       {/* White in both themes: the logos are drawn on white. */}
-      <div className="mt-5 flex items-center justify-center gap-6 rounded-lg bg-white p-4">
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-6 rounded-lg bg-white p-4">
         <Image
-          className="m-0"
+          className="m-0 h-auto w-44 max-w-full"
           src="/images/company/Microsoft_Regional_Director.png"
           alt="Microsoft Regional Director logo"
-          width={124}
-          height={50}
+          width={600}
+          height={140}
+          sizes="200px"
         />
         <Image
-          className="m-0"
-          src="/images/company/mvp.png"
+          className="m-0 h-auto w-36 max-w-full"
+          src="/images/company/mvp_logo.png"
           alt="Microsoft MVP Logo"
-          width={150}
-          height={53}
+          width={354}
+          height={142}
+          sizes="170px"
         />
       </div>
       <p className="m-0 mt-5">

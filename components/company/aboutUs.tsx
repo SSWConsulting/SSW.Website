@@ -1,14 +1,18 @@
 "use client";
 
 import { componentRenderer } from "@/components/blocks/mdxComponentRenderer";
-import { VideoEmbed } from "@/components/blocks/videoEmbed";
-import { VideoCaption } from "@/components/videoCaption";
+import RippleButton from "@/components/button/rippleButtonV2";
 import { HomeThemeShell } from "@/components/layout/homeTheme";
-import { sidebarPageContainer } from "@/components/layout/stickySidebar";
+import {
+  sidebarNavItem,
+  sidebarPageContainer,
+  StickySidebarLayout,
+} from "@/components/layout/stickySidebar";
 import MicrosoftPanel from "@/components/offices/microsoftPanel";
+import { ProductHero } from "@/components/products/template/productHero";
+import { ProductVideo } from "@/components/products/template/productVideo";
 import { splitAboutUsPage } from "@/helpers/aboutUs";
-import { storyHeadings, storyText } from "@/helpers/clients";
-import { getYouTubeId } from "@/helpers/embeds";
+import { storyHeadings, type StoryHeading } from "@/helpers/clients";
 import {
   getTestimonialByName,
   type TestimonialType,
@@ -18,22 +22,15 @@ import { removeExtension } from "@/services/client/utils.service";
 import { Breadcrumbs } from "app/components/breadcrumb";
 import { MotionConfig, motion, type MotionProps } from "framer-motion";
 import { useMemo, type ReactNode } from "react";
+import { FiArrowRight } from "react-icons/fi";
 import { tinaField } from "tinacms/dist/react";
 import { TinaMarkdown } from "tinacms/dist/rich-text";
-import { CardVideo } from "./clientCard";
-import {
-  articleProse,
-  headingContent,
-  ReadingProgress,
-  StoryH2,
-} from "./clientStory";
-import { CLIENT_STORY_ID, ClientStoryHero } from "./clientStoryHero";
-import { ClientStoryToc } from "./clientStoryToc";
+import { headingContent } from "./clientStory";
+import { themedProse } from "./clientStoryDialog";
+import { useActiveHeading } from "./clientStoryToc";
 import { ClientsClosing } from "./clientsClosing";
 import { RDPanel } from "./rdPanel";
 import { TestimonialCard } from "./testimonialCard";
-
-const WORDS_PER_MINUTE = 220;
 
 // Fades a section up the first time it scrolls into view, after `delay`.
 const reveal = (delay = 0): MotionProps => ({
@@ -50,27 +47,25 @@ const sidebarComponents = {
   MicrosoftPanel: () => <MicrosoftPanel themed />,
 };
 
-// A video inside the article. YouTube videos are framed like the hero's; the
-// field also takes Vimeo URLs, which keep the site's standard player.
-const ArticleVideo = (props: {
-  url?: string;
-  caption?: string;
-  duration?: string;
-}) => {
-  const { url, caption, duration } = props;
-  const id = getYouTubeId(url);
-  if (!id) return <VideoEmbed data={{ ...props, url: url ?? "" }} />;
+// The same list /consulting uses, following the section being read.
+const SectionNav = ({ headings }: { headings: StoryHeading[] }) => {
+  const active = useActiveHeading(headings);
   return (
-    <figure className="not-prose my-10">
-      <div className="relative aspect-video overflow-hidden rounded-card border-0.75 border-stroke-weak bg-card shadow-xl dark:border-hairline">
-        <CardVideo video={{ id, caption, duration }} name={caption ?? ""} />
-      </div>
-      <VideoCaption
-        caption={caption}
-        duration={duration}
-        className="text-muted-foreground"
-      />
-    </figure>
+    <nav aria-label="On this page">
+      <ul className="m-0 mt-5 flex list-none flex-col gap-0.5 p-0 max-md:mt-0 max-md:flex-row max-md:gap-2 max-md:overflow-x-auto max-md:whitespace-nowrap max-md:pb-0.5">
+        {headings.map(({ id, text }) => (
+          <li key={id}>
+            <a
+              href={`#${id}`}
+              aria-current={id === active ? "location" : undefined}
+              className={sidebarNavItem(id === active)}
+            >
+              {text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 };
 
@@ -106,29 +101,30 @@ export const AboutUs = ({ company, relativePath }: AboutUsProps) => {
   const components = useMemo(
     () => ({
       ...componentRenderer,
-      VideoEmbed: (props) => <ArticleVideo {...props} />,
+      VideoEmbed: (props) => (
+        <ProductVideo data={props} className="not-prose my-6" />
+      ),
+      // Sized like the product pages' section headings.
       h2: ({ children }: { children?: ReactNode }) => (
-        <StoryH2 id={headingIds.get(headingContent(children))}>
+        <h2
+          id={headingIds.get(headingContent(children))}
+          className="m-0 mb-4 mt-12 scroll-mt-28 p-0 text-2xl leading-tight text-foreground first:mt-0 max-md:scroll-mt-32 lg:text-3xl"
+        >
           {children}
-        </StoryH2>
+        </h2>
       ),
     }),
     [headingIds]
   );
 
   const showBreadcrumb = company.seo?.showBreadcrumb !== false;
-  const words = storyText(page.body).split(" ").length;
-  const readMinutes = Math.max(1, Math.round(words / WORDS_PER_MINUTE));
   const subTitleField = tinaField(company as never, "subTitle");
   const hasPanels = !!(company.sidebar || testimonial || company.showRdPanel);
 
   return (
     <MotionConfig reducedMotion="user">
-      {/* min-h-screen: PageLayout's <main> is bg-white and would show below.
-          overflow-x-clip: the hero glow spills past the window edge, and clip
-          (unlike hidden) keeps the sticky contents working. */}
-      <HomeThemeShell className="min-h-screen overflow-x-clip bg-sunken-glow">
-        <ReadingProgress />
+      {/* min-h-screen: PageLayout's <main> is bg-white and would show below. */}
+      <HomeThemeShell className="min-h-screen bg-sunken-glow">
         <div className={sidebarPageContainer}>
           <div className="min-h-12">
             {showBreadcrumb && (
@@ -140,40 +136,40 @@ export const AboutUs = ({ company, relativePath }: AboutUsProps) => {
             )}
           </div>
 
-          <div className="mt-6 md:mt-10">
-            <ClientStoryHero
-              caseStudy={{ heading: page.heading, subHeading: page.lead }}
-              story={null}
-              video={page.video}
-              readMinutes={readMinutes}
-              eyebrow="About SSW"
-              readLabel="Read about us"
-              editField={subTitleField}
-            />
-          </div>
-
-          <div
-            id={CLIENT_STORY_ID}
-            className="mt-16 grid scroll-mt-28 gap-10 lg:grid-cols-12 lg:gap-12"
+          <section
+            data-tina-field={subTitleField}
+            className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12"
           >
-            <aside className="max-lg:hidden lg:col-span-3">
-              <div className="sticky top-28">
-                {headings.length > 1 && <ClientStoryToc headings={headings} />}
-              </div>
-            </aside>
+            <div>
+              <ProductHero data={{ title: page.heading, tagline: page.lead }} />
+              <RippleButton
+                variant="primary"
+                href="/company/contact-us"
+                className="mt-6 inline-block text-base font-semibold"
+              >
+                <span>Talk to our team</span>
+                <FiArrowRight aria-hidden className="size-4" />
+              </RippleButton>
+            </div>
+            <ProductVideo data={page.video} priority />
+          </section>
 
-            <article className="min-w-0 lg:col-span-9 xl:col-span-8">
-              <div
+          <div className="mt-12 md:mt-16">
+            <StickySidebarLayout
+              title="On this page"
+              titleAs="h2"
+              sidebar={<SectionNav headings={headings} />}
+            >
+              <article
                 data-tina-field={subTitleField}
                 className={cn(
-                  articleProse,
-                  // The team photo spans the column like the videos do.
-                  "prose-img:rounded-card"
+                  themedProse,
+                  "max-w-4xl prose-li:marker:text-brand prose-img:rounded-card"
                 )}
               >
                 <TinaMarkdown content={page.body} components={components} />
-              </div>
-            </article>
+              </article>
+            </StickySidebarLayout>
           </div>
 
           {hasPanels && (

@@ -46,7 +46,7 @@ const reveal = (delay = 0): MotionProps => ({
 
 // The article reads longer than the dialog, so headings, quotes and rules get
 // more room and their own accent on top of the shared theme tokens.
-export const articleProse = cn(
+const articleProse = cn(
   themedProse,
   "md:prose-lg",
   // The first heading starts level with the contents list beside it.
@@ -63,28 +63,6 @@ export const headingContent = (children: ReactNode) =>
   isValidElement<{ content?: unknown[] }>(children)
     ? children.props.content
     : undefined;
-
-// An article h2 with the red lead-in dash, sliding in as it scrolls into view.
-export const StoryH2 = ({
-  id,
-  children,
-}: {
-  id?: string;
-  children?: ReactNode;
-}) => (
-  <motion.h2
-    id={id}
-    // Slides only: a heading that started transparent would leave a blank
-    // gap whenever the reveal fired late.
-    initial={{ x: -16 }}
-    whileInView={{ x: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.5, ease: "easeOut" }}
-    className="flex items-center gap-3 before:block before:h-0.5 before:w-6 before:flex-none before:bg-sswRed"
-  >
-    {children}
-  </motion.h2>
-);
 
 type Block = {
   __typename?: string;
@@ -155,9 +133,18 @@ export const ClientStory = ({
           ? null
           : componentRenderer.VideoEmbed(props),
       h2: ({ children }: { children?: ReactNode }) => (
-        <StoryH2 id={headingIds.get(headingContent(children))}>
+        <motion.h2
+          id={headingIds.get(headingContent(children))}
+          // Slides only: a heading that started transparent would leave a blank
+          // gap whenever the reveal fired late.
+          initial={{ x: -16 }}
+          whileInView={{ x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="flex items-center gap-3 before:block before:h-0.5 before:w-6 before:flex-none before:bg-sswRed"
+        >
           {children}
-        </StoryH2>
+        </motion.h2>
       ),
     }),
     [videoId, headingIds]
@@ -240,7 +227,7 @@ export const ClientStory = ({
 };
 
 // A thin red bar along the top of the window that fills as the story is read.
-export const ReadingProgress = () => {
+const ReadingProgress = () => {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 200,

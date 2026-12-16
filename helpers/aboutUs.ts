@@ -1,16 +1,23 @@
 import type { TinaMarkdownContent } from "tinacms/dist/rich-text";
-import { findVideo, storyText, type StoryVideo } from "./clients";
+import { storyText } from "./clients";
+
+export type AboutUsVideo = {
+  url: string;
+  caption?: string;
+  duration?: string;
+};
 
 type MarkdownNode = {
   type?: string;
   name?: string;
+  props?: Partial<AboutUsVideo>;
   children?: MarkdownNode[];
 };
 
 export type AboutUsPage = {
   heading: string | null;
   lead: string | null;
-  video: StoryVideo | null;
+  video: AboutUsVideo | null;
   body: TinaMarkdownContent;
 };
 
@@ -37,12 +44,13 @@ export const splitAboutUsPage = (
   }
 
   let lead: string | null = null;
-  let video: StoryVideo | null = null;
+  let video: AboutUsVideo | null = null;
   const [first, second] = nodes;
-  const heroVideo = second?.name === "VideoEmbed" ? findVideo(second) : null;
-  if (first?.type === "h2" && heroVideo) {
+  const { url, caption, duration } =
+    (second?.name === "VideoEmbed" && second.props) || {};
+  if (first?.type === "h2" && url) {
     lead = storyText(root([first])) || null;
-    video = heroVideo;
+    video = { url, caption, duration };
     nodes = nodes.slice(2);
   }
 

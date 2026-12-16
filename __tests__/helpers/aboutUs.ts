@@ -9,7 +9,7 @@ const heading = (type: string, value: string) => ({
 const video = (url: string) => ({
   type: "mdxJsxFlowElement",
   name: "VideoEmbed",
-  props: { url, caption: "The people behind SSW", duration: "3 mins" },
+  props: { url, caption: "The people behind SSW", duration: "3 min" },
   children: [text("")],
 });
 const paragraph = (value: string) => ({ type: "p", children: [text(value)] });
@@ -30,9 +30,9 @@ describe("splitAboutUsPage", () => {
     expect(result.heading).toBe("Australia's Leading Software Consultants");
     expect(result.lead).toBe("Why should you choose SSW?");
     expect(result.video).toEqual({
-      id: "Jveq6VFjWTA",
+      url: "https://www.youtube.com/watch?v=Jveq6VFjWTA",
       caption: "The people behind SSW",
-      duration: "3 mins",
+      duration: "3 min",
     });
     expect((result.body as unknown as { children: object[] }).children).toEqual(
       [heading("h2", "Enterprise Software Development"), paragraph("Body copy")]
