@@ -170,7 +170,7 @@ export const AboutUs = ({ company, relativePath }: AboutUsProps) => {
 
           <section
             data-tina-field={subTitleField}
-            className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12"
+            className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12 lg:pt-8"
           >
             <div>
               <ProductHero data={{ title: page.heading, tagline: page.lead }} />
@@ -196,7 +196,8 @@ export const AboutUs = ({ company, relativePath }: AboutUsProps) => {
                 data-tina-field={subTitleField}
                 className={cn(
                   themedProse,
-                  "max-w-4xl prose-li:marker:text-brand prose-img:rounded-card"
+                  // Links carry the body weight; the underline marks them.
+                  "max-w-4xl prose-a:font-light prose-li:marker:text-brand prose-img:rounded-card"
                 )}
               >
                 <TinaMarkdown content={page.body} components={components} />

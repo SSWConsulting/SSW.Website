@@ -15,10 +15,22 @@ const LogoTile = ({ children }: { children: ReactNode }) => (
 export const RDPanel = () => {
   return (
     <section className="grid items-center gap-6 rounded-card border-0.75 border-stroke-weak bg-card p-6 text-sm leading-relaxed text-muted-foreground md:p-7 lg:grid-cols-3 lg:gap-10 dark:border-hairline">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+      <div className="grid grid-cols-2 gap-4">
+        {/* White like the logo tiles: his black shirt would be lost on the
+            dark card. */}
+        <div className="col-span-2 flex h-72 justify-center overflow-hidden rounded-lg border-0.75 border-stroke-weak bg-white dark:border-hairline">
+          <Image
+            className="m-0 h-full w-auto"
+            src="/images/people/adam-torso.png"
+            alt="Adam Cogan, SSW's Chief Architect"
+            width={408}
+            height={612}
+            sizes="216px"
+          />
+        </div>
         <LogoTile>
           <Image
-            className="m-0 h-auto w-56 max-w-full"
+            className="m-0 h-auto w-full"
             src="/images/company/Microsoft_Regional_Director.png"
             alt="Microsoft Regional Director logo"
             width={600}
@@ -28,12 +40,12 @@ export const RDPanel = () => {
         </LogoTile>
         <LogoTile>
           <Image
-            className="m-0 h-auto w-44 max-w-full"
+            className="m-0 h-auto w-36 max-w-full"
             src="/images/company/mvp_logo.png"
             alt="Microsoft MVP Logo"
             width={354}
             height={142}
-            sizes="198px"
+            sizes="162px"
           />
         </LogoTile>
       </div>
