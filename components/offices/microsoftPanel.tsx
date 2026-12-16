@@ -16,24 +16,27 @@ const PANEL_TEXT =
 const MicrosoftPanel = ({ themed = false }: { themed?: boolean }) => {
   if (themed) {
     return (
-      <section className="flex h-full flex-col rounded-card border-0.75 border-stroke-weak bg-card p-6 md:p-7 dark:border-hairline">
-        <p className="m-0 text-xs font-semibold uppercase tracking-widest text-brand">
-          We ❤️ Microsoft
-        </p>
-        <h3 className="m-0 mt-3 p-0 text-xl font-semibold text-foreground">
-          SSW is a Microsoft Solutions Partner!
-        </h3>
-        <p className="m-0 mt-2 text-sm leading-relaxed text-muted-foreground">
-          {PANEL_TEXT}
-        </p>
-        {/* White in both themes: the badge artwork is drawn on white. */}
-        <div className="mt-5 flex items-center justify-center rounded-lg bg-white p-4">
-          <Image
-            className="m-0 h-32 w-auto"
-            {...PANEL_IMAGE}
-            alt={PANEL_IMAGE.alt}
-          />
+      <section className="flex h-full items-center justify-between gap-6 rounded-card border-0.75 border-stroke-weak bg-card p-6 max-sm:flex-col max-sm:items-start md:p-7 dark:border-hairline">
+        <div className="min-w-0">
+          <p className="m-0 text-xs font-semibold uppercase tracking-widest text-brand">
+            We ❤️ Microsoft
+          </p>
+          <h3 className="m-0 mt-3 p-0 text-xl font-semibold text-foreground">
+            SSW is a Microsoft Solutions Partner!
+          </h3>
+          <p className="m-0 mt-2 text-sm leading-relaxed text-muted-foreground">
+            {PANEL_TEXT}
+          </p>
         </div>
+        {/* The badge has its own background and border, so it needs no tile. */}
+        <Image
+          className="m-0 h-auto w-48 shrink-0"
+          {...PANEL_IMAGE}
+          width={400}
+          height={339}
+          sizes="216px"
+          alt={PANEL_IMAGE.alt}
+        />
       </section>
     );
   }

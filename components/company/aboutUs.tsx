@@ -175,32 +175,26 @@ export const AboutUs = ({ company, relativePath }: AboutUsProps) => {
           {hasPanels && (
             <section
               aria-label="Partners and testimonials"
-              className="mt-20 grid items-start gap-6 lg:grid-cols-2"
+              className="mt-20 grid gap-6 lg:grid-cols-2"
             >
-              {/* Two columns: the short testimonial and Microsoft cards stack
-                  beside the long Regional Director card, so neither stretches. */}
-              {(testimonial || company.sidebar) && (
-                <div className="flex flex-col gap-6">
-                  {testimonial && (
-                    <motion.div {...reveal()}>
-                      <TestimonialCard testimonial={testimonial} />
-                    </motion.div>
-                  )}
-                  {company.sidebar && (
-                    <motion.div
-                      {...reveal(0.1)}
-                      data-tina-field={tinaField(company as never, "sidebar")}
-                    >
-                      <TinaMarkdown
-                        content={company.sidebar as never}
-                        components={sidebarComponents}
-                      />
-                    </motion.div>
-                  )}
-                </div>
+              {testimonial && (
+                <motion.div {...reveal()}>
+                  <TestimonialCard testimonial={testimonial} />
+                </motion.div>
+              )}
+              {company.sidebar && (
+                <motion.div
+                  {...reveal(0.1)}
+                  data-tina-field={tinaField(company as never, "sidebar")}
+                >
+                  <TinaMarkdown
+                    content={company.sidebar as never}
+                    components={sidebarComponents}
+                  />
+                </motion.div>
               )}
               {company.showRdPanel && (
-                <motion.div {...reveal(0.2)}>
+                <motion.div {...reveal(0.2)} className="lg:col-span-2">
                   <RDPanel />
                 </motion.div>
               )}
