@@ -1,6 +1,7 @@
 "use client";
 
 import { componentRenderer } from "@/components/blocks/mdxComponentRenderer";
+import { VideoEmbed } from "@/components/blocks/videoEmbed";
 import { VideoCaption } from "@/components/videoCaption";
 import { HomeThemeShell } from "@/components/layout/homeTheme";
 import { sidebarPageContainer } from "@/components/layout/stickySidebar";
@@ -49,18 +50,16 @@ const sidebarComponents = {
   MicrosoftPanel: () => <MicrosoftPanel themed />,
 };
 
-// A video inside the article, framed like the hero's.
-const ArticleVideo = ({
-  url,
-  caption,
-  duration,
-}: {
+// A video inside the article. YouTube videos are framed like the hero's; the
+// field also takes Vimeo URLs, which keep the site's standard player.
+const ArticleVideo = (props: {
   url?: string;
   caption?: string;
   duration?: string;
 }) => {
+  const { url, caption, duration } = props;
   const id = getYouTubeId(url);
-  if (!id) return null;
+  if (!id) return <VideoEmbed data={{ ...props, url: url ?? "" }} />;
   return (
     <figure className="not-prose my-10">
       <div className="relative aspect-video overflow-hidden rounded-card border-0.75 border-stroke-weak bg-card shadow-xl dark:border-hairline">
