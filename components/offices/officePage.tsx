@@ -487,9 +487,9 @@ const DirectionsSection = ({ office }: { office: Office }) => {
                 className="!my-0 object-cover"
               />
             </span>
-            {/* Below the map on a phone, where floating it would hide most of
-                the streets; floated over the map's foot from md up. */}
-            <span className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm text-foreground md:absolute md:inset-x-4 md:bottom-4 md:rounded-xl md:bg-white/90 md:text-gray-900 md:shadow-md md:backdrop-blur md:dark:bg-black/80 md:dark:text-white">
+            {/* Below the map on phones and tablets, where floating it would hide
+                streets and parking spots; over the map's foot from xl up. */}
+            <span className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm text-foreground xl:absolute xl:inset-x-4 xl:bottom-4 xl:rounded-xl xl:bg-white/90 xl:text-gray-900 xl:shadow-md xl:backdrop-blur xl:dark:bg-black/80 xl:dark:text-white">
               <span className="flex items-center gap-2">
                 <FiMapPin aria-hidden className="size-4 shrink-0 text-sswRed" />
                 {formatAddress(office)}
