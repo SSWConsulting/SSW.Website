@@ -1,11 +1,12 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { PersonCardTexture } from "../blocks/v3/peopleCarousel/personCardTexture";
 import { CustomLink } from "../customLink";
 
 // White in both themes: the logos are drawn on white. Equal tiles, with each
 // logo sized so the wide one and the compact one carry the same weight.
 const LogoTile = ({ children }: { children: ReactNode }) => (
-  <div className="flex h-28 items-center justify-center rounded-lg border-0.75 border-stroke-weak bg-white p-4 dark:border-hairline">
+  <div className="flex h-20 items-center justify-center rounded-lg border-0.75 border-stroke-weak bg-white px-4 py-3 dark:border-hairline">
     {children}
   </div>
 );
@@ -16,16 +17,17 @@ export const RDPanel = () => {
   return (
     <section className="grid items-center gap-6 rounded-card border-0.75 border-stroke-weak bg-card p-6 text-sm leading-relaxed text-muted-foreground md:p-7 lg:grid-cols-3 lg:gap-10 dark:border-hairline">
       <div className="grid grid-cols-2 gap-4">
-        {/* White like the logo tiles: his black shirt would be lost on the
-            dark card. */}
-        <div className="col-span-2 flex h-72 justify-center overflow-hidden rounded-lg border-0.75 border-stroke-weak bg-white dark:border-hairline">
+        {/* Same photo and red texture as his card in the home page's people
+            carousel, where he comes first. */}
+        <div className="relative col-span-2 h-72 overflow-hidden rounded-lg bg-sswRed px-4 pt-4">
+          <PersonCardTexture index={0} scope="rd-panel" />
           <Image
-            className="m-0 h-full w-auto"
-            src="/images/people/adam-torso.png"
+            className="relative m-0 size-full object-contain object-bottom"
+            src="/images/people-carousel/adam-nobg.png"
             alt="Adam Cogan, SSW's Chief Architect"
-            width={408}
-            height={612}
-            sizes="216px"
+            width={509}
+            height={535}
+            sizes="291px"
           />
         </div>
         <LogoTile>
