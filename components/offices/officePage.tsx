@@ -38,6 +38,7 @@ type Office = OfficeContact & {
   seo?: { title?: string | null } | null;
   thumbnail?: string | null;
   map?: string | null;
+  mapWide?: string | null;
   aboutUs?: RichText | null;
   directions?: RichText | null;
   parking?: RichText | null;
@@ -88,15 +89,14 @@ const cardProse = cn(
   "prose-h3:mb-2 prose-h3:mt-6 prose-h3:text-base"
 );
 
-// Landmark photos in the Directions field sit as a square in the card, capped
-// in height so an office with only a tip card doesn't get a full-width poster.
+// Landmark photos in the Directions field.
 const landmarkImage = ({ url, alt }: { url: string; alt?: string }) => (
-  <span className="relative my-4 block aspect-square max-h-72 w-full overflow-hidden rounded-xl first:mt-0">
+  <span className="relative block aspect-video w-full overflow-hidden rounded-xl">
     <Image
       src={url}
       alt={alt ?? ""}
       fill
-      sizes="(min-width: 768px) 320px, 100vw"
+      sizes="(min-width: 768px) 440px, 100vw"
       className="!my-0 object-cover"
     />
   </span>
@@ -333,44 +333,82 @@ const AboutSection = ({ office }: { office: Office }) => {
   );
 };
 
+const CardTitle = ({ icon, title }: { icon: ReactNode; title: string }) => (
+  <div className="flex items-center gap-3">
+    <span
+      aria-hidden
+      className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-subtle text-xl text-brand"
+    >
+      {icon}
+    </span>
+    <h3 className="m-0 p-0 text-lg font-semibold text-foreground">{title}</h3>
+  </div>
+);
+
 const InfoCard = ({
   icon,
   title,
   field,
   content,
-  className,
 }: {
   icon: ReactNode;
   title: string;
   field: string;
   content: RichText;
-  className?: string;
 }) => (
-  <div data-tina-field={field} className={cn(officeCard, className)}>
-    <div className="flex items-center gap-3">
-      <span
-        aria-hidden
-        className="flex size-10 items-center justify-center rounded-xl bg-brand-subtle text-xl text-brand"
-      >
-        {icon}
-      </span>
-      <h3 className="m-0 p-0 text-lg font-semibold text-foreground">{title}</h3>
-    </div>
+  <div data-tina-field={field} className={officeCard}>
+    <CardTitle icon={icon} title={title} />
     <div className={cn(cardProse, "mt-4")}>
       <TinaMarkdown content={content} components={cardComponents} />
     </div>
   </div>
 );
 
+type RichTextNode = { type?: string; children?: RichTextNode[] };
+
+const isPhoto = (node: RichTextNode): boolean =>
+  node.type === "img" ||
+  (node.type === "p" &&
+    Boolean(node.children?.length) &&
+    node.children.every(isPhoto));
+
+// The local tip takes the whole row: its text on the left and its landmark
+// photo on the right, stacked on a phone.
+const LocalTipCard = ({ office }: { office: Office }) => {
+  const nodes = (office.directions.children ?? []) as RichTextNode[];
+  const part = (children: RichTextNode[]) =>
+    ({ ...office.directions, children }) as RichText;
+  const photos = nodes.filter(isPhoto);
+
+  return (
+    <div
+      data-tina-field={tinaField(office, "directions")}
+      className={cn(
+        officeCard,
+        "grid items-center gap-6",
+        photos.length > 0 && "md:grid-cols-2"
+      )}
+    >
+      <div>
+        <CardTitle icon={<FiNavigation />} title="Local tip" />
+        <div className={cn(cardProse, "mt-4")}>
+          <TinaMarkdown
+            content={part(nodes.filter((node) => !isPhoto(node)))}
+            components={cardComponents}
+          />
+        </div>
+      </div>
+      {photos.length > 0 && (
+        <div className={cardProse}>
+          <TinaMarkdown content={part(photos)} components={cardComponents} />
+        </div>
+      )}
+    </div>
+  );
+};
+
 const DirectionsSection = ({ office }: { office: Office }) => {
   const cards = [
-    hasContent(office.directions) && {
-      key: "directions",
-      icon: <FiNavigation />,
-      title: "Local tip",
-      field: tinaField(office, "directions"),
-      content: office.directions,
-    },
     hasContent(office.publicTransport) && {
       key: "transport",
       icon: <MdDirectionsBus />,
@@ -400,7 +438,7 @@ const DirectionsSection = ({ office }: { office: Office }) => {
     content: RichText;
   }[];
 
-  // The cards share one row under the map, one column each, wherever the main
+  // These cards share one row under the local tip, one column each, wherever the main
   // column is wide enough: md (no sidebar yet) and xl up. At lg the sidebar
   // leaves ~150px a card, so they stack there instead.
   const columns =
@@ -418,6 +456,21 @@ const DirectionsSection = ({ office }: { office: Office }) => {
       title="Find us"
     >
       <div className="flex flex-col gap-4">
+        {/* Where the city is first, then the streets around the office. */}
+        {office.mapWide && (
+          <div
+            data-tina-field={tinaField(office, "mapWide")}
+            className="relative aspect-video overflow-hidden rounded-card border-0.75 border-stroke-weak bg-white dark:border-hairline"
+          >
+            <Image
+              src={office.mapWide}
+              alt={`Map of the region around SSW ${office.addressLocality}`}
+              fill
+              sizes="(min-width: 1024px) 900px, 100vw"
+              className="!my-0 object-cover"
+            />
+          </div>
+        )}
         {office.map && (
           <a
             href={office.directionsUrl ?? undefined}
@@ -428,7 +481,7 @@ const DirectionsSection = ({ office }: { office: Office }) => {
             <span className="relative block aspect-video">
               <Image
                 src={office.map}
-                alt={`Map showing SSW ${office.addressLocality}`}
+                alt={`Street map showing SSW ${office.addressLocality}`}
                 fill
                 sizes="(min-width: 1024px) 900px, 100vw"
                 className="!my-0 object-cover"
@@ -454,6 +507,7 @@ const DirectionsSection = ({ office }: { office: Office }) => {
           </a>
         )}
 
+        {hasContent(office.directions) && <LocalTipCard office={office} />}
         {cards.length > 0 && (
           <div className={cn("grid items-start gap-4", columns)}>
             {cards.map((card) => (

@@ -208,7 +208,15 @@ export const officeSchema: Collection = {
     },
     {
       type: "image",
-      label: "Map Image",
+      label: "Wide Map Image (region)",
+      name: "mapWide",
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore
+      uploadDir: (args) => `/offices/${args.addressLocality}`,
+    },
+    {
+      type: "image",
+      label: "Street Map Image",
       name: "map",
       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       // @ts-ignore
