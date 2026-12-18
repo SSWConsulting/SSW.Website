@@ -24,6 +24,10 @@ describe("isThemedRoute", () => {
     expect(isThemedRoute("/company/testimonials")).toBe(true);
   });
 
+  it("themes the contact us page", () => {
+    expect(isThemedRoute("/company/contact-us")).toBe(true);
+  });
+
   it("leaves the other sections' detail pages unthemed", () => {
     expect(isThemedRoute("/consulting/bots")).toBe(false);
     expect(isThemedRoute("/events/user-group")).toBe(false);
@@ -35,6 +39,6 @@ describe("isThemedRoute", () => {
   });
 
   it("leaves unrelated routes unthemed", () => {
-    expect(isThemedRoute("/company/contact-us")).toBe(false);
+    expect(isThemedRoute("/company/about-us")).toBe(false);
   });
 });
