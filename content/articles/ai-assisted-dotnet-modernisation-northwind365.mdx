@@ -14,11 +14,11 @@ title: >-
 subTitle: |
   Back in February, a single Cloudflare engineer working with an AI model [rebuilt Next.js in about a week](https://blog.cloudflare.com/vinext/), running more than 800 AI sessions for roughly US$1,100 in Claude tokens. Cloudflare's write-up is a great read, and it's refreshingly upfront that the result is still experimental.
 
-  Stories like that make a rewrite sound cheap, and generating the new code really has become the quick part. What still takes time and money is knowing what good looks like: which architecture you're landing on, which breaking changes you can live with, and which old bugs the AI will cheerfully carry across with everything else. We wanted to see how that played out on code we know inside out, so we ran an experiment on one of our own apps.
+  Stories like that make a rewrite sound cheap, and generating the new code really has become the quick part. What still takes time and money is knowing what good looks like: which architecture you're landing on, which breaking changes you can live with, and which old bugs need fixing on the way through. We wanted to see how that played out on code we know inside out, so we ran an experiment on one of our own apps.
 
   ## The experiment: Northwind365
 
-  [Northwind365](https://github.com/SSWConsulting/Northwind365) is SSW's public reference app for our [Clean Architecture template](https://www.ssw.com.au/consulting/clean-architecture). It started life in 2017 and nobody had touched it since December 2023, so when we went back to it, it was still sitting on .NET 8, the 2023 cut of our template and an Angular 17 front end, which in software years is a very long nap.
+  [Northwind365](https://github.com/SSWConsulting/Northwind365) is SSW's public reference app for our [Clean Architecture template](https://www.ssw.com.au/consulting/clean-architecture). It started life in 2017 and nobody had touched it since December 2023, so when we went back to it, it was still sitting on .NET 8, the 2023 cut of our template and an Angular 17 front end.
 
   On 30 November, an internal audit of our GitHub security alerts found it carrying about 250 open alerts. Most of those came from outdated npm packages in the front-end build tooling rather than from .NET code, which makes the number a lot less alarming once you read the detail.
 
@@ -43,15 +43,15 @@ subTitle: |
 
   ### 1. Give the AI a destination
 
-  Harley pointed Claude at a specific commit of the SSW Clean Architecture template and asked it to bring Northwind365 into line with it. Having a known-good target turns an open-ended rewrite into a guided migration, and it gives the reviewer something concrete to check the result against.
+  Harley pointed Claude at the latest version of the SSW Clean Architecture template and asked it to bring Northwind365 into line with it. A known-good target turns an open-ended rewrite into a guided migration, and it gives the reviewer something concrete to check the result against.
 
   ### 2. Work in slices a human can review
 
-  The upgrade arrived as a stack of PRs (a folder rename, the .NET 11 template, bug fixes, Angular 17 to 21, then the npm security fixes), and inside the main PR the work moved layer by layer through Domain, Application, Infrastructure and WebUI. That meant Dan could review it one commit at a time rather than squinting at a single enormous wall of red and green.
+  The upgrade arrived as a stack of PRs (a folder rename, the .NET 11 template, bug fixes, Angular 17 to 21, then the npm security fixes), and inside the main PR the work moved layer by layer through Domain, Application, Infrastructure and WebUI. That meant Dan could review it one commit at a time rather than as one huge diff.
 
   ### 3. Let the tests be the referee
 
-  The test suite nearly doubled, from 100 tests to 195, including integration tests that run against a real SQL Server in Docker. When the AI is writing code that quickly, the tests are how you find out whether you still have the same app at the end of it.
+  The test suite nearly doubled along the way, from 100 tests to 195, and with code changing that quickly, the tests are how you find out whether you still have the same app at the end.
 
   ### 4. Keep the judgement calls human
 
