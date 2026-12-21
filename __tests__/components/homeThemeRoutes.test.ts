@@ -24,6 +24,10 @@ describe("isThemedRoute", () => {
     expect(isThemedRoute("/company/testimonials")).toBe(true);
   });
 
+  it("themes the about us page", () => {
+    expect(isThemedRoute("/company/about-us")).toBe(true);
+  });
+
   it("leaves the other sections' detail pages unthemed", () => {
     expect(isThemedRoute("/consulting/bots")).toBe(false);
     expect(isThemedRoute("/events/user-group")).toBe(false);
