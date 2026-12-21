@@ -57,9 +57,7 @@ subTitle: |
 
   Review turned up 10 bugs the old app already had, including one that let an anonymous user call `DELETE /api/products/5` and get a success response back. Those bugs had been sitting there for years, and the AI faithfully carried them across until a reviewer started asking awkward questions ([PR #182](https://github.com/SSWConsulting/Northwind365/pull/182)).
 
-  There was also a licensing trap to step around. The latest template uses MediatR 14, which is no longer Apache-2.0 licensed, so the team deliberately stayed on 12.5, the last Apache-2.0 release, and wrote down why, which is exactly the kind of commercial call no model is going to make for you.
-
-  A few things did break, on purpose. The database migrations were reset and some API responses changed (201 on create, 409 on conflicts), which is fine for a reference app but would need a proper migration plan on a client system. Every PR spells out its "merge danger" up front, so reviewers know what could break before they approve it.
+  A few things also broke on purpose: the database migrations were reset and some API responses changed (201 on create, 409 on conflicts). That's a fair trade on a reference app, but on a client system it would need a proper migration plan. Every PR spells out its "merge danger" up front, so reviewers know what could break before they approve it.
 
   Harley's explanation for why AI copes with upgrades at all is a simple one:
 
