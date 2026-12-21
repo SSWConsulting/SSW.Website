@@ -1,0 +1,115 @@
+---
+seo:
+  title: Re-architecting a 9-year-old .NET app in a day with AI
+  description: >-
+    We used Claude to move a stale SSW reference app to .NET 11, Clean
+    Architecture and .NET Aspire in about a day. Here's how, and where humans
+    still mattered.
+  canonical: 'https://www.ssw.com.au/articles/ai-assisted-dotnet-modernisation-northwind365'
+  showBreadcrumb: true
+bannerImg: ''
+title: >-
+  We re-architected a 9-year-old .NET app in a day with AI. Here's what still
+  needed a human.
+subTitle: |
+  Back in February, a single Cloudflare engineer working with an AI model [rebuilt Next.js in about a week](https://blog.cloudflare.com/vinext/), running more than 800 AI sessions for roughly US$1,100 in Claude tokens. Cloudflare's write-up is a great read, and it's refreshingly upfront that the result is still experimental.
+
+  Stories like that make a rewrite sound cheap, and generating the new code really has become the quick part. What still takes time and money is knowing what good looks like: which architecture you're landing on, which breaking changes you can live with, and which old bugs the AI will cheerfully carry across with everything else. We wanted to see how that played out on code we know inside out, so we ran an experiment on one of our own apps.
+
+  ## The experiment: Northwind365
+
+  [Northwind365](https://github.com/SSWConsulting/Northwind365) is SSW's public reference app for our [Clean Architecture template](https://www.ssw.com.au/consulting/clean-architecture). It started life in 2017 and nobody had touched it since December 2023, so when we went back to it, it was still sitting on .NET 8, the 2023 cut of our template and an Angular 17 front end, which in software years is a very long nap.
+
+  On 30 November, an internal audit of our GitHub security alerts found it carrying about 250 open alerts. Most of those came from outdated npm packages in the front-end build tooling rather than from .NET code, which makes the number a lot less alarming once you read the detail.
+
+  The tidy option was to archive it, but Harley Jackson and Daniel Mackay wanted to find out how quickly one SSW engineer working with AI could bring the app up to our current standard without lowering the bar.
+
+  ## What changed
+
+  |                   | Before                                                                                          | After                                                                                                  |
+  | ----------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+  | Runtime           | .NET 8                                                                                          | .NET 11                                                                                                |
+  | Architecture      | 2023 template: AutoMapper, exceptions for control flow, migrations run when the website starts | Latest template: ErrorOr results, strongly typed IDs (Vogen), hand-written mapping, architecture tests |
+  | Running it locally | Manual setup                                                                                    | .NET Aspire: one command starts SQL Server, runs the migrations, then starts the web app              |
+  | Front end         | Angular 17, webpack, 1,040 npm dependencies                                                     | Angular 21, esbuild, 695 npm dependencies                                                              |
+  | npm audit         | 112 findings (6 critical, 58 high)                                                              | 0                                                                                                      |
+  | Automated tests   | 100                                                                                             | 195                                                                                                    |
+
+  The core .NET re-architecture ([PR #181](https://github.com/SSWConsulting/Northwind365/pull/181)) went from opened to merged in about a day, including a round of changes Dan asked for in review, while the follow-up PRs for the front end, the npm security fixes and a handful of old bugs took a few more days.
+
+  ## How an SSW architect drives an AI upgrade
+
+  If you're weighing up something similar for your own systems, these four habits did most of the work.
+
+  ### 1. Give the AI a destination
+
+  Harley pointed Claude at a specific commit of the SSW Clean Architecture template and asked it to bring Northwind365 into line with it. Having a known-good target turns an open-ended rewrite into a guided migration, and it gives the reviewer something concrete to check the result against.
+
+  ### 2. Work in slices a human can review
+
+  The upgrade arrived as a stack of PRs (a folder rename, the .NET 11 template, bug fixes, Angular 17 to 21, then the npm security fixes), and inside the main PR the work moved layer by layer through Domain, Application, Infrastructure and WebUI. That meant Dan could review it one commit at a time rather than squinting at a single enormous wall of red and green.
+
+  ### 3. Let the tests be the referee
+
+  The test suite nearly doubled, from 100 tests to 195, including integration tests that run against a real SQL Server in Docker. When the AI is writing code that quickly, the tests are how you find out whether you still have the same app at the end of it.
+
+  ### 4. Keep the judgement calls human
+
+  Review turned up 10 bugs the old app already had, including one that let an anonymous user call `DELETE /api/products/5` and get a success response back. Those bugs had been sitting there for years, and the AI faithfully carried them across until a reviewer started asking awkward questions ([PR #182](https://github.com/SSWConsulting/Northwind365/pull/182)).
+
+  There was also a licensing trap to step around. The latest template uses MediatR 14, which is no longer Apache-2.0 licensed, so the team deliberately stayed on 12.5, the last Apache-2.0 release, and wrote down why, which is exactly the kind of commercial call no model is going to make for you.
+
+  A few things did break, on purpose. The database migrations were reset and some API responses changed (201 on create, 409 on conflicts), which is fine for a reference app but would need a proper migration plan on a client system. Every PR spells out its "merge danger" up front, so reviewers know what could break before they approve it.
+
+  Harley's explanation for why AI copes with upgrades at all is a simple one:
+
+  > "AI is quite good at upgrading projects already because of its inherent pattern recognition."
+  >
+  > Harley Jackson
+
+  ## Is your .NET app a few versions behind?
+
+  Our 3-day .NET App Modernization Assessment gets you a phased upgrade plan and a straight answer on where AI can safely speed things up.
+
+  <UtilityButton buttonText="Book a .NET Modernization Assessment" link="https://www.ssw.com.au/consulting/dotnet-app-modernization-assessment?utm_source=ssw-blog&utm_medium=cta&utm_campaign=northwind365-ai-upgrade&utm_content=mid-assessment" size="medium" variant="primary" />
+
+  ## Why we still land on .NET and Aspire
+
+  If AI can rewrite anything, why land on .NET at all? Whatever you land on is something you'll be running, securing and hiring for over the next ten years, and .NET makes that easier in a few concrete ways.
+
+  * C# is compiled and strongly typed, so whole classes of AI mistakes fail the build before a reviewer ever sees them.
+  * .NET has more than 20 years in production behind it, with long-term support from Microsoft.
+  * ASP.NET Core is fast, and enterprise features such as identity, health checks and OpenTelemetry come built in.
+  * .NET Aspire starts the whole app (database, migrations and web app) with one command and shows it on one dashboard, so the next developer who opens the repo types `aspire run` instead of losing an afternoon to setup.
+
+  ## What we'd tell a CTO
+
+  * AI has made rewrites much cheaper to produce, but getting one wrong costs as much as it ever did. The model gives you the speed, while the target architecture, the tests and the reviewer give you the safety.
+  * Start with a known-good destination. Ours is the SSW Clean Architecture template, and yours might be an in-house reference architecture.
+  * Budget time for review. Our core upgrade took a day, but review and follow-up fixes took a few more, and that's where the real bugs turned up.
+  * Be honest about scope. Northwind365 is a reference app, whereas a 15-year-old line-of-business system has data, integrations and users, and it needs a plan to go with the prompt.
+
+  ## Got a legacy .NET app you keep putting off?
+
+  Talk to an SSW architect about an AI-assisted upgrade, and we'll tell you straight what AI can speed up and what still needs a human.
+
+  <UtilityButton buttonText="Talk to us about a .NET upgrade" link="https://www.ssw.com.au/consulting/net-upgrade?utm_source=ssw-blog&utm_medium=cta&utm_campaign=northwind365-ai-upgrade&utm_content=end-net-upgrade" size="medium" variant="primary" />
+
+  *The code is public: [SSWConsulting/Northwind365 on GitHub](https://github.com/SSWConsulting/Northwind365).*
+publishedDate: 2026-12-21T00:00:00.000Z
+sidebarPanel:
+  title: .NET App Modernization Assessment
+  description: >-
+    A 3-day assessment that gives you a phased upgrade plan for your .NET app,
+    and a straight answer on where AI can safely speed it up.
+  showSidebarPanel: true
+  actionUrl: 'https://www.ssw.com.au/consulting/dotnet-app-modernization-assessment?utm_source=ssw-blog&utm_medium=sidebar&utm_campaign=northwind365-ai-upgrade&utm_content=sidebar-assessment'
+  actionText: Learn more
+callToAction:
+  title: Talk to us about your project
+  subTitle: Connect with our Account Managers to discuss how we can help.
+  showCallToAction: true
+  buttonText: Book a free initial meeting
+  animated: true
+  buttonSubtitle: or call +61 2 9953 3000
+---
