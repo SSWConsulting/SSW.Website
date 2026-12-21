@@ -7,24 +7,18 @@ const MicrosoftPanel = () => {
       <h3>We ❤️ Microsoft</h3>
       <div className="border-2 bg-gray-100 px-4 py-2">
         <p>
-          <strong>SSW is a Microsoft Cloud Partner!</strong>
+          <strong>SSW is a Microsoft Solutions Partner!</strong>
         </p>
         <Image
           className="m-0"
-          src="/images/logos/Microsoft-Solutions-Partner.png"
+          src="/images/company/microsoft-solutions-partner-ai-apps-azure.png"
           width={177}
-          height={50}
-          alt="Microsoft Solutions Partner"
+          height={150}
+          alt="Microsoft Solutions Partner - Cloud & AI Platforms, Specialist in AI Apps on Microsoft Azure"
         />
         <p>
-          Microsoft Cloud Partners are the elite Microsoft Business Partners who
-          earn the highest customer endorsement. They have the knowledge,
-          skills, and commitment to help implement technology solutions that
-          match your exact business needs. Microsoft Cloud Partners have passed
-          the highest level of requirements from Microsoft and have demonstrated
-          the most robust, efficient and scalable implementations of Microsoft
-          technologies in demonstrated enterprise customer deployments or an
-          on-site Microsoft assessment.
+          We are a Solutions Partner for Cloud & AI Platforms, with the AI Apps
+          on Microsoft Azure specialization.
         </p>
       </div>
     </>

@@ -1,6 +1,5 @@
 import AlternatingText from "@/components/alternating-text";
 import ButtonRow from "@/components/blocksSubtemplates/buttonRow";
-import { Icon } from "@/components/blocksSubtemplates/tinaFormElements/icon";
 import V2ComponentWrapper from "@/components/layout/v2ComponentWrapper";
 import {
   Carousel,
@@ -9,8 +8,8 @@ import {
 } from "@/components/ui/carousel";
 import { Container } from "@/components/util/container";
 import { VideoModal } from "@/components/videoModal";
+import { RecognitionBadge } from "../shared/recognitionBadge";
 import { cn } from "@/lib/utils";
-import Image from "next/image";
 import { tinaField } from "tinacms/dist/react";
 
 function Highlight({ item }) {
@@ -32,36 +31,6 @@ function Highlight({ item }) {
           {item.highlightBody}
         </p>
       )}
-    </div>
-  );
-}
-
-function Badge({ badge }) {
-  return (
-    <div
-      data-tina-field={tinaField(badge, "label")}
-      className="inline-flex min-h-9 items-center gap-2 rounded-full border-1 border-hairline bg-white px-4 py-2 text-sm text-foreground dark:border-white/5 dark:bg-sswCard dark:text-white"
-    >
-      {badge?.customImage?.imageSource ? (
-        <span className="relative size-4 shrink-0">
-          <Image
-            src={badge.customImage.imageSource}
-            alt={badge.customImage.altText ?? ""}
-            fill
-            sizes="16px"
-            className="object-contain"
-          />
-        </span>
-      ) : (
-        badge?.icon && (
-          <Icon
-            data={{ name: badge.icon }}
-            tinaField={tinaField(badge, "icon")}
-            className="size-4 shrink-0 text-foreground dark:text-white"
-          />
-        )
-      )}
-      <span>{badge?.label}</span>
     </div>
   );
 }
@@ -182,7 +151,7 @@ export function V3VideoFeature({ data }) {
               {badges.length > 0 && (
                 <div className="flex flex-col items-center gap-3">
                   {badges.map((badge, index) => (
-                    <Badge
+                    <RecognitionBadge
                       key={`v3-video-feature-badge-${index}`}
                       badge={badge}
                     />

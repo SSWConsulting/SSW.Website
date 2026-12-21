@@ -43,15 +43,9 @@ on:
         required: true
       NEXT_PUBLIC_GOOGLE_GTM_ID:
         required: true
-      JOTFORM_API_KEY:
-        required: true
-      POWER_AUTOMATE_LEAD_WEBHOOK_URL:
-        required: true
-      # Not required so builds don't fail before the keys are provisioned; the
-      # lead-capture form fails closed at runtime until they're set.
+      # Not required so builds don't fail before the key is provisioned; the
+      # lead-capture form fails closed at runtime until it's set.
       NEXT_PUBLIC_TURNSTILE_SITE_KEY:
-        required: false
-      TURNSTILE_SECRET_KEY:
         required: false
 
 defaults:
@@ -88,14 +82,20 @@ jobs:
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
       - name: keyVault - Secrets
-        uses: theotow/keyvault-secret-azure@v1
         id: KeyVaultSecrets
-        with:
-          key-vault-name: ${{ env.KEY_VAULT }}
-          config: |
-            {
-              "YOUTUBE_PRIVATE_KEY": "YOUTUBE-PRIVATE-KEY"
-            }
+        run: |
+          # Calls az directly so the real Key Vault error appears in the log.
+          $value = $null
+          foreach ($attempt in 1..3) {
+            $value = az keyvault secret show --vault-name ${{ env.KEY_VAULT }} --name YOUTUBE-PRIVATE-KEY --query value -o tsv
+            if ($LASTEXITCODE -eq 0 -and $value) { break }
+            Write-Host "⚠️ Attempt $attempt to read YOUTUBE-PRIVATE-KEY failed"
+            $value = $null
+            if ($attempt -lt 3) { Start-Sleep -Seconds (10 * $attempt) }
+          }
+          if (-not $value) { throw "Could not read YOUTUBE-PRIVATE-KEY from ${{ env.KEY_VAULT }}" }
+          Write-Host "::add-mask::$value"
+          "YOUTUBE_PRIVATE_KEY=$value" >> $env:GITHUB_ENV
 
       - name: AppInsight - Connection Strings
         shell: pwsh
@@ -124,9 +124,14 @@ jobs:
 
       - name: Docker - Build and push
         uses: docker/build-push-action@v7
+        env:
+          # This repo is public, so the build record artifact is downloadable by anyone.
+          DOCKER_BUILD_RECORD_UPLOAD: false
         with:
           context: .
           push: ${{ inputs.push }}
+          # Public repos default to mode=max, which records every build-arg value.
+          provenance: mode=min
           build-args: |
             NODE_VERSION=${{ steps.node-version.outputs.version }}
             NODE_OPTIONS=--max_old_space_size=8192
@@ -138,14 +143,10 @@ jobs:
             NEXT_PUBLIC_GITHUB_SHA=${{ inputs.ref || github.sha }}
             NEXT_PUBLIC_TINA_CLIENT_ID=${{ secrets.NEXT_PUBLIC_TINA_CLIENT_ID }}
             NEXT_PUBLIC_TINA_BRANCH=${{ inputs.tina_branch || github.head_ref || github.ref_name }}
-            KEY_VAULT=${{ env.KEY_VAULT }}
             NEXT_PUBLIC_APP_INSIGHT_CONNECTION_STRING=${{ steps.AppInsight.outputs.AppInsightConnectionString }}
             NEXT_PUBLIC_CHATBASE_BOT_ID=${{ env.NEXT_PUBLIC_CHATBASE_BOT_ID }}
             SITE_URL=https://www.ssw.com.au
-            JOTFORM_API_KEY=${{ secrets.JOTFORM_API_KEY }}
-            POWER_AUTOMATE_LEAD_WEBHOOK_URL=${{ secrets.POWER_AUTOMATE_LEAD_WEBHOOK_URL }}
             NEXT_PUBLIC_TURNSTILE_SITE_KEY=${{ secrets.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
-            TURNSTILE_SECRET_KEY=${{ secrets.TURNSTILE_SECRET_KEY }}
             NEXT_PUBLIC_SLOT_URL=https://${{ env.APP_SERVICE_NAME}}-pr-${{ inputs.pr_number || github.event.number }}.azurewebsites.net/
 
           # Mounted as secrets (not build-args) so they are not baked into the

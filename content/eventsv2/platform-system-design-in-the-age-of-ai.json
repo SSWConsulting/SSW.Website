@@ -1,0 +1,262 @@
+{
+  "seo": {
+    "title": "Platform System Design in the Age of AI | SSW Training",
+    "description": "Design an internal platform with AI features in this two-day architecture workshop with Daniel Mackay and Anton Polkanov."
+  },
+  "blocks": [
+    {
+      "background": {
+        "backgroundColour": 7,
+        "gridOverlay": true,
+        "redGlow": true
+      },
+      "brow": "Two-day system design workshop",
+      "heading": "Platform System Design in the Age of AI",
+      "description": "Design an internal developer platform that can support useful AI features without losing control of reliability, security or cost. In this hands-on workshop, you’ll make architecture decisions, test failure scenarios and review your design with Daniel Mackay and Anton Polkanov.",
+      "buttons": [
+        {
+          "buttonText": "Talk to SSW",
+          "buttonLink": "/company/contact-us",
+          "colour": 0
+        }
+      ],
+      "mediaType": "image",
+      "image": {
+        "altText": "Anton Polkanov presenting alongside Daniel Mackay at a platform system design session",
+        "imageSource": "/images/ssw-web/courses/platform-system-design-dan-anton.png",
+        "imageWidth": 1672,
+        "imageHeight": 941
+      },
+      "_template": "v3Hero"
+    },
+    {
+      "background": {
+        "backgroundColour": 7
+      },
+      "brow": "What you'll learn",
+      "heading": "Design a platform that can carry AI safely",
+      "subtitle": "Work through the decisions that make an AI feature useful in production.",
+      "cards": [
+        {
+          "title": "Find the right boundaries",
+          "description": "Separate product experiences, platform capabilities and operational responsibilities so teams can work independently."
+        },
+        {
+          "title": "Choose where AI belongs",
+          "description": "Compare rules, retrieval with a model and tool-using agents. Decide where a human needs to approve an action."
+        },
+        {
+          "title": "Design for production",
+          "description": "Plan permissions, observability, evaluation, fallback behaviour and cost controls before launch."
+        }
+      ],
+      "_template": "v3StackCards"
+    },
+    {
+      "background": {
+        "backgroundColour": 7
+      },
+      "brow": "Workshop exercise",
+      "heading": "Design an internal platform and incident assistant",
+      "subtitle": "Use one shared case study from the first diagram through the architecture review.",
+      "cards": [
+        {
+          "title": "Map the platform",
+          "description": "Identify developer entry points, shared services, data stores and the teams that own them."
+        },
+        {
+          "title": "Add an AI assistant",
+          "description": "Decide what it can read, which tools it may use and when it must hand control to a person."
+        },
+        {
+          "title": "Challenge the design",
+          "description": "Test stale runbooks, unauthorised requests, slow responses and duplicate tickets."
+        },
+        {
+          "title": "Review the trade-offs",
+          "description": "Explain your choices in a short architecture decision record and get peer feedback."
+        }
+      ],
+      "_template": "v3StackCards"
+    },
+    {
+      "background": {
+        "backgroundColour": 7
+      },
+      "brow": "Workshop agenda · Day 1",
+      "heading": "Design the platform and the AI workflow",
+      "description": "This proposed agenda can be tailored for a team booking.",
+      "items": [
+        {
+          "heading": "9:00–10:15 · Define requirements and constraints",
+          "description": "Identify users, critical workflows, sources of truth, access boundaries, latency and availability expectations."
+        },
+        {
+          "heading": "10:15–10:30 · Break"
+        },
+        {
+          "heading": "10:30–12:00 · Design the platform foundations",
+          "description": "Sketch service boundaries, APIs and data flows. Decide which capabilities to share and which work to process asynchronously."
+        },
+        {
+          "heading": "12:00–1:00 · Lunch"
+        },
+        {
+          "heading": "1:00–2:15 · Decide where AI belongs",
+          "description": "Compare rules, retrieval with a model and a tool-using agent. Define what the assistant can read and which actions need human approval."
+        },
+        {
+          "heading": "2:15–2:30 · Break"
+        },
+        {
+          "heading": "2:30–4:30 · Draft the incident assistant architecture",
+          "description": "Work in groups to map the end-to-end incident workflow, define tool permissions and document an initial architecture decision."
+        }
+      ],
+      "_template": "v3VerticalList"
+    },
+    {
+      "background": {
+        "backgroundColour": 7
+      },
+      "brow": "Workshop agenda · Day 2",
+      "heading": "Test, evaluate and review the design",
+      "items": [
+        {
+          "heading": "9:00–10:15 · Test failure scenarios",
+          "description": "Work through stale runbooks, unauthorised requests, slow model responses and duplicate tickets. Decide where to retry, fall back or hand control to a person."
+        },
+        {
+          "heading": "10:15–10:30 · Break"
+        },
+        {
+          "heading": "10:30–12:00 · Plan production controls and evaluation",
+          "description": "Set spend limits and define production traces. Build an evaluation set for useful answers, unsupported claims and appropriate refusals."
+        },
+        {
+          "heading": "12:00–1:00 · Lunch"
+        },
+        {
+          "heading": "1:00–2:15 · Plan rollout and response",
+          "description": "Use the evaluation results to set release criteria, decide when to pause rollout and assign ownership for responding to production issues."
+        },
+        {
+          "heading": "2:15–2:30 · Break"
+        },
+        {
+          "heading": "2:30–4:30 · Run an AI-assisted architecture review",
+          "description": "Use AI to challenge the design, validate its suggestions in a peer review and revise the system diagram, architecture decision record and evaluation plan."
+        }
+      ],
+      "_template": "v3VerticalList"
+    },
+    {
+      "background": {
+        "backgroundColour": 7
+      },
+      "brow": "At a glance",
+      "heading": "Who it's for and what to expect",
+      "subtitle": "A practical two-day workshop for people who make architecture decisions.",
+      "cards": [
+        {
+          "title": "Audience",
+          "description": "Senior developers, tech leads and software architects"
+        },
+        {
+          "title": "Format",
+          "description": "Two days of guided system design, scenario testing and peer review"
+        },
+        {
+          "title": "Case study",
+          "description": "An internal developer platform with an AI incident assistant"
+        },
+        {
+          "title": "Takeaway",
+          "description": "A system diagram, short architecture decision record and evaluation plan"
+        }
+      ],
+      "_template": "v3StackCards"
+    },
+    {
+      "background": {
+        "backgroundColour": 7
+      },
+      "layout": "sideBySide",
+      "brow": "Meet your mentors",
+      "heading": "Dan & Anton",
+      "subtitle": "Dan brings more than 20 years of software experience and deep .NET expertise, helping teams turn requirements into maintainable architecture.\n\nAnton brings more than 10 years of software engineering experience. He combines practical architecture work with AI integration to help teams design robust systems.",
+      "people": [
+        {
+          "name": "Daniel Mackay",
+          "role": "Solution Architect",
+          "image": {
+            "altText": "Daniel Mackay",
+            "imageSource": "/images/people-carousel/dan-mackay-nobg.png",
+            "imageWidth": 1040,
+            "imageHeight": 1080
+          },
+          "sswPeople": "https://www.ssw.com.au/people/daniel-mackay/",
+          "linkedin": "https://www.linkedin.com/in/danieljamesmackay/",
+          "github": "https://github.com/danielmackay"
+        },
+        {
+          "name": "Anton Polkanov",
+          "role": "Senior Software Engineer II",
+          "image": {
+            "altText": "Anton Polkanov",
+            "imageSource": "/images/ssw-web/courses/platform-system-design-anton.png",
+            "imageWidth": 1080,
+            "imageHeight": 1080
+          },
+          "sswPeople": "https://www.ssw.com.au/people/anton-polkanov/",
+          "linkedin": "https://www.linkedin.com/in/anton-polkanov/",
+          "github": "https://github.com/AntPolkanov"
+        }
+      ],
+      "_template": "v3PeopleCarousel"
+    },
+    {
+      "_template": "v3Faq",
+      "background": {
+        "backgroundColour": 8
+      },
+      "heading": "Course FAQ",
+      "faqs": [
+        {
+          "question": "Do I need to be an AI specialist?",
+          "answer": "No. This workshop is for people who already make software design decisions. You’ll learn to decide when a rules-based workflow, model call or tool-using agent is appropriate."
+        },
+        {
+          "question": "Will I build an application?",
+          "answer": "Across both days, you’ll design and review an architecture for the shared incident assistant case study. The exercises focus on system diagrams, design decisions and evaluation planning."
+        },
+        {
+          "question": "What will I take away?",
+          "answer": "A system diagram, a short architecture decision record and an evaluation plan you can adapt to a project at work."
+        },
+        {
+          "question": "Can the workshop be tailored for our team?",
+          "answer": "Talk to SSW about adapting the case study, technologies and delivery format to your team’s needs."
+        }
+      ]
+    },
+    {
+      "background": {
+        "backgroundColour": 6,
+        "bleed": false,
+        "gridOverlay": true,
+        "redGlow": true
+      },
+      "heading": "Design AI features your platform can support",
+      "description": "Talk with SSW about running this two-day hands-on workshop for your developers and architects.",
+      "buttons": [
+        {
+          "buttonText": "Talk to SSW",
+          "buttonLink": "/company/contact-us",
+          "colour": 0
+        }
+      ],
+      "_template": "v3Cta"
+    }
+  ]
+}

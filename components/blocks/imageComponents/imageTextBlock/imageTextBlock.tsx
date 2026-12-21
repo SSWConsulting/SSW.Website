@@ -13,6 +13,7 @@ import { PillGroup } from "../../../blocksSubtemplates/pillGroup";
 
 import { ImageComponentLayout } from "../ImageComponentLayout";
 import { contentLinkComponents } from "@/components/contentLink";
+import { RecognitionBadgeRow } from "../../v3/shared/recognitionBadge";
 
 export const ImageTextBlock = ({ data, priority = false }) => {
   const hasMedia =
@@ -70,6 +71,16 @@ export const ImageTextBlock = ({ data, priority = false }) => {
       </section>
 
       {data.chips && <PillGroup data={data.chips} />}
+      <RecognitionBadgeRow
+        badges={data.recognitionBadges}
+        className={cn(
+          "my-4",
+          data.tabletTextAlignment === "Left"
+            ? "justify-start"
+            : "justify-center",
+          hasMedia && "sm:justify-start"
+        )}
+      />
       {data.featureColumns?.features?.length ? (
         <div
           className={`my-4 grid gap-3 ${data.featureColumns.twoColumns ? "sm:grid-cols-2" : "grid-cols-1"}`}

@@ -5,6 +5,7 @@ import "aos/dist/aos.css";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { tinaField } from "tinacms/dist/react";
+import { VideoCaption } from "../../videoCaption";
 import V2ComponentWrapper from "../../layout/v2ComponentWrapper";
 
 export const ImageComponentLayout = ({ data, children, priority = false }) => {
@@ -81,12 +82,19 @@ export const ImageComponentLayout = ({ data, children, priority = false }) => {
             )}
           >
             {isYouTube && youtubeUrl ? (
-              <VideoModal
-                frameClassName="rounded"
-                className="w-full"
-                url={youtubeUrl}
-                priority={loadWithPriority}
-              />
+              <figure className="w-full">
+                <VideoModal
+                  frameClassName="rounded"
+                  className="w-full"
+                  url={youtubeUrl}
+                  priority={loadWithPriority}
+                />
+                <VideoCaption
+                  caption={data.mediaConfiguration?.videoCaption}
+                  duration={data.mediaConfiguration?.videoDuration}
+                  tinaField={tinaField(data.mediaConfiguration, "videoCaption")}
+                />
+              </figure>
             ) : (
               isImage && (
                 <Image

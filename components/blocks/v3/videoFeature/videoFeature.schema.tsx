@@ -1,24 +1,8 @@
-import type { Template, TinaField } from "tinacms";
+import type { Template } from "tinacms";
 import alternatingHeadingSchema from "../../../blocksSubtemplates/alternatingHeading.schema";
-import { IconPickerInput } from "../../../blocksSubtemplates/tinaFormElements/iconSelector";
 import { buttonSchema } from "../../../button/templateButton.schema";
 import { backgroundSchema } from "../../../layout/v2ComponentWrapper.schema";
-import { optimizedImageSchema } from "../../../../tina/collections/shared-fields";
-
-const imageObject = (
-  name: string,
-  label: string,
-  description: string
-): TinaField => ({
-  type: "object",
-  label,
-  name,
-  fields: [
-    { type: "string", label: "Alt Text", name: "altText" },
-    // @ts-expect-error - optimizedImageSchema's field types aren't recognised
-    ...optimizedImageSchema(description),
-  ],
-});
+import { recognitionBadgesField } from "../shared/recognitionBadge.schema";
 
 export const V3VideoFeatureSchema: Template = {
   name: "v3VideoFeature",
@@ -141,34 +125,10 @@ export const V3VideoFeatureSchema: Template = {
       label: "Recognition Heading",
       name: "recognitionHeading",
     },
-    {
-      type: "object",
-      label: "Badges",
-      name: "recognitionBadges",
-      list: true,
-      description: "Small badges shown beneath the right card.",
-      ui: {
-        itemProps: (item) => ({ label: item?.label ?? "Badge" }),
-        defaultItem: { label: "Recognition badge" },
-      },
-      fields: [
-        { type: "string", label: "Label", name: "label" },
-        // @ts-expect-error - Tina 3.8.x: custom ui.component type no longer matches Field
-        {
-          type: "string",
-          label: "Icon",
-          name: "icon",
-          description: "Optional icon name from the shared icon picker.",
-          ui: {
-            component: IconPickerInput,
-          },
-        },
-        imageObject(
-          "customImage",
-          "Custom Image",
-          "Optional badge image shown instead of an icon."
-        ),
-      ],
-    },
+    recognitionBadgesField(
+      "recognitionBadges",
+      "Badges",
+      "Small badges shown beneath the right card."
+    ),
   ],
 };

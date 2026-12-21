@@ -1,4 +1,5 @@
 import classNames from "classnames";
+import { VideoCaption } from "../videoCaption";
 import { VideoModal } from "../videoModal";
 
 type VideoEmbedProps = {
@@ -36,16 +37,11 @@ export const VideoEmbed = ({ data }: VideoEmbedProps) => {
         roundedEdges={data.roundedEdges}
         className="cursor-pointer"
       />
-      {data.caption && (
-        <figcaption
-          className={classNames(
-            "mt-2 font-bold text-inherit",
-            !data.uncentre && "text-center"
-          )}
-        >
-          Video: {data.caption} {data.duration && <>({data.duration})</>}
-        </figcaption>
-      )}
+      <VideoCaption
+        caption={data.caption}
+        duration={data.duration}
+        className={classNames(!data.uncentre && "text-center")}
+      />
     </figure>
   );
 };

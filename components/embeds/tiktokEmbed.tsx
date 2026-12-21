@@ -1,4 +1,6 @@
 import type { Template } from "tinacms";
+import { VideoCaption } from "../videoCaption";
+import { videoCaptionFields } from "../videoCaption.schema";
 
 export type TikTokEmbedProps = {
   url: string;
@@ -73,11 +75,11 @@ export const TikTokEmbed = ({ url, caption, duration }: TikTokEmbedProps) => {
           Watch the video on TikTok
         </a>
       )}
-      {caption && (
-        <figcaption className="mt-2 text-center font-bold text-inherit">
-          Video: {caption} {duration && <>({duration})</>}
-        </figcaption>
-      )}
+      <VideoCaption
+        caption={caption}
+        duration={duration}
+        className="text-center"
+      />
     </figure>
   );
 };
@@ -99,19 +101,6 @@ export const tikTokEmbedSchema: Template = {
         validate: validateTikTokVideoUrl,
       },
     },
-    {
-      type: "string",
-      label: "Caption",
-      name: "caption",
-      description:
-        "Shows up under the video as 'Video: {{ YOUR_INPUT }} ({{ YOUR_DURATION }})'. No full stop at the end. See https://ssw.com.au/rules/add-useful-and-concise-figure-captions",
-    },
-    {
-      type: "string",
-      label: "Duration",
-      name: "duration",
-      description:
-        "Shows only with a caption. For example 30 sec, 4 min, 1 hr or 1 hr 26 min. See https://ssw.com.au/rules/right-format-to-write-videos-time-length",
-    },
+    ...videoCaptionFields(),
   ],
 };
