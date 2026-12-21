@@ -12,7 +12,7 @@ import {
 import { cn } from "@/lib/utils";
 import { removeExtension } from "@/services/client/utils.service";
 import { Breadcrumbs } from "app/components/breadcrumb";
-import { MotionConfig, motion, type MotionProps } from "framer-motion";
+import { MotionConfig, motion } from "framer-motion";
 import { useEffect, useMemo, useRef } from "react";
 import { FiArrowDown, FiArrowRight } from "react-icons/fi";
 import { tinaField } from "tinacms/dist/react";
@@ -20,6 +20,7 @@ import { TinaMarkdown } from "tinacms/dist/rich-text";
 import { themedProse } from "./clientStoryDialog";
 import { ClientsClosing } from "./clientsClosing";
 import { rise } from "./rise";
+import { eyebrow, reveal, secondaryCtaClassName } from "./themedStyles";
 import {
   TestimonialAttribution,
   TestimonialCard,
@@ -27,20 +28,6 @@ import {
 } from "./testimonialCard";
 
 const TESTIMONIALS_ID = "testimonials";
-
-const secondaryCtaClassName =
-  "inline-block border-stroke-weak text-base font-semibold text-foreground hover:border-brand hover:bg-card-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:border-hairline dark:hover:border-brand";
-
-const eyebrow =
-  "m-0 text-xs font-semibold uppercase tracking-widest text-brand";
-
-// Fades a section up the first time it scrolls into view, after `delay`.
-const reveal = (delay = 0): MotionProps => ({
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "0px 0px -10% 0px" },
-  transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] },
-});
 
 export const TestimonialsIndex = ({ company, relativePath }) => {
   const page = useMemo(
