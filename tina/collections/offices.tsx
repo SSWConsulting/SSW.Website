@@ -224,6 +224,13 @@ export const officeSchema: Collection = {
     },
     {
       type: "string",
+      label: "Street Map Caption",
+      description:
+        "Optional line under the street map, e.g. what its markers mean.",
+      name: "mapCaption",
+    },
+    {
+      type: "string",
       label: "Directions URL",
       name: "directionsUrl",
     },

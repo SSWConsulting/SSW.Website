@@ -39,6 +39,7 @@ type Office = OfficeContact & {
   thumbnail?: string | null;
   map?: string | null;
   mapWide?: string | null;
+  mapCaption?: string | null;
   aboutUs?: RichText | null;
   directions?: RichText | null;
   parking?: RichText | null;
@@ -89,17 +90,17 @@ const cardProse = cn(
   "prose-h3:mb-2 prose-h3:mt-6 prose-h3:text-base"
 );
 
-// Landmark photos in the Directions field.
+// Landmark photos in the Directions field, shown whole: h-auto keeps each
+// photo's own shape, whatever the width and height here.
 const landmarkImage = ({ url, alt }: { url: string; alt?: string }) => (
-  <span className="relative block aspect-video w-full overflow-hidden rounded-xl">
-    <Image
-      src={url}
-      alt={alt ?? ""}
-      fill
-      sizes="(min-width: 768px) 440px, 100vw"
-      className="!my-0 object-cover"
-    />
-  </span>
+  <Image
+    src={url}
+    alt={alt ?? ""}
+    width={1200}
+    height={800}
+    sizes="(min-width: 768px) 600px, 100vw"
+    className="!my-0 block h-auto w-full rounded-xl"
+  />
 );
 
 // The photos field is a Carousel plus an album button; both get the
@@ -146,10 +147,9 @@ export const OfficePage = ({
           />
         </div>
 
-        <OfficeShell
-          hero={<OfficeHero office={office} />}
-          sidebar={<OfficeSidebar office={office} />}
-        >
+        <OfficeHero office={office} />
+
+        <OfficeShell sidebar={<OfficeSidebar office={office} />}>
           <div className="flex flex-col gap-20">
             <AboutSection office={office} />
             <DirectionsSection office={office} />
@@ -201,32 +201,25 @@ export const OfficePage = ({
   );
 };
 
-// Same arrangement as ProductShell (hero, sidebar, body; on a phone the sidebar
-// follows the hero) but with a narrower sidebar, 3/10 of the width from lg, so
-// the main column has room for the Getting here cards side by side. The aside
-// stretches the full height of the page so the sidebar's cards can stick
-// (see OfficeSidebar).
+// The body beside a sidebar 3/10 of the width from lg, so the main column has
+// room for the Getting here cards side by side. On a phone the sidebar comes
+// first. The aside stretches the full height of the page so the sidebar's cards
+// can stick (see OfficeSidebar).
 const OfficeShell = ({
-  hero,
   sidebar,
   children,
 }: {
-  hero: ReactNode;
   sidebar: ReactNode;
   children: ReactNode;
 }) => (
   <div className="grid grid-cols-1 items-start gap-x-10 gap-y-8 lg:grid-cols-10 lg:gap-x-12 xl:gap-x-16">
-    <div className="min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-1">
-      {hero}
-    </div>
-
-    <aside className="min-w-0 lg:col-span-3 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:self-stretch">
+    <aside className="min-w-0 lg:col-span-3 lg:col-start-8 lg:row-start-1 lg:self-stretch">
       {sidebar}
     </aside>
 
     <div
       className={cn(
-        "min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-2",
+        "min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-1",
         productSectionStack
       )}
     >
@@ -235,33 +228,37 @@ const OfficeShell = ({
   </div>
 );
 
+// The office's photo from the /offices index across the whole page, with the
+// title on it. (coverImg isn't used: those files have the city name drawn in.)
 const OfficeHero = ({ office }: { office: Office }) => {
   const place = [office.suburb, office.addressRegion]
     .filter(Boolean)
     .join(", ");
 
   return (
-    <header className="flex flex-col items-start gap-4 pt-6 sm:flex-row sm:items-center sm:gap-6">
-      {/* The same photo as the office's card on the /offices index, cropped to
-          15:9 so it leaves room for the title. On phones it sits above it. */}
+    // The full photo from md up; taller on phones to leave room for the title.
+    <header className="relative isolate mb-10 flex aspect-4/3 items-end overflow-hidden rounded-card bg-gray-900 sm:aspect-video md:aspect-office-banner">
       {office.thumbnail && (
         <div
           data-tina-field={tinaField(office, "thumbnail")}
-          className="relative aspect-15/9 w-48 shrink-0 overflow-hidden rounded-2xl border-0.75 border-stroke-weak shadow-sm xl:w-56 dark:border-hairline"
+          className="absolute inset-0 -z-10"
         >
           <Image
             src={office.thumbnail}
             alt=""
             fill
             priority
-            // The photo is about 1.7 times as wide as the crop it fills.
-            sizes="414px"
-            className="!my-0 object-cover object-left-of-center"
+            // On phones the photo is cropped, so it is wider than the screen.
+            sizes="(min-width: 768px) 100vw, 210vw"
+            className="!my-0 object-cover"
           />
+          {/* Keeps the white title readable on any photo, in both themes. Darker
+              below lg, where the title reaches up into the sky. */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/20 lg:via-black/30 lg:to-transparent" />
         </div>
       )}
-      <div className="flex min-w-0 flex-col gap-4">
-        <p className="m-0 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand">
+      <div className="flex min-w-0 flex-col gap-3 p-5 sm:p-8">
+        <p className="m-0 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-white">
           {office.addressCountry && (
             <Flag
               country={office.addressCountry as Countries}
@@ -273,20 +270,19 @@ const OfficeHero = ({ office }: { office: Office }) => {
           SSW offices &middot; {office.addressCountry}
         </p>
 
-        {/* The title is set exactly as ProductHero sets it, so the office
-            pages read the same as the product pages they share a layout with. */}
+        {/* The title is sized exactly as ProductHero sizes it. */}
         {office.name && (
           <h1
             data-tina-field={tinaField(office, "name")}
             // m-0 p-0: styles.css gives every h1 `my-4 pb-5 pt-15`.
-            className="m-0 p-0 text-4xl font-medium leading-tight tracking-tight text-foreground lg:text-5xl"
+            className="m-0 p-0 text-4xl font-medium leading-tight tracking-tight text-white lg:text-5xl"
           >
             {office.name}
           </h1>
         )}
         {place && (
-          <p className="m-0 flex items-center gap-2 text-base font-light text-muted-foreground">
-            <FiMapPin aria-hidden className="size-4 text-brand" />
+          <p className="m-0 flex items-center gap-2 text-base text-white">
+            <FiMapPin aria-hidden className="size-4" />
             {place}
           </p>
         )}
@@ -373,7 +369,7 @@ const isPhoto = (node: RichTextNode): boolean =>
     node.children.every(isPhoto));
 
 // The local tip takes the whole row: its text on the left and its landmark
-// photo on the right, stacked on a phone.
+// photo, twice as wide, on the right, stacked on a phone.
 const LocalTipCard = ({ office }: { office: Office }) => {
   const nodes = (office.directions.children ?? []) as RichTextNode[];
   const part = (children: RichTextNode[]) =>
@@ -386,12 +382,12 @@ const LocalTipCard = ({ office }: { office: Office }) => {
       className={cn(
         officeCard,
         "grid items-center gap-6",
-        photos.length > 0 && "md:grid-cols-2"
+        photos.length > 0 && "md:grid-cols-3"
       )}
     >
       <div>
         <CardTitle icon={<FiNavigation />} title="Local tip" />
-        <div className={cn(cardProse, "mt-4")}>
+        <div className={cn(cardProse, "mt-4 prose-p:text-base")}>
           <TinaMarkdown
             content={part(nodes.filter((node) => !isPhoto(node)))}
             components={cardComponents}
@@ -399,7 +395,7 @@ const LocalTipCard = ({ office }: { office: Office }) => {
         </div>
       </div>
       {photos.length > 0 && (
-        <div className={cardProse}>
+        <div className={cn(cardProse, "md:col-span-2")}>
           <TinaMarkdown content={part(photos)} components={cardComponents} />
         </div>
       )}
@@ -505,6 +501,14 @@ const DirectionsSection = ({ office }: { office: Office }) => {
               )}
             </span>
           </a>
+        )}
+        {office.map && office.mapCaption && (
+          <p
+            data-tina-field={tinaField(office, "mapCaption")}
+            className="m-0 text-sm font-semibold leading-relaxed text-foreground"
+          >
+            {office.mapCaption}
+          </p>
         )}
 
         {hasContent(office.directions) && <LocalTipCard office={office} />}

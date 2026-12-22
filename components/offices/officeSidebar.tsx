@@ -228,6 +228,12 @@ export const OfficeSidebar = ({ office }: { office: OfficeContact }) => {
             Visit us
           </h2>
 
+          <p className="m-0 text-sm leading-relaxed text-muted-foreground">
+            Whether you&rsquo;re having trouble with your development process or
+            you just need us to write some awesome software, our team of experts
+            is ready to help.
+          </p>
+
           <DetailRow
             icon={<FiMapPin />}
             tinaFieldName={tinaField(office, "streetAddress")}
