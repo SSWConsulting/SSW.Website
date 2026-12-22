@@ -147,9 +147,10 @@ export const OfficePage = ({
           />
         </div>
 
-        <OfficeHero office={office} />
-
-        <OfficeShell sidebar={<OfficeSidebar office={office} />}>
+        <OfficeShell
+          hero={<OfficeHero office={office} />}
+          sidebar={<OfficeSidebar office={office} />}
+        >
           <div className="flex flex-col gap-20">
             <AboutSection office={office} />
             <DirectionsSection office={office} />
@@ -201,25 +202,31 @@ export const OfficePage = ({
   );
 };
 
-// The body beside a sidebar 3/10 of the width from lg, so the main column has
-// room for the Getting here cards side by side. On a phone the sidebar comes
-// first. The aside stretches the full height of the page so the sidebar's cards
+// The hero and body beside a sidebar 3/10 of the width from lg, so the main
+// column has room for the Getting here cards side by side. On a phone the
+// sidebar comes between the hero and the body. The aside stretches the full height of the page so the sidebar's cards
 // can stick (see OfficeSidebar).
 const OfficeShell = ({
+  hero,
   sidebar,
   children,
 }: {
+  hero: ReactNode;
   sidebar: ReactNode;
   children: ReactNode;
 }) => (
   <div className="grid grid-cols-1 items-start gap-x-10 gap-y-8 lg:grid-cols-10 lg:gap-x-12 xl:gap-x-16">
-    <aside className="min-w-0 lg:col-span-3 lg:col-start-8 lg:row-start-1 lg:self-stretch">
+    <div className="min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-1">
+      {hero}
+    </div>
+
+    <aside className="min-w-0 lg:col-span-3 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:self-stretch">
       {sidebar}
     </aside>
 
     <div
       className={cn(
-        "min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-1",
+        "min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-2",
         productSectionStack
       )}
     >
@@ -228,8 +235,8 @@ const OfficeShell = ({
   </div>
 );
 
-// The office's photo from the /offices index across the whole page, with the
-// title on it. (coverImg isn't used: those files have the city name drawn in.)
+// The office's photo from the /offices index across the main column, with
+// the title on it. (coverImg isn't used: those files have the city name drawn in.)
 const OfficeHero = ({ office }: { office: Office }) => {
   const place = [office.suburb, office.addressRegion]
     .filter(Boolean)
@@ -237,7 +244,7 @@ const OfficeHero = ({ office }: { office: Office }) => {
 
   return (
     // The full photo from md up; taller on phones to leave room for the title.
-    <header className="relative isolate mb-10 flex aspect-4/3 items-end overflow-hidden rounded-card bg-gray-900 sm:aspect-video md:aspect-office-banner">
+    <header className="relative isolate flex aspect-4/3 items-end overflow-hidden rounded-card bg-gray-900 sm:aspect-video md:aspect-office-banner">
       {office.thumbnail && (
         <div
           data-tina-field={tinaField(office, "thumbnail")}
@@ -249,12 +256,12 @@ const OfficeHero = ({ office }: { office: Office }) => {
             fill
             priority
             // On phones the photo is cropped, so it is wider than the screen.
-            sizes="(min-width: 768px) 100vw, 210vw"
+            sizes="(min-width: 1024px) 940px, (min-width: 768px) 100vw, 210vw"
             className="!my-0 object-cover"
           />
           {/* Keeps the white title readable on any photo, in both themes. Darker
-              below lg, where the title reaches up into the sky. */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/20 lg:via-black/30 lg:to-transparent" />
+              below xl, where the title reaches up into the sky. */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/20 xl:via-black/30 xl:to-transparent" />
         </div>
       )}
       <div className="flex min-w-0 flex-col gap-3 p-5 sm:p-8">
