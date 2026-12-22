@@ -238,13 +238,13 @@ const OfficeShell = ({
 // The office's photo from the /offices index across the main column, with
 // the title on it. (coverImg isn't used: those files have the city name drawn in.)
 const OfficeHero = ({ office }: { office: Office }) => {
-  const place = [office.suburb, office.addressRegion]
+  const place = [office.suburb, office.addressRegion, office.addressCountry]
     .filter(Boolean)
     .join(", ");
 
   return (
     // The full photo from md up; taller on phones to leave room for the title.
-    <header className="relative isolate flex aspect-4/3 items-end overflow-hidden rounded-card bg-gray-900 sm:aspect-video md:aspect-office-banner">
+    <header className="relative isolate flex aspect-video items-end overflow-hidden rounded-card bg-gray-900 md:aspect-office-banner">
       {office.thumbnail && (
         <div
           data-tina-field={tinaField(office, "thumbnail")}
@@ -256,40 +256,33 @@ const OfficeHero = ({ office }: { office: Office }) => {
             fill
             priority
             // On phones the photo is cropped, so it is wider than the screen.
-            sizes="(min-width: 1024px) 940px, (min-width: 768px) 100vw, 210vw"
+            sizes="(min-width: 1024px) 940px, (min-width: 768px) 100vw, 160vw"
             className="!my-0 object-cover"
           />
-          {/* Keeps the white title readable on any photo, in both themes. Darker
-              below xl, where the title reaches up into the sky. */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/20 xl:via-black/30 xl:to-transparent" />
+          {/* Keeps the white title readable on any photo, in both themes. */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
         </div>
       )}
-      <div className="flex min-w-0 flex-col gap-3 p-5 sm:p-8">
-        <p className="m-0 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-white">
-          {office.addressCountry && (
-            <Flag
-              country={office.addressCountry as Countries}
-              width={20}
-              height={20}
-              className="rounded-sm"
-            />
-          )}
-          SSW offices &middot; {office.addressCountry}
-        </p>
-
-        {/* The title is sized exactly as ProductHero sizes it. */}
+      <div className="flex min-w-0 flex-col gap-1 p-4 sm:px-6 sm:py-5">
         {office.name && (
           <h1
             data-tina-field={tinaField(office, "name")}
             // m-0 p-0: styles.css gives every h1 `my-4 pb-5 pt-15`.
-            className="m-0 p-0 text-4xl font-medium leading-tight tracking-tight text-white lg:text-5xl"
+            className="m-0 p-0 text-3xl font-medium leading-tight tracking-tight text-white lg:text-4xl"
           >
             {office.name}
           </h1>
         )}
         {place && (
-          <p className="m-0 flex items-center gap-2 text-base text-white">
-            <FiMapPin aria-hidden className="size-4" />
+          <p className="m-0 flex items-center gap-2 text-sm text-white">
+            {office.addressCountry && (
+              <Flag
+                country={office.addressCountry as Countries}
+                width={20}
+                height={20}
+                className="rounded-sm"
+              />
+            )}
             {place}
           </p>
         )}
@@ -388,7 +381,7 @@ const LocalTipCard = ({ office }: { office: Office }) => {
       data-tina-field={tinaField(office, "directions")}
       className={cn(
         officeCard,
-        "grid items-center gap-6",
+        "grid items-start gap-6",
         photos.length > 0 && "md:grid-cols-3"
       )}
     >
