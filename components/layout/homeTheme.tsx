@@ -33,11 +33,16 @@ export const THEMED_ROUTES = [
 ];
 
 // Routes whose descendants are themed too. Every /products/<slug> page and its
-// sub-pages use the product template, and every /company/clients/<slug> page
-// uses the client story template; both are built for both themes, so those
-// sections opt in wholesale. The other entries stay exact matches, leaving
-// /consulting/<page> and /events/<page> untouched.
-export const THEMED_ROUTE_PREFIXES = ["/products", "/company/clients"];
+// sub-pages use the product template, every /company/clients/<slug> page uses
+// the client story template, and every /offices/<city> page uses the office
+// template; all are built for both themes, so those sections opt in wholesale.
+// The other entries stay exact matches, leaving /consulting/<page> and
+// /events/<page> untouched.
+export const THEMED_ROUTE_PREFIXES = [
+  "/products",
+  "/company/clients",
+  "/offices",
+];
 
 export const isThemedRoute = (pathname: string) =>
   THEMED_ROUTES.includes(pathname) ||

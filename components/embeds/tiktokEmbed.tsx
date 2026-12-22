@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import type { Template } from "tinacms";
 import { VideoCaption } from "../videoCaption";
 import { videoCaptionFields } from "../videoCaption.schema";
@@ -6,6 +7,9 @@ export type TikTokEmbedProps = {
   url: string;
   caption?: string;
   duration?: string;
+  /** Overrides for pages that left-align their videos (the office pages). */
+  className?: string;
+  captionClassName?: string;
 };
 
 // A full TikTok video URL ends in /video/<id>, for example
@@ -32,7 +36,13 @@ const isHttpsUrl = (url: string) => {
   }
 };
 
-export const TikTokEmbed = ({ url, caption, duration }: TikTokEmbedProps) => {
+export const TikTokEmbed = ({
+  url,
+  caption,
+  duration,
+  className,
+  captionClassName,
+}: TikTokEmbedProps) => {
   const videoId = getTikTokVideoId(url);
   const href = url?.trim();
 
@@ -48,7 +58,7 @@ export const TikTokEmbed = ({ url, caption, duration }: TikTokEmbedProps) => {
     // Below lg the figure stays full width: next to a page's side panel, the
     // column can be narrower than 400px between md and lg, and 3/4 of it
     // would shrink the player below its 325px width.
-    <figure className="mx-auto my-8 w-full lg:w-3/4">
+    <figure className={cn("mx-auto my-8 w-full lg:w-3/4", className)}>
       {videoId ? (
         // From lg up, a dark band fills the figure behind the portrait
         // player, so the player does not sit alone as a tall, narrow strip.
@@ -78,7 +88,7 @@ export const TikTokEmbed = ({ url, caption, duration }: TikTokEmbedProps) => {
       <VideoCaption
         caption={caption}
         duration={duration}
-        className="text-center"
+        className={cn("text-center", captionClassName)}
       />
     </figure>
   );
