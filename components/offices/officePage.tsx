@@ -238,7 +238,7 @@ const OfficeShell = ({
 // The office's photo from the /offices index across the main column, with
 // the title on it. (coverImg isn't used: those files have the city name drawn in.)
 const OfficeHero = ({ office }: { office: Office }) => {
-  const place = [office.suburb, office.addressRegion, office.addressCountry]
+  const place = [office.addressRegion, office.addressCountry]
     .filter(Boolean)
     .join(", ");
 
