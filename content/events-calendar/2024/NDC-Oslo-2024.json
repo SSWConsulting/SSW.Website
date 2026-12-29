@@ -1,5 +1,5 @@
 {
-  "eventShortDescription": "<div class=\"ExternalClassEB82E417AD784BE3B96A976710D832D4\"><a href=\"https&#58;//ndcoslo.com/\">​NDC Oslo 2024</a>&#160;will be an in-person event, held 10-14&#160;June&#160;2024&#160;at the Oslo&#160;Spektrum. It's a five-day event comprised of 2-days deep-dive workshops, followed by 3 conference days with multiple simultaneous tracks.<br><br><div><div>SSW &amp; Tina are proud sponsors. SSW Chief Architect + Microsoft Regional Director <a href=\"https&#58;//ndcoslo.com/speakers/adam-cogan\" target=\"_blank\">Adam Cogan</a>&#160;is one of the many&#160;speakers.<br><br></div>Meet us there! &#128578;<br></div><div><br>Note&#58; SSW does not host this conference.<br></div></div>",
+  "eventShortDescription": "<div class=\"ExternalClassEB82E417AD784BE3B96A976710D832D4\"><a href=\"https&#58;//ndcoslo.com/\">​NDC Oslo 2024</a>&#160;will be an in-person event, held 10-14&#160;June&#160;2024&#160;at the Oslo&#160;Spektrum. It's a five-day event comprised of 2-days deep-dive workshops, followed by 3 conference days with multiple simultaneous tracks.<br><br><div><div>SSW &amp; TinaCMS are proud sponsors. SSW Chief Architect + Microsoft Regional Director <a href=\"https&#58;//ndcoslo.com/speakers/adam-cogan\" target=\"_blank\">Adam Cogan</a>&#160;is one of the many&#160;speakers.<br><br></div>Meet us there! &#128578;<br></div><div><br>Note&#58; SSW does not host this conference.<br></div></div>",
   "showOnPowerSessions": "No",
   "hasVideo": false,
   "externalPresenters": [
@@ -21,7 +21,7 @@
   "city": "Other",
   "cityOther": "Oslo",
   "category": "Other",
-  "description": "​NDC Oslo 2024\n\n will be an in-person event, held 10-14 June 2024 at the Oslo Spektrum. It's a five-day event comprised of 2-days deep-dive workshops, followed by 3 conference days with multiple simultaneous tracks.\n\nSSW & Tina are proud sponsors. SSW Chief Architect + Microsoft Regional Director\n\nAdam Cogan\n\n is one of the many speakers.\n\nMeet us there! 🙂\n\nNote: SSW does not host this conference.\n",
+  "description": "​NDC Oslo 2024\n\n will be an in-person event, held 10-14 June 2024 at the Oslo Spektrum. It's a five-day event comprised of 2-days deep-dive workshops, followed by 3 conference days with multiple simultaneous tracks.\n\nSSW & TinaCMS are proud sponsors. SSW Chief Architect + Microsoft Regional Director\n\nAdam Cogan\n\n is one of the many speakers.\n\nMeet us there! 🙂\n\nNote: SSW does not host this conference.\n",
   "presenterList": [
     {
       "presenter": "content/presenters/adam-cogan.mdx"

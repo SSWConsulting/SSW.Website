@@ -30,6 +30,9 @@ export type InternalCarouselProps = {
 
 export const InternalCarousel = (props: InternalCarouselProps) => {
   const CarouselItems: InternalCarouselProps = props;
+  // With one slide there is nothing to page through, so drop the indicator,
+  // autoplay and looping rather than show a single dead button.
+  const hasMultipleSlides = (CarouselItems.items?.length ?? 0) > 1;
   return (
     <Container
       padding="px-0"
@@ -37,8 +40,9 @@ export const InternalCarousel = (props: InternalCarouselProps) => {
       className="descendant-li:!list-none"
     >
       <CarouselImplementation
-        autoPlay={true}
-        infiniteLoop={true}
+        autoPlay={hasMultipleSlides}
+        infiniteLoop={hasMultipleSlides}
+        showIndicators={hasMultipleSlides}
         showArrows={false}
         showThumbs={false}
         showStatus={false}
