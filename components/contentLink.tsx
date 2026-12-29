@@ -11,6 +11,8 @@ type ContentLinkProps = {
   url: string;
   title?: string;
   children?: ReactNode;
+  /** For links outside rich text (e.g. a styled card link) that still follow these rules. */
+  className?: string;
 };
 
 // Sized in em (see styles.css), so the icon scales with the text around it,
@@ -31,7 +33,12 @@ const WORD_JOINER = "⁠";
  * the same tab with no icon. Menus and buttons don't render through rich
  * text, so they are unaffected.
  */
-export const ContentLink = ({ url, title, children }: ContentLinkProps) => {
+export const ContentLink = ({
+  url,
+  title,
+  children,
+  className,
+}: ContentLinkProps) => {
   const href = safeHref(url);
   const kind = getLinkKind(href);
 
@@ -67,14 +74,20 @@ export const ContentLink = ({ url, title, children }: ContentLinkProps) => {
   // handle.
   if (!opensInNewTab(kind)) {
     return (
-      <a href={href} title={title}>
+      <a href={href} title={title} className={className}>
         {content}
       </a>
     );
   }
 
   return (
-    <a href={href} title={title} target="_blank" rel={getLinkRel(href)}>
+    <a
+      href={href}
+      title={title}
+      className={className}
+      target="_blank"
+      rel={getLinkRel(href)}
+    >
       {content}
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
