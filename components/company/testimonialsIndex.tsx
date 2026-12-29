@@ -223,7 +223,10 @@ export const TestimonialsIndex = ({ company, relativePath }) => {
                     className="mb-6 inline-block w-full break-inside-avoid align-top"
                   >
                     <div>
-                      <TestimonialCard testimonial={testimonial} />
+                      <TestimonialCard
+                        testimonial={testimonial}
+                        className="transition-colors duration-300 hover:border-brand motion-reduce:transition-none dark:hover:border-brand"
+                      />
                     </div>
                   </li>
                 ))}

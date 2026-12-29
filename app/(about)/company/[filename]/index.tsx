@@ -1,6 +1,7 @@
 "use client";
 
 import { Blocks } from "@/components/blocks-renderer";
+import { AboutUs } from "@/components/company/aboutUs";
 import { componentRenderer } from "@/components/blocks/mdxComponentRenderer";
 import { TechUpgrade } from "@/components/blocks/techUpgrade";
 import { ClientsIndex } from "@/components/company/clientsIndex";
@@ -17,14 +18,15 @@ import { TinaMarkdown } from "tinacms/dist/rich-text";
 
 const CLIENTS_PAGE = "clients.mdx";
 const TESTIMONIALS_PAGE = "testimonials.mdx";
+const ABOUT_US_PAGE = "about-us.mdx";
 
 export default function CompanyPage({ tinaProps, props }) {
   const { data } = tinaProps;
 
   const { historyCardProps } = props;
 
-  // Only /company/clients and /company/testimonials are themed (see
-  // THEMED_ROUTES).
+  // Only /company/clients, /company/testimonials and /company/about-us are
+  // themed (see THEMED_ROUTES).
   const clientList =
     props.variables.relativePath === CLIENTS_PAGE &&
     data.company._body?.find((block) =>
@@ -43,6 +45,15 @@ export default function CompanyPage({ tinaProps, props }) {
   if (props.variables.relativePath === TESTIMONIALS_PAGE) {
     return (
       <TestimonialsIndex
+        company={data.company}
+        relativePath={props.variables.relativePath}
+      />
+    );
+  }
+
+  if (props.variables.relativePath === ABOUT_US_PAGE) {
+    return (
+      <AboutUs
         company={data.company}
         relativePath={props.variables.relativePath}
       />

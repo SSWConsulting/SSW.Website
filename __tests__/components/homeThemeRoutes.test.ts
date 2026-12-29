@@ -24,6 +24,10 @@ describe("isThemedRoute", () => {
     expect(isThemedRoute("/company/testimonials")).toBe(true);
   });
 
+  it("themes the about us page", () => {
+    expect(isThemedRoute("/company/about-us")).toBe(true);
+  });
+
   it("themes the office pages", () => {
     expect(isThemedRoute("/offices/sydney")).toBe(true);
   });

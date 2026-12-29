@@ -355,5 +355,10 @@ export const OfficeTestimonial = () => {
 
   if (!testimonial) return null;
 
-  return <TestimonialCard testimonial={testimonial} />;
+  return (
+    <TestimonialCard
+      testimonial={testimonial}
+      className="transition-colors duration-300 hover:border-brand motion-reduce:transition-none dark:hover:border-brand"
+    />
+  );
 };

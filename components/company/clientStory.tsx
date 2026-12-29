@@ -59,7 +59,7 @@ const articleProse = cn(
 
 // TinaMarkdown renders a heading's text as a nested <TinaMarkdown content>,
 // passing the heading node's own children array, which storyHeadings keeps.
-const headingContent = (children: ReactNode) =>
+export const headingContent = (children: ReactNode) =>
   isValidElement<{ content?: unknown[] }>(children)
     ? children.props.content
     : undefined;

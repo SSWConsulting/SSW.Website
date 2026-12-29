@@ -92,10 +92,17 @@ export const TestimonialQuote = ({
 
 export const TestimonialCard = ({
   testimonial,
+  className,
 }: {
   testimonial: TestimonialType;
+  className?: string;
 }) => (
-  <figure className="m-0 flex h-full flex-col rounded-card border-0.75 border-stroke-weak bg-card p-6 transition-colors duration-300 hover:border-brand motion-reduce:transition-none md:p-7 dark:border-hairline dark:hover:border-brand">
+  <figure
+    className={cn(
+      "m-0 flex h-full flex-col rounded-card border-0.75 border-stroke-weak bg-card p-6 md:p-7 dark:border-hairline",
+      className
+    )}
+  >
     <span
       aria-hidden="true"
       className="block h-6 font-serif text-5xl leading-none text-brand"
