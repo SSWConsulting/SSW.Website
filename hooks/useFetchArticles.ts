@@ -10,7 +10,9 @@ export const useFetchArticles = () => {
       queryFn: getArticles,
       initialPageParam: undefined,
       getNextPageParam: (lastPage) => {
-        return lastPage.articlesConnection.pageInfo.startCursor;
+        // Articles come back newest first, so endCursor is the oldest one on the
+        // page. startCursor would fetch almost the same page again.
+        return lastPage.articlesConnection.pageInfo.endCursor;
       },
     });
   return {
