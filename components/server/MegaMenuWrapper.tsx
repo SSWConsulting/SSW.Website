@@ -49,6 +49,10 @@ export function MegaMenuWrapper(props) {
         // menu's built-in flag is off on every route (avoids a duplicate).
         isFlagVisible={false}
         menuBarItems={props.menu}
+        // Keep the menu this build shipped with. By default the component also
+        // fetches /api/get-megamenu, whose CDN copy can be days old, and shows
+        // that instead.
+        refreshMenu={false}
         rightSideActionsOverride={() => <HomeNavActions isThemed={isThemed} />}
         // The mobile menu is portaled outside this `.ssw-home-nav` scope, so
         // re-apply `dark` on it directly to keep the panel's dark tokens.
